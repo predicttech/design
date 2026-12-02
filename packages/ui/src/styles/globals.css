@@ -175,7 +175,7 @@
   --danger: #83000b; /* red text: delete, stop */
   --danger-soft: #fbe9ea; /* pale red fill */
   --warning: #8a5200; /* text/status-warning */
-  --success: #268c59; /* text/status-good: in range, improved */
+  --success: #268c59; /* text/status-good: in range, improved  */
 }
 
 .dark,
