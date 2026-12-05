@@ -1,0 +1,44 @@
+@import "@workspace/ui/globals.css";
+
+:root {
+  --pn-bg: #fffffc;
+  --pn-surface: #f7f7f2;
+  --pn-text: #292923;
+  --pn-text-strong: rgba(0, 0, 0, 0.8);
+  --pn-text-muted: rgba(0, 0, 0, 0.56);
+  --pn-toggle-bg: rgba(0, 0, 0, 0.08);
+  --pn-divider: #b4b4ab;
+  --pn-overlay: rgba(20, 20, 16, 0.36);
+  --pn-accent: #6b35d9;
+  --pn-accent-soft: rgba(107, 53, 217, 0.08);
+}
+
+.dark {
+  --pn-bg: #141410;
+  --pn-surface: #1e1e19;
+  --pn-text: #f5f5f0;
+  --pn-text-strong: rgba(255, 255, 255, 0.92);
+  --pn-text-muted: rgba(255, 255, 255, 0.62);
+  --pn-toggle-bg: rgba(255, 255, 255, 0.1);
+  --pn-divider: #3a3a32;
+  --pn-overlay: rgba(0, 0, 0, 0.55);
+  --pn-accent: #8d5ad7;
+  --pn-accent-soft: rgba(141, 90, 215, 0.16);
+}
+
+@layer base {
+  body {
+    background-color: var(--pn-bg);
+    color: var(--pn-text);
+    font-family: var(--font-roboto), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.font-display-predict {
+  font-family: "Glyseric", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-ui-predict {
+  font-family: var(--font-roboto), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}

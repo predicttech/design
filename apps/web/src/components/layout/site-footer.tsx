@@ -1,0 +1,116 @@
+"use client"
+
+import Link from "next/link"
+import { GlassButton } from "@workspace/ui/components/liquid-glass/glass-button"
+
+export function SiteFooter() {
+  return (
+    <footer className="mx-auto w-full max-w-[1440px] px-6 md:px-[48px]">
+      <div className="flex flex-col gap-16 border-t border-[var(--pn-divider)] pb-10 pt-16">
+        {/* Footer Top */}
+        <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
+          <div className="flex flex-col items-start gap-[18px]">
+            <h2 className="font-display-predict text-[36px] leading-[44px] font-normal text-[var(--pn-text-strong)] md:text-[44px] md:leading-[52px]">
+              Join the waitlist
+            </h2>
+            <p className="text-[15px] text-[var(--pn-text-muted)]">
+              Be the first to know when Predict is available near you.
+            </p>
+            <GlassButton
+              asChild
+              material="tinted"
+              size="lg"
+              className="rounded-full bg-[var(--pn-text-strong)] px-7 py-3.5 text-[12px] font-normal tracking-[1.08px] text-[var(--pn-bg)] uppercase"
+            >
+              <Link href="/waitlist">Join waitlist</Link>
+            </GlassButton>
+          </div>
+
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:gap-[72px]">
+            <div className="flex flex-col gap-3.5">
+              <p className="text-[12px] tracking-[1.08px] text-[var(--pn-text-muted)] uppercase">
+                Shop
+              </p>
+              <Link href="/device" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Predict X - 100C
+              </Link>
+              <Link href="/shop/predict-o" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Blood Test
+              </Link>
+              <Link href="/shop/predict-x" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Wearable
+              </Link>
+              <Link href="/shop/predict-plus" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Supplement
+              </Link>
+              <Link href="/shop/muscle-intelligence-bundle" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Bundles
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-3.5">
+              <p className="text-[12px] tracking-[1.08px] text-[var(--pn-text-muted)] uppercase">
+                Science
+              </p>
+              <Link href="/science" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Science of Predict™
+              </Link>
+              <Link href="/science#how-it-works" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                How Predict™ works
+              </Link>
+              <Link href="/science#muscle-intelligence" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Muscle Intelligence
+              </Link>
+              <Link href="/research" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Studies
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-3.5">
+              <p className="text-[12px] tracking-[1.08px] text-[var(--pn-text-muted)] uppercase">
+                Company
+              </p>
+              <Link href="/about" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                About
+              </Link>
+              <Link href="/about#founders" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Meet the Founders
+              </Link>
+              <Link href="/about#vision" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                Our Vision
+              </Link>
+              <Link href="/ecosystem" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                FAQs
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer Bottom */}
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <Link href="/" aria-label="PREDICT">
+            <img
+              src="/figma-assets/72783.svg"
+              alt="PREDICT"
+              className="h-[20px] w-[164.54px] dark:invert"
+            />
+          </Link>
+          <p className="text-[12px] text-[var(--pn-text-muted)]">
+            © 2026 Predict. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6 text-[12px] text-[var(--pn-text-muted)]">
+            <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
+              Privacy
+            </Link>
+            <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
+              Terms
+            </Link>
+            <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
+              Cookies
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
