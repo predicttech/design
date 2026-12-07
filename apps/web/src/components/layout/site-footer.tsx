@@ -1,9 +1,22 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { Moon, Sun } from "lucide-react"
+import { useTheme } from "next-themes"
 import { GlassButton } from "@workspace/ui/components/liquid-glass/glass-button"
+import { GlassTabs } from "@workspace/ui/components/liquid-glass/glass-tabs"
 
 export function SiteFooter() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const currentTheme = mounted && resolvedTheme === "dark" ? "dark" : "light"
+
   return (
     <footer className="mx-auto w-full max-w-[1440px] px-6 md:px-[48px]">
       <div className="flex flex-col gap-16 border-t border-[var(--pn-divider)] pb-10 pt-16">
@@ -98,7 +111,7 @@ export function SiteFooter() {
           <p className="text-[12px] text-[var(--pn-text-muted)]">
             © 2026 Predict. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-[12px] text-[var(--pn-text-muted)]">
+          <div className="flex flex-wrap items-center gap-6 text-[12px] text-[var(--pn-text-muted)]">
             <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
               Privacy
             </Link>
@@ -108,6 +121,34 @@ export function SiteFooter() {
             <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
               Cookies
             </Link>
+            <GlassTabs<"light" | "dark">
+              aria-label="Theme"
+              size="sm"
+              value={currentTheme}
+              onValueChange={(next) => setTheme(next)}
+              className="rounded-full bg-[var(--pn-toggle-bg)] p-0.5"
+              highlightClassName="rounded-full bg-[var(--pn-bg)] shadow-xs"
+              options={[
+                {
+                  value: "light",
+                  label: (
+                    <span className="inline-flex items-center gap-1.5 text-[11px] uppercase">
+                      <Sun className="size-3" />
+                      Light
+                    </span>
+                  ),
+                },
+                {
+                  value: "dark",
+                  label: (
+                    <span className="inline-flex items-center gap-1.5 text-[11px] uppercase">
+                      <Moon className="size-3" />
+                      Dark
+                    </span>
+                  ),
+                },
+              ]}
+            />
           </div>
         </div>
       </div>
