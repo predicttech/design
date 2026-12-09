@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-tilt",
+  "type": "registry:block",
+  "description": "Tilt",
+  "files": [
+    {
+      "path": "registry/predict/ui/orb/orb-tilt.tsx",
+      "content": "\"use client\"\n\nimport { Orb } from \"@workspace/ui/predict/orb\"\n\nexport function OrbTilt() {\n  return (\n    <div className=\"mx-auto grid w-full max-w-[540px] grid-cols-2 gap-4\">\n      <div className=\"aspect-square w-full\">\n        <Orb tiltX={55} />\n      </div>\n      <div className=\"aspect-square w-full\">\n        <Orb tiltY={-45} />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

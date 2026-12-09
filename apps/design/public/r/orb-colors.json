@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-colors",
+  "type": "registry:block",
+  "description": "Custom colours",
+  "files": [
+    {
+      "path": "registry/predict/ui/orb/orb-colors.tsx",
+      "content": "\"use client\"\n\nimport { Orb } from \"@workspace/ui/predict/orb\"\n\nexport function OrbColors() {\n  return (\n    <div className=\"mx-auto aspect-square w-full max-w-[360px]\">\n      <Orb colors={[\"var(--chart-3)\", \"var(--success)\", \"var(--primary)\"]} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-paused",
+  "type": "registry:block",
+  "description": "Paused",
+  "files": [
+    {
+      "path": "registry/predict/ui/orb/orb-paused.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Button } from \"@workspace/ui/components/button\"\nimport { Orb } from \"@workspace/ui/predict/orb\"\n\nexport function OrbPaused() {\n  const [paused, setPaused] = React.useState(true)\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-[360px] flex-col items-center gap-4\">\n      <div className=\"aspect-square w-full\">\n        <Orb paused={paused} intro={false} />\n      </div>\n      <Button variant=\"outline\" size=\"sm\" onClick={() => setPaused((p) => !p)}>\n        {paused ? \"Play\" : \"Pause\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

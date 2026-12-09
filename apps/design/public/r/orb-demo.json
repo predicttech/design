@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/ui/orb/orb-demo.tsx",
+      "content": "\"use client\"\n\nimport { Orb } from \"@workspace/ui/predict/orb\"\n\nexport function OrbDemo() {\n  return (\n    <div className=\"mx-auto aspect-square w-full max-w-[360px]\">\n      <Orb />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

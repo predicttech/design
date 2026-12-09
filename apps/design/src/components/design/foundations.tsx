@@ -83,15 +83,19 @@ const tokenGroups: { title: string; tokens: Token[] }[] = [
       { name: "muted-foreground", light: [0.4386, 0, 0], dark: [0.7582, 0.0262, 300.94], usage: "Descriptions, captions, and hints (#525252). Also `text-subtle`." },
       { name: "card-foreground", light: [0, 0, 0], dark: [1, 0, 0], usage: "Text on cards." },
       { name: "popover-foreground", light: [0, 0, 0], dark: [1, 0, 0], usage: "Text in popovers." },
+      { name: "faint", light: [0.6792, 0.0239, 300.0], dark: [0.5811, 0.0295, 299.89], usage: "Chevrons, disabled text and placeholder icons (#9A95A5). Not for text people must read. `text-faint`." },
     ],
   },
   {
     title: "Brand",
     tokens: [
-      { name: "primary", light: [0.3247, 0.1762, 297.04], dark: [0.5832, 0.1851, 299.43], usage: "Predict Purple (#420080); #8D5AD7 in dark mode. The main action and brand moments. Also `bg-brand`." },
+      { name: "primary", light: [0.3247, 0.1762, 297.04], dark: [0.3247, 0.1762, 297.04], usage: "Predict Purple (#420080) in both modes. Filled actions and brand moments. Also `bg-brand`. In dark mode use it as a fill, not as text." },
       { name: "primary-foreground", light: [1, 0, 0], dark: [1, 0, 0], usage: "Text and icons on primary: white in both modes." },
       { name: "secondary", light: [0.936, 0.0326, 295.31], dark: [0.253, 0.1037, 297.04], usage: "Lavender (#EBE6FE). Secondary buttons, chips, and soft highlights. Also `bg-lavender`." },
       { name: "secondary-foreground", light: [0.2002, 0, 0], dark: [0.9, 0, 0], usage: "Text on secondary." },
+      { name: "tint", light: [0.9692, 0.0102, 311.18], dark: [0.2, 0.06, 297.04], usage: "The palest purple wash (#F7F3FA): selected rows, info panels, empty states. `bg-tint`." },
+      { name: "canvas", light: [0.9521, 0, 0], dark: [0.13, 0.02, 297.04], usage: "The app screen behind cards (#EFEFEF); near-black purple in dark mode. `bg-canvas`." },
+      { name: "glow", light: [0.3247, 0.1762, 297.04], dark: [0.3247, 0.1762, 297.04], usage: "The blurred violet glow at the bottom of app screens. Same in both modes. `bg-glow`." },
     ],
   },
   {
@@ -115,6 +119,9 @@ const tokenGroups: { title: string; tokens: Token[] }[] = [
     tokens: [
       { name: "destructive", light: [0.58, 0.22, 27], dark: [0.58, 0.22, 27], usage: "Delete actions and errors." },
       { name: "success", light: [0.5696, 0.1214, 156.66], dark: [0.7846, 0.1347, 159.52], usage: "Good news as text: in range, improved (#268C59)." },
+      { name: "warning", light: [0.4921, 0.1095, 66.01], dark: [0.8095, 0.1198, 72.63], usage: "Caution as text: needs attention, retest soon (#8A5200)." },
+      { name: "danger", light: [0.3838, 0.1562, 26.63], dark: [0.7635, 0.1417, 16.13], usage: "Red text for destructive choices in the app: delete, stop, cancel plan (#83000B)." },
+      { name: "danger-soft", light: [0.9486, 0.0197, 13.63], dark: [0.25, 0.08, 25], usage: "Pale red fill behind `text-danger`, such as a delete row or an error banner (#FBE9EA)." },
     ],
   },
   {
@@ -243,6 +250,43 @@ function TokenRow({ token }: { token: Token }) {
   )
 }
 
+/* The raw palette block at the top of globals.css. Themes pick from it;
+   components never use it directly. */
+const palette: { name: string; color: Oklch; use: string }[] = [
+  { name: "purple-50", color: [0.9692, 0.0102, 311.18], use: "tint (light)" },
+  { name: "purple-100", color: [0.936, 0.0326, 295.31], use: "secondary, chart-2 (light); ring, chart-5 (dark)" },
+  { name: "purple-400", color: [0.5832, 0.1851, 299.43], use: "Reserved: purple that reads as text on black" },
+  { name: "purple-900", color: [0.3247, 0.1762, 297.04], use: "primary, ring, chart-5, glow" },
+  { name: "purple-dark-100", color: [0.253, 0.1037, 297.04], use: "secondary, chart-2 (dark)" },
+  { name: "purple-dark-50", color: [0.2, 0.06, 297.04], use: "tint (dark)" },
+  { name: "purple-black", color: [0.13, 0.02, 297.04], use: "canvas (dark)" },
+]
+
+export function PaletteColors() {
+  const { copied, copy } = useCopy()
+
+  return (
+    <div className="not-prose mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      {palette.map((swatch) => (
+        <button
+          key={swatch.name}
+          type="button"
+          onClick={() => copy(`--${swatch.name}`)}
+          aria-label={`Copy --${swatch.name}`}
+          className="flex flex-col gap-2 text-left text-[11px]"
+        >
+          <Chip color={swatch.color} className="h-16 w-full rounded-lg" />
+          <span className="font-mono text-xs">
+            {copied === `--${swatch.name}` ? "Copied" : `--${swatch.name}`}
+          </span>
+          <span className="font-mono text-muted-foreground">{toHex(swatch.color)}</span>
+          <span className="text-muted-foreground">{swatch.use}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function ColorTokens() {
   return (
     <div className="not-prose mt-6 flex flex-col gap-8">
@@ -343,13 +387,17 @@ type Pair = { label: string; fg: [Oklch, Oklch]; bg: [Oklch, Oklch]; large?: boo
 const pairs: Pair[] = [
   { label: "foreground on background", fg: [[0, 0, 0], [1, 0, 0]], bg: [[1, 0, 0], [0, 0, 0]] },
   { label: "muted-foreground on background", fg: [[0.4386, 0, 0], [0.7582, 0.0262, 300.94]], bg: [[1, 0, 0], [0, 0, 0]] },
-  { label: "primary-foreground on primary", fg: [[1, 0, 0], [1, 0, 0]], bg: [[0.3247, 0.1762, 297.04], [0.5832, 0.1851, 299.43]] },
-  { label: "primary on background", fg: [[0.3247, 0.1762, 297.04], [0.5832, 0.1851, 299.43]], bg: [[1, 0, 0], [0, 0, 0]] },
+  { label: "primary-foreground on primary", fg: [[1, 0, 0], [1, 0, 0]], bg: [[0.3247, 0.1762, 297.04], [0.3247, 0.1762, 297.04]] },
+  { label: "primary on background", fg: [[0.3247, 0.1762, 297.04], [0.3247, 0.1762, 297.04]], bg: [[1, 0, 0], [0, 0, 0]] },
   { label: "secondary-foreground on secondary", fg: [[0.2002, 0, 0], [0.9, 0, 0]], bg: [[0.936, 0.0326, 295.31], [0.253, 0.1037, 297.04]] },
   { label: "foreground on muted", fg: [[0, 0, 0], [1, 0, 0]], bg: [[0.8, 0, 0], [0.2, 0, 0]] },
   { label: "accent-foreground on accent", fg: [[0.3, 0, 0], [0.7, 0, 0]], bg: [[0.7, 0, 0], [0.3, 0, 0]] },
   { label: "destructive on background", fg: [[0.58, 0.22, 27], [0.58, 0.22, 27]], bg: [[1, 0, 0], [0, 0, 0]] },
   { label: "white on destructive", fg: [WHITE, WHITE], bg: [[0.58, 0.22, 27], [0.58, 0.22, 27]] },
+  { label: "success on background", fg: [[0.5696, 0.1214, 156.66], [0.7846, 0.1347, 159.52]], bg: [WHITE, BLACK] },
+  { label: "warning on background", fg: [[0.4921, 0.1095, 66.01], [0.8095, 0.1198, 72.63]], bg: [WHITE, BLACK] },
+  { label: "danger on danger-soft", fg: [[0.3838, 0.1562, 26.63], [0.7635, 0.1417, 16.13]], bg: [[0.9486, 0.0197, 13.63], [0.25, 0.08, 25]] },
+  { label: "faint on background", fg: [[0.6792, 0.0239, 300.0], [0.5811, 0.0295, 299.89]], bg: [WHITE, BLACK], large: true },
   ...statuses.map((status) => ({
     label: `${status.name} on background`,
     fg: [status.light, status.dark] as [Oklch, Oklch],

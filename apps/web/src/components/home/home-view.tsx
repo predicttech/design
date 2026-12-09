@@ -13,6 +13,8 @@ import {
   PRODUCTS,
 } from "@/src/lib/predict-data"
 import { usePredictStore } from "@/src/components/store/predict-store"
+import { ScrollRevealText } from "@/src/components/home/scroll-reveal-text"
+import { CountUp } from "@/src/components/home/count-up"
 
 type StudyTab = "endurance" | "biological-age" | "strength"
 
@@ -109,9 +111,8 @@ export function HomeView() {
         <img
           src="/figma-assets/e0d62.png"
           alt="Predict Muscle Intelligence"
-          className={`size-full object-cover transition-transform duration-700 ${
-            heroPaused ? "scale-100" : "scale-[1.01]"
-          }`}
+          className={`size-full object-cover transition-transform duration-700 ${heroPaused ? "scale-100" : "scale-[1.01]"
+            }`}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
         <GlassButton
@@ -130,14 +131,10 @@ export function HomeView() {
 
       {/* Description (Scroll reveal statement) */}
       <section className="max-w-[1020px]">
-        <h1 className="font-display-predict text-[34px] leading-[42px] font-normal md:text-[52px] md:leading-[62px]">
-          <span className="text-[var(--pn-accent)]">
-            At Predict, we combine advanced muscle science, cutting-edge biosensor and biomarker diagnostics,{" "}
-          </span>
-          <span className="text-[#d9d3e6] dark:text-white/30">
-            and personalised nutrition to help people unlock their full potential.
-          </span>
-        </h1>
+        <ScrollRevealText
+          text="At Predict, we combine advanced muscle science, cutting-edge biosensor and biomarker diagnostics, and personalised nutrition to help people unlock their full potential."
+          className="font-display-predict text-[34px] leading-[42px] font-normal text-[var(--pn-accent)] md:text-[52px] md:leading-[62px]"
+        />
       </section>
 
       {/* Stats */}
@@ -167,15 +164,15 @@ export function HomeView() {
           ].map((stat, idx) => (
             <div
               key={stat.title}
-              className={`flex flex-col gap-3 ${
-                idx > 0
-                  ? "lg:border-l lg:border-[var(--pn-divider)] lg:px-8"
-                  : "lg:pr-8"
-              }`}
+              className={`flex flex-col gap-3 ${idx > 0
+                ? "lg:border-l lg:border-[var(--pn-divider)] lg:px-8"
+                : "lg:pr-8"
+                }`}
             >
-              <p className="font-display-predict text-[56px] leading-[64px] font-normal text-[var(--pn-text-strong)] md:text-[72px] md:leading-[76px]">
-                {stat.value}
-              </p>
+              <CountUp
+                value={stat.value}
+                className="font-display-predict text-[56px] leading-[64px] font-normal text-[var(--pn-text-strong)] md:text-[72px] md:leading-[76px]"
+              />
               <p className="text-[16px] font-medium text-[var(--pn-text-strong)]">
                 {stat.title}
               </p>
@@ -232,7 +229,7 @@ export function HomeView() {
             </p>
           </div>
 
-          <GlassCard className="flex items-end justify-center gap-10 rounded-[6px] bg-[var(--pn-bg)] px-8 pb-8 pt-10 lg:col-span-5">
+          <div className="flex items-end justify-center gap-10 bg-card rounded-[6px] px-8 pb-8 pt-10 lg:col-span-5">
             <div className="flex flex-col items-center gap-3">
               <p className="font-display-predict text-[28px] text-[var(--pn-text-muted)]">
                 {activeStudy.baselinePct}
@@ -257,7 +254,7 @@ export function HomeView() {
                 {activeStudy.predictLabel}
               </p>
             </div>
-          </GlassCard>
+          </div>
         </div>
 
         {/* Scientist Video Strip */}
@@ -499,9 +496,8 @@ export function HomeView() {
               key={src}
               src={src}
               alt="Predict founder"
-              className={`size-[48px] rounded-full border-2 border-[var(--pn-bg)] object-cover ${
-                i > 0 ? "-ml-2.5" : ""
-              }`}
+              className={`size-[48px] rounded-full border-2 border-[var(--pn-bg)] object-cover ${i > 0 ? "-ml-2.5" : ""
+                }`}
             />
           ))}
         </div>

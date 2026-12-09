@@ -1,0 +1,242 @@
+---
+title: Haptics
+description: "Which taps, toggles and results buzz in the PREDICT iOS and Android apps, and how strongly."
+---
+
+Haptics confirm that something happened. In PREDICT they are rare and quiet: one small tap when a choice is made, and a clear pattern when a result lands. If every touch buzzes, none of them mean anything.
+
+## Principles
+
+- **Commit, not contact.** Fire when an action takes effect (a tab changes, a toggle flips, a payment goes through), not when a finger touches the screen.
+- **One per action.** A single action gets a single haptic. Don't play `light` on tap and then `success` a moment later for the same step, unless the second one waits on the network (see [Async results](#async-results)).
+- **Always with a visual.** A haptic never carries meaning alone. Some people turn haptics off, and many devices can't play them.
+- **Match the weight.** Small choices get `selection` or `light`. Big, final, or risky actions get `heavy` or a notification pattern.
+- **Silence is the default.** Navigation, scrolling, typing, opening a screen, and loading play nothing.
+
+## Haptic scale
+
+Seven haptics, plus `none`. Components ask for a name from this scale; they never call the platform APIs directly. That keeps iOS and Android consistent and lets us tune the feel in one place.
+
+| Haptic | Feels like | Use for |
+| --- | --- | --- |
+| `selection` | A faint tick | Moving between values: tabs, pickers, segmented controls, stepper steps. |
+| `light` | A soft tap | A small action took effect: a toggle, a checkbox, sending a message. |
+| `medium` | A firm tap | A gesture crossed its threshold: long press, pull to refresh, drag lift. |
+| `heavy` | A solid knock | A big, final action: slide to confirm, confirm a delete. |
+| `success` | Two quick rising taps | Something finished well: payment, booking, code accepted, report ready. |
+| `warning` | Two even taps | Stop and check: opening a destructive confirm, hitting a limit. |
+| `error` | Three sharp taps | Something failed: wrong code, payment declined, form rejected. |
+| `none` | — | Everything else. |
+
+## Platform mapping
+
+How much each haptic plays on each platform. iOS intensities are the `intensity` argument to `impactOccurred(intensity:)` (0 to 1). Android uses the built-in `HapticFeedbackConstants` through `View.performHapticFeedback`, which follows the person's **Touch feedback** setting; the fallback column is for devices without the constant.
+
+| Haptic | iOS | iOS strength | Android (preferred) | Android fallback |
+| --- | --- | --- | --- | --- |
+| `selection` | `UISelectionFeedbackGenerator` `selectionChanged()` | system | `SEGMENT_TICK` (API 34+) | `CLOCK_TICK` (API 21+) |
+| `light` | `UIImpactFeedbackGenerator(style: .light)` | `0.7` | `KEYBOARD_TAP` | 10 ms, amplitude 60 |
+| `medium` | `UIImpactFeedbackGenerator(style: .medium)` | `0.8` | `CONTEXT_CLICK` (API 23+) | 20 ms, amplitude 120 |
+| `heavy` | `UIImpactFeedbackGenerator(style: .heavy)` | `1.0` | `LONG_PRESS` | 30 ms, amplitude 200 |
+| `success` | `UINotificationFeedbackGenerator` `.success` | system | `CONFIRM` (API 30+) | `CONTEXT_CLICK` |
+| `warning` | `UINotificationFeedbackGenerator` `.warning` | system | `LONG_PRESS` | 2 × 20 ms, amplitude 140, 80 ms gap |
+| `error` | `UINotificationFeedbackGenerator` `.error` | system | `REJECT` (API 30+) | 3 × 20 ms, amplitude 180, 60 ms gap |
+
+In SwiftUI, use `.sensoryFeedback(_:trigger:)` (iOS 17+) with `.selection`, `.impact(weight: .light, intensity: 0.7)`, `.success`, `.warning` and `.error`.
+
+Use the fallback patterns only through `Vibrator` with `VibrationEffect.createOneShot` or `createWaveform`, and check the in-app Haptics setting yourself first, because raw vibration ignores the system Touch feedback setting.
+
+## Components
+
+Which haptic each component plays, and at which moment. "Tap" means on release, when the action takes effect.
+
+### Buttons
+
+| Component | Moment | Haptic |
+| --- | --- | --- |
+| [Predict Button](/docs/app/predict-button) `primary`, `accent` | Tap, when it starts an action (Book, Save, Pay) | `light` |
+| Predict Button `primary`, `accent` | Tap, when it only navigates (Next, Continue, View) | `none` |
+| Predict Button `soft`, `outline`, `ghost`, `on-dark` | Tap | `none` |
+| Predict Button `destructive`, [DangerButton](/docs/app/confirmation) | Tap, which opens the confirm sheet | `warning` |
+| Confirm in a destructive sheet (Delete, Stop plan) | Tap | `heavy` |
+| [Glass Action Button](/docs/glass/glass-action-button) | Tap | `light` |
+| [Glass Button](/docs/glass/glass-button), [Button](/docs/components/button) | Tap | `none` |
+| Icon buttons (close, back, share, more) | Tap | `none` |
+| Disabled button | Tap | `none` |
+
+### Choices and inputs
+
+| Component | Moment | Haptic |
+| --- | --- | --- |
+| [Glass Tabs](/docs/glass/glass-tabs), [Tabs](/docs/components/tabs) | The selected tab changes | `selection` |
+| [App Dock](/docs/app/app-dock) | The selected tab changes | `selection` |
+| App Dock | Tap on the tab that is already selected (scroll to top) | `none` |
+| [Glass Button Group](/docs/glass/glass-button-group), segmented controls | The selection changes | `selection` |
+| [Glass Select](/docs/glass/glass-select), pickers, wheels | Each new value under the finger | `selection` |
+| Switch | Flips on or off | `light` (Android 14+: `TOGGLE_ON` / `TOGGLE_OFF`) |
+| Checkbox, radio | Checked or changed | `selection` |
+| [Number Field](/docs/components/number-field) stepper | Each step | `selection` |
+| Number Field stepper | Hits its minimum or maximum | `warning`, once |
+| [Calendar](/docs/components/calendar) | A date is picked | `selection` |
+| [App Field](/docs/app/app-field) | Typing, focus | `none` |
+| App Field | Submitted and rejected (invalid) | `error` |
+| Code input | Last digit entered and accepted | `success` |
+| Code input | Last digit entered and rejected | `error` |
+
+### Gestures and sheets
+
+| Component | Moment | Haptic |
+| --- | --- | --- |
+| [Glass Slide to Confirm](/docs/glass/glass-slide-to-confirm) | Thumb is grabbed | `light` |
+| Glass Slide to Confirm | Thumb crosses the end and confirms | `heavy` |
+| Glass Slide to Confirm | Released early and snaps back | `none` |
+| Long press (context menu, [Glass Dropdown Menu](/docs/glass/glass-dropdown-menu) on hold) | The menu opens | `medium` |
+| Pull to refresh | Crosses the refresh threshold | `medium` (iOS `UIRefreshControl` already plays this; don't add a second) |
+| [App Sheet](/docs/app/app-sheet), [Drawer](/docs/components/drawer) | Snaps to a new height | `light` |
+| App Sheet, Drawer | Opens or dismisses | `none` |
+| Drag to reorder | Item lifts | `medium` |
+| Drag to reorder | Item passes another slot | `selection` |
+| Drag to reorder | Item drops | `light` |
+| Swipe actions on a [List Row](/docs/app/list-row) | Swipe crosses the action threshold | `medium` |
+
+### Feedback and results
+
+| Component | Moment | Haptic |
+| --- | --- | --- |
+| [Confirmation](/docs/app/confirmation) hero (booking, order, payment done) | The screen appears | `success` |
+| Toast, success | Appears | `success` |
+| Toast, warning | Appears | `warning` |
+| Toast, error | Appears | `error` |
+| Toast, info | Appears | `none` |
+| Payment | Declined or failed | `error` |
+| Results ready (new [report](/docs/app/report), biological age updated) | First time the person opens it | `success`, once |
+| Biomarker out of range | Shown in a list or chart | `none` (a result is not an error) |
+| Device paired (Predict X) | Pairing completes | `success` |
+| Device disconnected | Banner appears | `warning` |
+
+### Chat and assistant
+
+| Component | Moment | Haptic |
+| --- | --- | --- |
+| [Chat](/docs/app/chat) composer | Send | `light` |
+| Chat suggestion chip | Tap, which sends it | `light` |
+| Voice: [Orb](/docs/ui/orb) starts listening | Mic opens | `medium` |
+| Voice: Orb stops listening | Mic closes | `light` |
+| Assistant reply | Streams in or finishes | `none` |
+
+## Async results
+
+When a tap starts something that takes time, play the tap haptic straight away and the result haptic when the answer comes back. For example, **Pay**: `light` on tap, then `success` or `error` when the payment settles. If the answer comes back in under 300 ms, skip the tap haptic and play only the result, so the two don't blur together.
+
+## Settings and accessibility
+
+- **System settings come first.** On iOS, the feedback generators follow Settings → Sounds & Haptics → System Haptics. On Android, `performHapticFeedback` follows Settings → Sound & vibration → Touch feedback. Neither needs a check in our code.
+- **In-app switch.** Settings → Accessibility → **Haptics** in the PREDICT app, on by default. When it is off, play nothing, including fallbacks.
+- **Never the only signal.** Every haptic has a visible change next to it: a state change, a toast, a colour, or an icon.
+- **Rate limit.** Play `selection` at most once every 50 ms while scrolling a picker, and never repeat a notification haptic (`success`, `warning`, `error`) within 1 second.
+- **Get ready on iOS.** Call `prepare()` on the generator when a gesture starts (for example when the slide thumb is grabbed), so the haptic at the end plays without delay.
+
+## Code
+
+### React Native (Expo)
+
+One helper for the whole app. Components call `haptic("selection")` and never import the haptics library themselves.
+
+```ts
+import * as Haptics from "expo-haptics"
+
+export type Haptic =
+  | "selection"
+  | "light"
+  | "medium"
+  | "heavy"
+  | "success"
+  | "warning"
+  | "error"
+  | "none"
+
+let enabled = true // from the in-app Haptics setting
+export const setHapticsEnabled = (value: boolean) => {
+  enabled = value
+}
+
+export function haptic(kind: Haptic) {
+  if (!enabled || kind === "none") return
+  switch (kind) {
+    case "selection":
+      return Haptics.selectionAsync()
+    case "light":
+      return Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+    case "medium":
+      return Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+    case "heavy":
+      return Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+    case "success":
+      return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+    case "warning":
+      return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning)
+    case "error":
+      return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+  }
+}
+```
+
+On Android, newer versions of `expo-haptics` also offer `performAndroidHapticsAsync`, which plays the system `HapticFeedbackConstants` from the table above and feels crisper than the vibrator-based calls. Use it when your Expo SDK has it.
+
+### iOS (Swift)
+
+```swift
+import UIKit
+
+enum Haptic {
+  case selection, light, medium, heavy, success, warning, error
+
+  func play() {
+    guard HapticsSetting.isOn else { return }
+    switch self {
+    case .selection: UISelectionFeedbackGenerator().selectionChanged()
+    case .light:  UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.7)
+    case .medium: UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: 0.8)
+    case .heavy:  UIImpactFeedbackGenerator(style: .heavy).impactOccurred(intensity: 1.0)
+    case .success: UINotificationFeedbackGenerator().notificationOccurred(.success)
+    case .warning: UINotificationFeedbackGenerator().notificationOccurred(.warning)
+    case .error:   UINotificationFeedbackGenerator().notificationOccurred(.error)
+    }
+  }
+}
+```
+
+### Android (Kotlin)
+
+```kotlin
+import android.os.Build
+import android.view.HapticFeedbackConstants as H
+import android.view.View
+
+enum class Haptic { Selection, Light, Medium, Heavy, Success, Warning, Error }
+
+fun View.haptic(kind: Haptic) {
+  if (!HapticsSetting.isOn) return
+  val sdk = Build.VERSION.SDK_INT
+  val constant = when (kind) {
+    Haptic.Selection -> if (sdk >= 34) H.SEGMENT_TICK else H.CLOCK_TICK
+    Haptic.Light -> H.KEYBOARD_TAP
+    Haptic.Medium -> H.CONTEXT_CLICK
+    Haptic.Heavy -> H.LONG_PRESS
+    Haptic.Success -> if (sdk >= 30) H.CONFIRM else H.CONTEXT_CLICK
+    Haptic.Warning -> H.LONG_PRESS
+    Haptic.Error -> if (sdk >= 30) H.REJECT else H.LONG_PRESS
+  }
+  performHapticFeedback(constant)
+}
+```
+
+## Checklist
+
+Before shipping a screen:
+
+- [ ] Every haptic on it is in the tables above, or added to them.
+- [ ] No haptic plays on scroll, typing, navigation, or loading.
+- [ ] Each action plays one haptic (two only for [async results](#async-results)).
+- [ ] With the in-app Haptics setting off, the screen is silent.
+- [ ] Tried on a real iPhone and a real Android phone. Simulators and emulators don't play haptics.

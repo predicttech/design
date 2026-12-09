@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-glow",
+  "type": "registry:block",
+  "description": "Glow and motion",
+  "files": [
+    {
+      "path": "registry/predict/ui/orb/orb-glow.tsx",
+      "content": "\"use client\"\n\nimport { Orb } from \"@workspace/ui/predict/orb\"\n\nexport function OrbGlow() {\n  return (\n    <div className=\"mx-auto grid w-full max-w-[540px] grid-cols-3 gap-4\">\n      <div className=\"flex flex-col items-center gap-2\">\n        <div className=\"aspect-square w-full\">\n          <Orb glow={0.4} wobble={0} trail={0} />\n        </div>\n        <span className=\"text-xs text-muted-foreground\">Calm</span>\n      </div>\n      <div className=\"flex flex-col items-center gap-2\">\n        <div className=\"aspect-square w-full\">\n          <Orb />\n        </div>\n        <span className=\"text-xs text-muted-foreground\">Default</span>\n      </div>\n      <div className=\"flex flex-col items-center gap-2\">\n        <div className=\"aspect-square w-full\">\n          <Orb glow={2.5} wobble={3} bleed={2.5} speed={1.8} />\n        </div>\n        <span className=\"text-xs text-muted-foreground\">Energetic</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

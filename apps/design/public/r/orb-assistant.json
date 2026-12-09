@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-assistant",
+  "type": "registry:block",
+  "description": "With content on top",
+  "files": [
+    {
+      "path": "registry/predict/ui/orb/orb-assistant.tsx",
+      "content": "\"use client\"\n\nimport { Orb } from \"@workspace/ui/predict/orb\"\n\nexport function OrbAssistant() {\n  return (\n    <div className=\"relative mx-auto aspect-square w-full max-w-[360px]\">\n      <Orb hoverIntensity={1.5} />\n      <div className=\"pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-center\">\n        <p className=\"text-xs tracking-wide text-muted-foreground uppercase\">\n          Predict AI\n        </p>\n        <p className=\"text-xl font-medium text-foreground\">Ask me anything</p>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

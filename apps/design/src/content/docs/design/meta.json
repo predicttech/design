@@ -3,6 +3,7 @@
   "pages": [
     "logos",
     "colors",
-    "typography"
+    "typography",
+    "haptics"
   ]
 }

@@ -1,0 +1,118 @@
+---
+title: Orb
+description: "A glowing, living sphere that reacts to the cursor. The face of Predict AI."
+---
+
+## Demos
+
+The orb in brand purple. Move the cursor near it and it leans toward you; click it to send a pulse.
+
+<ComponentPreview name="orb-demo" />
+
+## Usage
+
+Use the orb as the visual presence of the Predict assistant: on an AI home screen, behind a voice prompt, or while the assistant is thinking. Use one orb per screen, as the focal point. Don't use it as decoration in lists or cards.
+
+Import it from `@workspace/ui/predict/orb`.
+
+```tsx
+import { Orb } from "@workspace/ui/predict/orb"
+```
+
+The orb fills its parent, so give the parent a size. A square box keeps it round.
+
+```tsx
+<div className="aspect-square w-80">
+  <Orb />
+</div>
+```
+
+### Anatomy
+
+- **Rim** — The glowing edge. It swirls between the first two colours and ripples with `wobble`.
+- **Inner tone** — The third colour, which fills the centre on dark backgrounds.
+- **Highlight** — A bright point that circles the rim with a tail behind it. It turns to face the cursor when it is close.
+- **Glow** — The soft light outside the rim, set by `glow`.
+
+### Colours
+
+`colors` takes any CSS colour, including theme tokens such as `var(--primary)`. The default is `var(--chart-4)`, `var(--primary)`, `var(--primary)` on `var(--background)`, so the orb follows the theme and redraws when it switches between light and dark.
+
+`backgroundColor` should match what is behind the orb. On a light background the orb draws as a light, airy ring; on a dark one it glows. If you place it on a coloured surface, pass that surface's token, for example `backgroundColor="var(--secondary)"`.
+
+### Notes
+
+- It draws with WebGL2. Where WebGL2 isn't available, the box stays empty, so don't put essential content only in the orb.
+- The canvas is `aria-hidden`. Put any text the person needs, such as a prompt, in normal markup on top of it, and give that markup `pointer-events-none` so the orb still reacts.
+- The orb pauses while it is off screen or the tab is hidden.
+- With reduced motion turned on, the orb is still and skips its intro and click pulse.
+- The canvas pixel ratio is capped at 2. Pass `dpr={1}` on large orbs to save battery on phones.
+
+## Examples
+
+### With content on top
+
+Lay text over the orb and let pointer events pass through to it.
+
+<ComponentPreview name="orb-assistant" />
+
+### Custom colours
+
+Pass up to three colours: two for the swirl and one for the inner tone.
+
+<ComponentPreview name="orb-colors" />
+
+### Hue
+
+`hue` turns every colour around the colour wheel by that many degrees, without changing `colors`.
+
+<ComponentPreview name="orb-hue" />
+
+### Glow and motion
+
+Lower `glow`, `wobble` and `trail` for a calm idle state; raise them with `speed` for a busy or speaking state.
+
+<ComponentPreview name="orb-glow" />
+
+### Tilt
+
+`tiltX` and `tiltY` lean the orb back in perspective, from −70 to 70 degrees.
+
+<ComponentPreview name="orb-tilt" />
+
+### Paused
+
+`paused` freezes the orb on its current frame. Pair it with `intro={false}` for a still orb that appears at once.
+
+<ComponentPreview name="orb-paused" />
+
+## Props
+
+Unlisted props pass through to the wrapping `div`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `colors` | `string[]` | `["var(--chart-4)", "var(--primary)", "var(--primary)"]` | Two swirl colours and the inner tone. |
+| `hue` | `number` | `0` | Rotates every colour, in degrees. |
+| `backgroundColor` | `string` | `"var(--background)"` | The colour behind the orb. Light colours switch to a light render. |
+| `size` | `number` | `1` | Scale inside the box, `0.1` to `3`. |
+| `glow` | `number` | `1` | Light around the rim, `0.1` to `5`. |
+| `bleed` | `number` | `1` | How far the rim colour reaches inward, `0` to `4`. |
+| `wobble` | `number` | `1` | How much the rim ripples. `0` is a perfect circle. |
+| `highlight` | `number` | `1` | Brightness of the orbiting highlight. |
+| `trail` | `number` | `1` | Length of the highlight's tail. `0` hides it. |
+| `tiltX` | `number` | `0` | Leans the orb back or forward, `−70` to `70` degrees. |
+| `tiltY` | `number` | `0` | Leans the orb left or right, `−70` to `70` degrees. |
+| `speed` | `number` | `1` | Animation speed. |
+| `hoverIntensity` | `number` | `1` | How strongly it reacts to the cursor. `0` turns it off. |
+| `rotateOnHover` | `boolean` | `true` | Slowly rotates while the cursor is near. |
+| `forceHoverState` | `boolean` | `false` | Keeps the hover glow on, for example while the assistant listens. |
+| `followCursor` | `boolean` | `true` | The highlight turns to face the cursor. |
+| `clickPulse` | `boolean` | `true` | Clicking the orb sends out a pulse. |
+| `intro` | `boolean` | `true` | Grows in on first appearance. |
+| `opacity` | `number` | `1` | Overall opacity, `0` to `1`. |
+| `paused` | `boolean` | `false` | Freezes the animation. |
+| `dpr` | `number` | screen's, at most `2` | Pixel ratio of the canvas. |
+| `className` | `string` | — | Classes merged onto the wrapper. |
+
+`OrbProps` is the type of the props. The orb is adapted from the React Bits Orb.

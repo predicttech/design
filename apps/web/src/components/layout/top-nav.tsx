@@ -95,10 +95,10 @@ export function TopNav() {
 
   const searchResults = searchQuery.trim()
     ? PRODUCTS.filter(
-        (p) =>
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.description.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+      (p) =>
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.description.toLowerCase().includes(searchQuery.toLowerCase())
+    )
     : PRODUCTS
 
   return (
@@ -244,15 +244,10 @@ export function TopNav() {
             {audience === "for-you" && (
               <GlassButton
                 asChild
+                material="tinted"
                 size="md"
-                className="hidden h-[40px] rounded-full bg-[var(--pn-toggle-bg)] px-5 text-[12px] font-normal tracking-[1.08px] text-[var(--pn-text-strong)] uppercase sm:inline-flex"
-                icon={
-                  <img
-                    src="/figma-assets/dc229.svg"
-                    alt=""
-                    className="size-[16px] dark:invert"
-                  />
-                }
+                className="bg-primary text-primary-foreground"
+
               >
                 <Link href="/shop/predict-o">Book a Test</Link>
               </GlassButton>
@@ -277,17 +272,15 @@ export function TopNav() {
                   onClick={() =>
                     setOpenMenu((prev) => (prev === item.key ? null : item.key!))
                   }
-                  className={`group flex cursor-pointer flex-col items-start gap-[2px] transition-opacity ${
-                    isFaded ? "opacity-55" : "opacity-100"
-                  }`}
+                  className={`group flex cursor-pointer flex-col items-start gap-[2px] transition-opacity ${isFaded ? "opacity-55" : "opacity-100"
+                    }`}
                 >
                   <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] text-[var(--pn-text)] uppercase whitespace-nowrap">
                     {item.label}
                   </span>
                   <span
-                    className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${
-                      isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                    }`}
+                    className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                      }`}
                   />
                 </button>
               )
@@ -297,9 +290,8 @@ export function TopNav() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`group flex flex-col items-start gap-[2px] transition-opacity ${
-                  isFaded ? "opacity-55" : "opacity-100"
-                }`}
+                className={`group flex flex-col items-start gap-[2px] transition-opacity ${isFaded ? "opacity-55" : "opacity-100"
+                  }`}
               >
                 <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] text-[var(--pn-text)] uppercase whitespace-nowrap">
                   {item.label}
@@ -312,9 +304,8 @@ export function TopNav() {
                   )}
                 </span>
                 <span
-                  className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${
-                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                  }`}
+                  className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                    }`}
                 />
               </Link>
             )

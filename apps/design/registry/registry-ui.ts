@@ -199,4 +199,81 @@ export const ui: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "orb-demo",
+    description: "Basic",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/orb/orb-demo.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "orb-assistant",
+    description: "With content on top",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/orb/orb-assistant.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "orb-colors",
+    description: "Custom colours",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/orb/orb-colors.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "orb-hue",
+    description: "Hue",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/orb/orb-hue.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "orb-glow",
+    description: "Glow and motion",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/orb/orb-glow.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "orb-tilt",
+    description: "Tilt",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/orb/orb-tilt.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "orb-paused",
+    description: "Paused",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/orb/orb-paused.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
 ]

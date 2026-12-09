@@ -20,7 +20,17 @@ PREDICT uses a small set of colour tokens. Components never use raw colours; the
 
 ## Brand palette
 
-Mostly black and white, with **Predict Purple** (`oklch(0.3247 0.1762 297.04)`, `#420080`) as the one brand colour and lavender (`#EBE6FE`) as its soft partner. In dark mode `primary` lightens to `#8D5AD7` so it reads on black, still with white text on it. The app's Figma names are the same tokens: `brand` is `primary`, `lavender` is `secondary`, `subtle` is `muted-foreground`. Every brand hex is defined once, in the palette block at the top of `globals.css`. Use purple for the main action and brand moments, not large areas. See [Brand Guidelines](/docs/design/logos) for proportions and logo colours.
+Mostly black and white, with **Predict Purple** (`oklch(0.3247 0.1762 297.04)`, `#420080`) as the one brand colour and lavender (`#EBE6FE`) as its soft partner. `primary` is the same `#420080` in light and dark mode, always with white text on it. On black it is a fill, never text: for purple text or icons in dark mode, use `text-secondary-foreground` on a `bg-secondary` chip instead. The app's Figma names are the same tokens: `brand` is `primary`, `lavender` is `secondary`, `subtle` is `muted-foreground`. Every brand hex is defined once, in the palette block at the top of `globals.css`. Use purple for the main action and brand moments, not large areas. See [Brand Guidelines](/docs/design/logos) for proportions and logo colours.
+
+## Palette
+
+The raw colours. They live once, in the palette block at the top of `globals.css`, and the light and dark themes pick from them. Components never use these directly: use the semantic tokens below, which point at them. Click a name to copy it.
+
+<PaletteColors />
+
+- To change a brand colour everywhere, change it here. Every token that points at it follows.
+- `purple-400` (`#8D5AD7`) isn't used by any token right now. It is kept for purple that has to read as text on black (4.6:1).
+- Neutrals (black, white, greys) are written straight into the themes in OKLCH, because they have no hue to share.
 
 ## Tokens
 
@@ -43,6 +53,23 @@ Most surface tokens come with a `-foreground` partner for the text on top of it.
 | `bg-sidebar` | `text-sidebar-foreground` |
 
 `destructive` has no foreground token. Use white text on it, or use it as text and borders on a light tint, such as `bg-destructive/10 text-destructive`.
+
+## Text and feedback colours
+
+Text colours for app messages that aren't biomarker results. Each has a darker value on white and a lighter one on black.
+
+| Token | Use it for | Example |
+| --- | --- | --- |
+| `text-success` | Good news: in range, improved, synced | "Improved by 6% since March" |
+| `text-warning` | Needs attention, but not an error | "Retest due in 2 weeks" |
+| `text-danger` on `bg-danger-soft` | Destructive choices and their rows | "Delete account", "Stop subscription" |
+| `text-destructive` | Form errors and failed actions | "Card declined" |
+| `text-faint` | Chevrons, disabled labels, placeholder icons | `›` at the end of a row |
+
+- `danger` is for a choice the person makes (delete, stop). `destructive` is for something that went wrong. Use `bg-destructive` with white text for a filled delete button in a dialog.
+- `success` on white is 4.2:1: fine for 16px medium labels and up, too light for small body text. Pair it with an icon or arrow.
+- `faint` is low contrast on purpose (2.9:1 on white). It is decoration only; for readable secondary text use `text-muted-foreground`.
+- Don't use these for biomarker results. Results use the status colours below.
 
 ## Status colours
 
@@ -75,8 +102,10 @@ WCAG asks for a contrast of **4.5:1** for body text and **3:1** for large text (
 What this means in practice:
 
 - `foreground`, `muted-foreground`, `secondary-foreground`, and `accent-foreground` pass for any text size, in both modes.
-- Light mode: white on `primary` (`#420080`) passes easily (13.6:1), and so does `primary` as text on white.
-- Dark mode: `primary` is `#8D5AD7`. It passes as text on black (4.6:1), and white on it passes too (4.6:1). Pair `bg-primary` with `text-primary-foreground`.
+- White on `primary` (`#420080`) passes easily (13.6:1) in both modes, and `primary` as text on white passes too.
+- `primary` as text on black **fails** (about 1.5:1). In dark mode use it only as a fill with `text-primary-foreground`.
+- `warning` (6.4:1) and `danger` on `danger-soft` (9.1:1) pass as body text. `success` passes on black (11.3:1) but only for large text on white (4.2:1).
+- `faint` is decorative: 2.9:1 on white, 4.9:1 on black.
 - `destructive` as text passes on white (4.8:1) but only for large text on black (4.4:1). In dark mode, pair it with an icon or use it as a fill.
 - On white, **no status colour passes for body text**, and `normal`, `mild`, and `severe` are below 3:1 even for icons. Use them as fills and tints with a label, as above. On black, all five pass.
 
@@ -90,7 +119,8 @@ Two surfaces from the Figma app design, as tokens. Use them instead of writing s
 | Glass | `glass rounded-[24px]` (or `<Card variant="glass">`) | 90% white, a soft drop shadow, a white top highlight, and a blur. For rows and nav that float over the violet glow. |
 | Primary button | `bg-primary text-primary-foreground shadow-button` | The white inner highlight on filled buttons, tabs, and chips. |
 | Secondary button | `bg-secondary text-secondary-foreground shadow-button-soft` | Lavender with the soft inner shadow. |
-| Screen | `bg-canvas` | The grey (`#EFEFEF`) app canvas behind cards. |
+| Screen | `bg-canvas` | The grey (`#EFEFEF`) app canvas behind cards; near-black purple in dark mode. |
+| Tint | `bg-tint` | The palest purple wash, for selected rows and info panels. |
 | Glow | `bg-glow blur-[100px]` | The violet glow at the bottom of app screens. Stays `#420080` in both modes. |
 
 Each token has a dark-mode value in `globals.css`, so the same classes work in both themes.

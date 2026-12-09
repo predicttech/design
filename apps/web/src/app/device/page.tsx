@@ -4,6 +4,27 @@ import React, { useEffect, useState } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
 import PredictiveArcSignal from "@/src/components/originkit/ui/predictive-arc-03"
+import {
+  ScrollRevealText,
+  type RevealSegment,
+} from "@/src/components/home/scroll-reveal-text"
+
+const INTRO_MUTED = "text-[#24363f]/48 dark:text-white/45"
+const INTRO_UNDERLINE =
+  "underline decoration-[#6b35d9] decoration-2 underline-offset-8"
+
+// Module-level so the reveal effect isn't re-bound on every render.
+const INTRO_SEGMENTS: RevealSegment[] = [
+  { text: "Continuously talks to your ", className: INTRO_MUTED },
+  { text: "NMS", className: INTRO_UNDERLINE },
+  { text: ". All this time we have been a ", className: INTRO_MUTED },
+  { text: "passive listener", className: INTRO_UNDERLINE },
+  {
+    text: ". This is the first time you will be able to talk to ",
+    className: INTRO_MUTED,
+  },
+  { text: "muscle.", className: "text-[#6b35d9]" },
+]
 import { GlassButton } from "@workspace/ui/components/liquid-glass/glass-button"
 import { GlassTabs } from "@workspace/ui/components/liquid-glass/glass-tabs"
 import { GlassBadge } from "@workspace/ui/components/liquid-glass/glass-badge"
@@ -192,14 +213,21 @@ const HOTSPOTS = [
 ]
 
 const COLLABORATORS = [
-  "DRDO",
-  "IIT DELHI",
-  "HARVARD",
-  "STANFORD",
-  "NID",
-  "APOLLO",
-  "IISC",
-  "AIIMS",
+  { name: "IIT Delhi", src: "/logos/iitd.jpg" },
+  { name: "AIIMS", src: "/logos/aiims.jpg" },
+  { name: "Indian Institute of Science", src: "/logos/iis.jpg" },
+  { name: "Defence Institute of Advanced Technology", src: "/logos/deemed.jpg" },
+  { name: "National Institute of Design", src: "/logos/td.jpg" },
+  { name: "Stanford University", src: "/logos/su.jpg" },
+  { name: "Harvard Business School Online", src: "/logos/hbso.jpg" },
+  { name: "MIT Media Lab", src: "/logos/mit-media-lab.jpg" },
+  { name: "Oxford Brookes University", src: "/logos/obu.jpg" },
+  { name: "European Research Council", src: "/logos/erc.jpg" },
+  { name: "American Academy of Pain Medicine", src: "/logos/aapm.jpg" },
+  { name: "Nature", src: "/logos/nature.jpg" },
+  { name: "Aging", src: "/logos/aging.jpg" },
+  { name: "Geriatrics & Gerontology International", src: "/logos/ggi.jpg" },
+  { name: "Wiley", src: "/logos/wiley.jpg" },
 ]
 
 const DEVICE_NUMBERS = [1, 7, 14, 24, 42, 68, 88, 100]
@@ -309,24 +337,12 @@ export default function DevicePage() {
             <p className="font-mono text-[12px] tracking-[1.2px] text-[#24363f]/64 uppercase dark:text-white/60">
               [ A DAY WITH X · TELEMETRY ]
             </p>
-            <p className="font-display-predict text-[36px] leading-[44px] font-light tracking-[-1.2px] md:text-[56px] md:leading-[64px]">
-              <span className="text-[#24363f]/48 dark:text-white/45">
-                Continuously talks to your{" "}
-              </span>
-              <span className="underline decoration-[#6b35d9] decoration-2 underline-offset-8">
-                NMS
-              </span>
-              <span className="text-[#24363f]/48 dark:text-white/45">
-                . All this time we have been a{" "}
-              </span>
-              <span className="underline decoration-[#6b35d9] decoration-2 underline-offset-8">
-                passive listener
-              </span>
-              <span className="text-[#24363f]/48 dark:text-white/45">
-                . This is the first time you will be able to talk to{" "}
-              </span>
-              <span className="text-[#6b35d9]">muscle.</span>
-            </p>
+            <ScrollRevealText
+              as="p"
+              text={INTRO_SEGMENTS}
+              dimOpacity={0.15}
+              className="font-display-predict text-[36px] leading-[44px] font-light tracking-[-1.2px] md:text-[56px] md:leading-[64px]"
+            />
           </div>
           <div className="hidden min-h-[420px] lg:col-span-6 lg:block" />
         </div>
@@ -717,9 +733,6 @@ export default function DevicePage() {
                 </TabsContent>
               ))}
             </div>
-
-
-
           </div>
           <div className="pointer-events-none h-[300px] w-full sm:h-[380px] md:h-[440px] lg:absolute lg:inset-0 lg:z-0 lg:h-full">
             <ShowcaseDevice3D color={color} activeIndex={activeCapIdx} />
@@ -821,16 +834,25 @@ export default function DevicePage() {
           <p>[ X-100C · BATCH 01 ]</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {COLLABORATORS.map((org) => (
-            <div
-              key={org}
-              className="flex h-16 items-center justify-center rounded-full border border-[#24363f]/20 px-4 text-center font-mono text-[12px] tracking-[1.2px] uppercase dark:border-white/20"
+            <li
+              key={org.src}
+              className="overflow-hidden rounded-md border border-[#24363f]/20 bg-white dark:border-white/20"
             >
-              {org}
-            </div>
+              {/* JPGs carry their own white padding, so the tile is just a frame. */}
+              <img
+                src={org.src}
+                alt={org.name}
+                title={org.name}
+                width={389}
+                height={189}
+                loading="lazy"
+                className="aspect-[389/189] size-full object-contain"
+              />
+            </li>
           ))}
-        </div>
+        </ul>
 
         <div className="mx-auto flex max-w-[960px] flex-col items-center gap-6 py-8 text-center">
           <p className="font-mono text-[12px] tracking-[1.3px] text-[#24363f]/64 uppercase dark:text-white/64">

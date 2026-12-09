@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-hue",
+  "type": "registry:block",
+  "description": "Hue",
+  "files": [
+    {
+      "path": "registry/predict/ui/orb/orb-hue.tsx",
+      "content": "\"use client\"\n\nimport { Orb } from \"@workspace/ui/predict/orb\"\n\nconst HUES = [0, 120, 220]\n\nexport function OrbHue() {\n  return (\n    <div className=\"mx-auto grid w-full max-w-[540px] grid-cols-3 gap-4\">\n      {HUES.map((hue) => (\n        <div key={hue} className=\"flex flex-col items-center gap-2\">\n          <div className=\"aspect-square w-full\">\n            <Orb hue={hue} />\n          </div>\n          <span className=\"text-xs text-muted-foreground tabular-nums\">\n            hue {hue}°\n          </span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}
