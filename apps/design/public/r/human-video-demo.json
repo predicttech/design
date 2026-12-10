@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "human-video-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/ui/human-video/human-video-demo.tsx",
+      "content": "\"use client\"\n\nimport { HumanVideo } from \"@workspace/ui/predict/human-video\"\n\nexport function HumanVideoDemo() {\n  return <HumanVideo className=\"mx-auto w-full max-w-[280px]\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

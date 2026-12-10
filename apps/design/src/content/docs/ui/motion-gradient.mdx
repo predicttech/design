@@ -1,0 +1,111 @@
+---
+title: Motion Gradient
+description: "A soft gradient whose colours drift slowly, for heroes, cards and AI surfaces."
+---
+
+## Demos
+
+Shades of the brand primary drifting over the page background.
+
+<ComponentPreview name="motion-gradient-demo" />
+
+## Usage
+
+Use the motion gradient as a calm, living background: a hero, a feature card, or the surface behind the Predict assistant. Keep it behind content, never as the content itself, and use one per view so it stays special.
+
+Import it from `@workspace/ui/predict/motion-gradient`.
+
+```tsx
+import { MotionGradient } from "@workspace/ui/predict/motion-gradient"
+```
+
+It is a `div` that fills whatever size you give it. Children render on top.
+
+```tsx
+<MotionGradient className="aspect-video rounded-3xl p-8">
+  <h3>Your body, explained.</h3>
+</MotionGradient>
+```
+
+### Anatomy
+
+- **Background** — The flat colour behind everything, set by `backgroundColor`.
+- **Blobs** — Soft circles in shades of `color`: the colour itself, a lighter tint, a darker shade and a pale tint. Each drifts on its own loop, at a slightly different pace, so the pattern never repeats exactly.
+- **Grain** — An optional film-grain layer on top that hides banding in large gradients.
+
+### Colours
+
+The gradient is always made from one colour, `color`, which defaults to `var(--primary)`. The component mixes it with white and black to get its lighter and darker shades, so it follows the brand and the theme in light and dark without any other tokens. Keep the default for Predict surfaces.
+
+Pass `colors` only when you need exact blob colours, for example on a status screen.
+
+Check text on top of it for contrast against the darkest and lightest point the gradient reaches, not only its average.
+
+### Notes
+
+- It animates with CSS transforms through the Web Animations API, so it is cheap and needs no WebGL.
+- The gradient is `aria-hidden` and ignores the pointer. Children are normal, accessible markup.
+- It pauses while it is off screen.
+- With reduced motion turned on, the blobs stay still.
+
+## Examples
+
+### With content on top
+
+Put text inside it. Add `grain` on large surfaces.
+
+<ComponentPreview name="motion-gradient-hero" />
+
+### On a primary surface
+
+Set `backgroundColor="var(--primary)"` for a full brand surface, such as the assistant listening. Use `text-primary-foreground` on top.
+
+<ComponentPreview name="motion-gradient-surface" />
+
+### Cards
+
+Raise `scale` so the colour fills a small card, and give each card a slightly different `speed` so they don't move together.
+
+<ComponentPreview name="motion-gradient-card" />
+
+### Banner
+
+On a short strip, lower `blur` and `scale` so the shades stay visible.
+
+<ComponentPreview name="motion-gradient-banner" />
+
+### Avatar
+
+Round it for an assistant avatar. Scale `blur` with the size, about a quarter of the width.
+
+<ComponentPreview name="motion-gradient-avatar" />
+
+### Speed and softness
+
+Lower `speed` and raise `blur` for an idle state; raise `speed` for a busy or speaking state.
+
+<ComponentPreview name="motion-gradient-speed" />
+
+### Paused
+
+`paused` freezes the gradient on its current frame.
+
+<ComponentPreview name="motion-gradient-paused" />
+
+## Props
+
+Unlisted props pass through to the wrapping `div`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `string` | `"var(--primary)"` | Base colour. The blobs are shades of it. |
+| `colors` | `string[]` | shades of `color` | Exact blob colours, up to six. Overrides `color`. |
+| `backgroundColor` | `string` | `"var(--background)"` | The colour behind the blobs. |
+| `speed` | `number` | `1` | Animation speed. `1` is one loop about every 20 seconds. |
+| `blur` | `number` | `64` | Softness of the blobs, in pixels. |
+| `scale` | `number` | `1` | Blob size. `1` is about 70% of the box, `0.1` to `3`. |
+| `grain` | `number` | `0` | Film-grain strength, `0` to `1`. |
+| `paused` | `boolean` | `false` | Freezes the animation. |
+| `className` | `string` | — | Classes merged onto the wrapper. |
+
+`MotionGradientProps` is the type of the props.

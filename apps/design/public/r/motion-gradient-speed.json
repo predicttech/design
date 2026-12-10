@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-gradient-speed",
+  "type": "registry:block",
+  "description": "Speed and softness",
+  "files": [
+    {
+      "path": "registry/predict/ui/motion-gradient/motion-gradient-speed.tsx",
+      "content": "\"use client\"\n\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nconst VARIANTS = [\n  { label: \"Calm\", speed: 0.4, blur: 80 },\n  { label: \"Default\", speed: 1, blur: 64 },\n  { label: \"Lively\", speed: 3, blur: 40 },\n]\n\nexport function MotionGradientSpeed() {\n  return (\n    <div className=\"grid w-full max-w-[560px] grid-cols-3 gap-4\">\n      {VARIANTS.map((v) => (\n        <div key={v.label} className=\"flex flex-col items-center gap-2\">\n          <MotionGradient\n            speed={v.speed}\n            blur={v.blur}\n            className=\"aspect-square w-full rounded-2xl\"\n          />\n          <span className=\"text-xs text-muted-foreground\">{v.label}</span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

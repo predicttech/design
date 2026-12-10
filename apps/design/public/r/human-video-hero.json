@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "human-video-hero",
+  "type": "registry:block",
+  "description": "With content",
+  "files": [
+    {
+      "path": "registry/predict/ui/human-video/human-video-hero.tsx",
+      "content": "\"use client\"\n\nimport { HumanVideo } from \"@workspace/ui/predict/human-video\"\n\nexport function HumanVideoHero() {\n  return (\n    <div className=\"grid w-full max-w-[640px] grid-cols-[1fr_auto] items-center gap-6 rounded-3xl border p-6\">\n      <div className=\"flex flex-col gap-3\">\n        <span className=\"text-xs font-medium tracking-widest text-muted-foreground uppercase\">\n          Digital twin\n        </span>\n        <h3 className=\"text-2xl font-semibold text-foreground\">\n          See your body the way your data does.\n        </h3>\n        <p className=\"text-sm text-muted-foreground\">\n          Sleep, recovery and glucose, mapped onto one living model of you.\n        </p>\n      </div>\n      <HumanVideo\n        label=\"A glowing human figure turning slowly\"\n        className=\"w-40 sm:w-48\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

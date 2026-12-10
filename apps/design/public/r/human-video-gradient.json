@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "human-video-gradient",
+  "type": "registry:block",
+  "description": "On a motion gradient",
+  "files": [
+    {
+      "path": "registry/predict/ui/human-video/human-video-gradient.tsx",
+      "content": "\"use client\"\n\nimport { HumanVideo } from \"@workspace/ui/predict/human-video\"\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nexport function HumanVideoGradient() {\n  return (\n    <MotionGradient\n      scale={0.9}\n      speed={0.6}\n      className=\"flex w-full max-w-[360px] justify-center rounded-3xl border\"\n    >\n      <HumanVideo className=\"w-full\" />\n    </MotionGradient>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

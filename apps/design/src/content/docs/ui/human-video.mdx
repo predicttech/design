@@ -1,0 +1,91 @@
+---
+title: Human Video
+description: "The Predict human: a glowing figure that turns slowly, in a light and a dark version."
+---
+
+## Demos
+
+The figure follows the theme. Switch between light and dark to see it change video.
+
+<ComponentPreview name="human-video-demo" />
+
+## Usage
+
+Use the human to stand for the person's body: the digital twin, a body overview, or a hero that introduces Predict. Use one per screen, beside or behind the content it explains.
+
+Import it from `@workspace/ui/predict/human-video`.
+
+```tsx
+import { HumanVideo } from "@workspace/ui/predict/human-video"
+```
+
+It keeps the video's 9:16 shape, so set only a width.
+
+```tsx
+<HumanVideo className="w-48" />
+```
+
+### Videos
+
+There are two versions of the same clip:
+
+| Theme | File | Backdrop |
+| --- | --- | --- |
+| Light | `/app/human-white.mp4` | White |
+| Dark | `/app/human-black.mp4` | Black |
+
+These are the default `lightSrc` and `darkSrc`, served from `apps/design/public/app`. In another app, copy the files into its `public` folder or pass your own paths.
+
+### Blending
+
+With `blend` on, the white backdrop is multiplied away in light mode and the black backdrop is screened away in dark mode. The figure then sits on any surface, including a [motion gradient](/docs/ui/motion-gradient), without a visible box. Turn `blend` off to show the video's own backdrop.
+
+### Notes
+
+- It loads no video until it knows the theme, so the server never sends the wrong one. Only one of the two files is fetched.
+- It plays muted and in a loop, only while it is on screen.
+- With reduced motion turned on, it doesn't play.
+- The video is `aria-hidden` unless you pass a `label`. Add one when the figure carries meaning on its own.
+- The files are large: `human-black.mp4` is about 61 MB and `human-white.mp4` about 22 MB. Compress them before shipping to production.
+
+## Examples
+
+### Light and dark
+
+`theme` forces one version. Here `blend` is off so you can see each backdrop.
+
+<ComponentPreview name="human-video-themes" />
+
+### On a motion gradient
+
+With `blend` on, the figure sits straight on the gradient.
+
+<ComponentPreview name="human-video-gradient" />
+
+### With content
+
+Place it beside the text it illustrates, and give it a `label`.
+
+<ComponentPreview name="human-video-hero" />
+
+### Paused
+
+`paused` freezes the figure on its current frame.
+
+<ComponentPreview name="human-video-paused" />
+
+## Props
+
+Unlisted props pass through to the wrapping `div`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `lightSrc` | `string` | `"/app/human-white.mp4"` | Video for light backgrounds. |
+| `darkSrc` | `string` | `"/app/human-black.mp4"` | Video for dark backgrounds. |
+| `theme` | `"auto" \| "light" \| "dark"` | `"auto"` | Which video to play. `auto` follows the page theme. |
+| `blend` | `boolean` | `true` | Blends the backdrop into the surface behind. |
+| `paused` | `boolean` | `false` | Freezes the video. |
+| `label` | `string` | — | Accessible description. Without it the video is hidden from screen readers. |
+| `className` | `string` | — | Classes merged onto the wrapper. |
+
+`HumanVideoProps` is the type of the props.

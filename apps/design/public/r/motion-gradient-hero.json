@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-gradient-hero",
+  "type": "registry:block",
+  "description": "With content on top",
+  "files": [
+    {
+      "path": "registry/predict/ui/motion-gradient/motion-gradient-hero.tsx",
+      "content": "\"use client\"\n\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nexport function MotionGradientHero() {\n  return (\n    <MotionGradient\n      grain={0.35}\n      className=\"flex aspect-video w-full max-w-[560px] flex-col items-start justify-end gap-2 rounded-3xl p-8\"\n    >\n      <span className=\"text-xs font-medium tracking-widest text-muted-foreground uppercase\">\n        Predict AI\n      </span>\n      <h3 className=\"text-2xl font-semibold text-foreground\">\n        Your body, explained.\n      </h3>\n    </MotionGradient>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

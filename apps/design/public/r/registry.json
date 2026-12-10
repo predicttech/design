@@ -277,6 +277,149 @@
       ]
     },
     {
+      "name": "motion-gradient-demo",
+      "description": "Basic",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "motion-gradient-hero",
+      "description": "With content on top",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-hero.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "motion-gradient-surface",
+      "description": "On a primary surface",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-surface.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "motion-gradient-card",
+      "description": "Cards",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "motion-gradient-banner",
+      "description": "Banner",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-banner.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "motion-gradient-avatar",
+      "description": "Avatar",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-avatar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "motion-gradient-speed",
+      "description": "Speed and softness",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-speed.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "motion-gradient-paused",
+      "description": "Paused",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/motion-gradient/motion-gradient-paused.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "human-video-demo",
+      "description": "Basic",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/human-video/human-video-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "human-video-themes",
+      "description": "Light and dark",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/human-video/human-video-themes.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "human-video-gradient",
+      "description": "On a motion gradient",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/human-video/human-video-gradient.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "human-video-hero",
+      "description": "With content",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/human-video/human-video-hero.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "human-video-paused",
+      "description": "Paused",
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "registry/predict/ui/human-video/human-video-paused.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "age-calculator-demo",
       "description": "Basic",
       "type": "registry:block",

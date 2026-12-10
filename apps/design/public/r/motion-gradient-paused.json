@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-gradient-paused",
+  "type": "registry:block",
+  "description": "Paused",
+  "files": [
+    {
+      "path": "registry/predict/ui/motion-gradient/motion-gradient-paused.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { Button } from \"@workspace/ui/components/button\"\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nexport function MotionGradientPaused() {\n  const [paused, setPaused] = useState(false)\n  return (\n    <div className=\"flex w-full max-w-[560px] flex-col items-center gap-4\">\n      <MotionGradient\n        paused={paused}\n        className=\"aspect-video w-full rounded-3xl\"\n      />\n      <Button variant=\"outline\" onClick={() => setPaused((p) => !p)}>\n        {paused ? \"Play\" : \"Pause\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

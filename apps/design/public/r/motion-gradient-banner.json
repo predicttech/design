@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-gradient-banner",
+  "type": "registry:block",
+  "description": "Banner",
+  "files": [
+    {
+      "path": "registry/predict/ui/motion-gradient/motion-gradient-banner.tsx",
+      "content": "\"use client\"\n\nimport { Button } from \"@workspace/ui/components/button\"\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nexport function MotionGradientBanner() {\n  return (\n    <MotionGradient\n      blur={40}\n      scale={0.8}\n      className=\"flex w-full max-w-[560px] items-center justify-between gap-4 rounded-2xl border px-5 py-4\"\n    >\n      <div>\n        <p className=\"font-medium text-foreground\">Your weekly report is ready</p>\n        <p className=\"text-sm text-muted-foreground\">7 insights from your data</p>\n      </div>\n      <Button size=\"sm\">Open</Button>\n    </MotionGradient>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

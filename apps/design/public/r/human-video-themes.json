@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "human-video-themes",
+  "type": "registry:block",
+  "description": "Light and dark",
+  "files": [
+    {
+      "path": "registry/predict/ui/human-video/human-video-themes.tsx",
+      "content": "\"use client\"\n\nimport { HumanVideo } from \"@workspace/ui/predict/human-video\"\n\nexport function HumanVideoThemes() {\n  return (\n    <div className=\"grid w-full max-w-[480px] grid-cols-2 gap-4\">\n      <div className=\"flex flex-col items-center gap-2\">\n        <HumanVideo\n          theme=\"light\"\n          blend={false}\n          className=\"w-full rounded-2xl border\"\n        />\n        <span className=\"text-xs text-muted-foreground\">Light · human-white</span>\n      </div>\n      <div className=\"flex flex-col items-center gap-2\">\n        <HumanVideo\n          theme=\"dark\"\n          blend={false}\n          className=\"w-full rounded-2xl border\"\n        />\n        <span className=\"text-xs text-muted-foreground\">Dark · human-black</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

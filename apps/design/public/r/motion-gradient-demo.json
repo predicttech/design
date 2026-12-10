@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-gradient-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/ui/motion-gradient/motion-gradient-demo.tsx",
+      "content": "\"use client\"\n\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nexport function MotionGradientDemo() {\n  return <MotionGradient className=\"aspect-video w-full max-w-[560px] rounded-3xl\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

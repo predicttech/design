@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-gradient-avatar",
+  "type": "registry:block",
+  "description": "Avatar",
+  "files": [
+    {
+      "path": "registry/predict/ui/motion-gradient/motion-gradient-avatar.tsx",
+      "content": "\"use client\"\n\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nconst SIZES = [\n  { size: \"size-10\", blur: 8 },\n  { size: \"size-16\", blur: 12 },\n  { size: \"size-24\", blur: 20 },\n  { size: \"size-32\", blur: 28 },\n]\n\nexport function MotionGradientAvatar() {\n  return (\n    <div className=\"flex items-end gap-6\">\n      {SIZES.map((s) => (\n        <MotionGradient\n          key={s.size}\n          blur={s.blur}\n          speed={1.5}\n          className={`${s.size} rounded-full`}\n        />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

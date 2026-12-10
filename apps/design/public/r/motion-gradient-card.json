@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-gradient-card",
+  "type": "registry:block",
+  "description": "Cards",
+  "files": [
+    {
+      "path": "registry/predict/ui/motion-gradient/motion-gradient-card.tsx",
+      "content": "\"use client\"\n\nimport { MotionGradient } from \"@workspace/ui/predict/motion-gradient\"\n\nconst CARDS = [\n  { title: \"Recovery\", value: \"86%\", note: \"Ready to train\" },\n  { title: \"Bio age\", value: \"29\", note: \"4 years younger\" },\n]\n\nexport function MotionGradientCard() {\n  return (\n    <div className=\"grid w-full max-w-[560px] grid-cols-2 gap-4\">\n      {CARDS.map((card, i) => (\n        <MotionGradient\n          key={card.title}\n          scale={1.3}\n          speed={0.6 + i * 0.3}\n          className=\"flex aspect-[4/5] flex-col justify-between rounded-2xl border p-5\"\n        >\n          <span className=\"text-sm text-muted-foreground\">{card.title}</span>\n          <div>\n            <p className=\"text-4xl font-semibold text-foreground tabular-nums\">\n              {card.value}\n            </p>\n            <p className=\"text-sm text-muted-foreground\">{card.note}</p>\n          </div>\n        </MotionGradient>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

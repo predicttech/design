@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "human-video-paused",
+  "type": "registry:block",
+  "description": "Paused",
+  "files": [
+    {
+      "path": "registry/predict/ui/human-video/human-video-paused.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { Button } from \"@workspace/ui/components/button\"\nimport { HumanVideo } from \"@workspace/ui/predict/human-video\"\n\nexport function HumanVideoPaused() {\n  const [paused, setPaused] = useState(false)\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <HumanVideo paused={paused} className=\"w-full max-w-[240px]\" />\n      <Button variant=\"outline\" size=\"sm\" onClick={() => setPaused((p) => !p)}>\n        {paused ? \"Play\" : \"Pause\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}
