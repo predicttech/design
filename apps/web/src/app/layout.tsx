@@ -6,7 +6,7 @@ import { PredictStoreProvider } from "@/src/components/store/predict-store"
 import { TopNav } from "@/src/components/layout/top-nav"
 import { SiteFooter } from "@/src/components/layout/site-footer"
 import { CartDrawer } from "@/src/components/store/cart-drawer"
-import { fontRoboto, fontSans } from "@/src/lib/fonts"
+import { fontSans } from "@/src/lib/fonts"
 import "./globals.css"
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://predict.fit"
@@ -33,7 +33,7 @@ export default function RootLayout({
     <html
       lang="en-GB"
       suppressHydrationWarning
-      className={cn("antialiased font-sans", fontSans.variable, fontRoboto.variable)}
+      className={cn("antialiased font-sans", fontSans.variable)}
     >
       <body className="min-h-screen bg-[var(--pn-bg)] text-[var(--pn-text)]">
         <GlassStyles />

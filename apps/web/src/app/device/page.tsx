@@ -81,7 +81,7 @@ const SOLUTIONS = [
       { label: "Battery Life", value: "8 Days", fill: 80 },
       { label: "Placement", value: "Joint", fill: 76 },
     ],
-    videoImage: "/landing/ecosystem-runner.jpg",
+    videoImage: "/landing/joint.jpg",
     tags: ["Non-invasive sENMG", "Motion Units", "Temperature Sensor", "Injury Prediction"],
   },
   {
@@ -99,7 +99,7 @@ const SOLUTIONS = [
       { label: "Build Rating", value: "IP68", fill: 90 },
       { label: "R&D Roots", value: "2015", fill: 75 },
     ],
-    videoImage: "/landing/ecosystem-meditation.jpg",
+    videoImage: "/landing/auto.jpg",
     tags: ["FES Recovery", "Haptic Feedback", "Muscle Stiffness", "All-day Comfort"],
   },
   {
@@ -117,7 +117,7 @@ const SOLUTIONS = [
       { label: "OS Support", value: "iOS/And 6+", fill: 85 },
       { label: "Batch Limit", value: "100", fill: 65 },
     ],
-    videoImage: "/landing/ecosystem-runner-woman.jpg",
+    videoImage: "/landing/glucose.jpg",
     tags: ["Glucose Stabilization", "Inbuilt AI", "Metabolic Health", "Telemetry"],
   },
   {
@@ -135,7 +135,7 @@ const SOLUTIONS = [
       { label: "Regions", value: "US/UAE/IN", fill: 78 },
       { label: "Shipping", value: "Q3 2027", fill: 72 },
     ],
-    videoImage: "/landing/hero-runner.jpg",
+    videoImage: "/landing/ergono.jpg",
     tags: ["Sits on Joint", "All-day Comfort", "Built to Last", "8 Days Battery"],
   },
 ] as const
@@ -188,7 +188,7 @@ const HOTSPOTS = [
     body: "Live nutrition screen and gamification protocols adapt daily macros and training load to your sENMG recovery score.",
     level: "sync: active",
     bars: 3,
-    image: "/landing/ecosystem-supplements.jpg",
+    image: "/landing/11.jpg",
   },
   {
     id: "02",
@@ -198,7 +198,7 @@ const HOTSPOTS = [
     body: "Share mobility, stiffness, and glucose stabilization trends seamlessly with family members and care teams.",
     level: "care: linked",
     bars: 2,
-    image: "/landing/ecosystem-tablet.jpg",
+    image: "/landing/12.jpg",
   },
   {
     id: "03",
@@ -208,7 +208,7 @@ const HOTSPOTS = [
     body: "Interactive rotating digital twin with cloud effect modelling your neuromuscular system and biological muscle age.",
     level: "twin: 3D live",
     bars: 3,
-    image: "/landing/ecosystem-yoga.jpg",
+    image: "/landing/13.jpg",
   },
 ]
 
@@ -238,6 +238,9 @@ export default function DevicePage() {
   const [color, setColor] = useState<DeviceColor>("Black")
   const [deviceNo, setDeviceNo] = useState<number>(1)
   const [editionTab, setEditionTab] = useState<EditionTab>("pioneer")
+  const [solutionKey, setSolutionKey] = useState<string>(SOLUTIONS[0].key)
+  const activeSolution =
+    SOLUTIONS.find((sol) => sol.key === solutionKey) ?? SOLUTIONS[0]
   const [email, setEmail] = useState("")
   const [notified, setNotified] = useState(false)
   const [capKey, setCapKey] = useState<string>(CAPABILITIES[0].title)
@@ -595,7 +598,7 @@ export default function DevicePage() {
       {/* SECTION 5: SOLUTIONS / OUTCOME (bg-white, oversized tabs + metric progress bars + visual) */}
       <section id="solutions" className="relative z-10 flex flex-col bg-white px-4 pb-20 pt-16 md:px-6 dark:bg-black">
         <div className="flex flex-col items-end justify-between gap-6 border-t border-[#24363f]/24 pt-12 pb-8 lg:flex-row lg:items-start lg:pb-16 dark:border-white/20">
-          <h2 className="font-display-predict order-last w-full text-[64px] leading-[64px] font-light tracking-[-3px] text-[#c7cccb] md:text-[120px] md:leading-[110px] lg:order-none lg:w-auto lg:text-[200px] lg:leading-[185px] lg:tracking-[-10px]">
+          <h2 className="font-display-predict w-full text-xl font-light text-[#c7cccb] md:text-xl lg:text-5xl">
             Outcome
           </h2>
           <div className="flex h-8 shrink-0 items-center justify-center rounded-full border border-[#24363f]/24 px-4 dark:border-white/24">
@@ -606,85 +609,77 @@ export default function DevicePage() {
         </div>
 
         {/* Horizontal Tab Switcher */}
-        <Tabs defaultValue={SOLUTIONS[0].key} className="w-full gap-0">
-          <div className="overflow-x-auto border-b border-[#24363f]/24 pb-4 dark:border-white/20">
-            <TabsList className="h-auto w-fit">
-              {SOLUTIONS.map((sol) => (
-                <TabsTrigger
-                  key={sol.key}
-                  value={sol.key}
-                  className="font-display-predict px-3.5 py-2 text-sm font-light tracking-[-0.3px] md:px-5 md:py-2.5 md:text-xl"
-                >
-                  {sol.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
+        <div className="w-full">
+          {/* Phones: sideways scroll only, scrollbar hidden. Wider screens fit
+              all four tabs, so no overflow at all (the glass lens can draw
+              past the pill while it slides). */}
+          <div className="overflow-x-auto overflow-y-hidden border-b border-[#24363f]/24 py-1 pb-4 [scrollbar-width:none] sm:overflow-visible dark:border-white/20 [&::-webkit-scrollbar]:hidden">
+            <GlassTabs
+              aria-label="Outcome"
+              value={solutionKey}
+              onValueChange={setSolutionKey}
+              size="lg"
+              options={SOLUTIONS.map((sol) => ({ value: sol.key, label: sol.label }))}
+            />
           </div>
 
           {/* 12-Col Content + Visual */}
-          {SOLUTIONS.map((sol) => (
-            <TabsContent
-              key={sol.key}
-              value={sol.key}
-              className="grid grid-cols-1 gap-10 pt-10 lg:grid-cols-12"
-            >
-              <div className="flex flex-col justify-between gap-10 lg:col-span-5">
-                <div className="flex flex-col gap-5 text-[20px] leading-[28px] font-light md:text-[24px] md:leading-[32px]">
-                  <p>{sol.desc1}</p>
-                  <p className="opacity-75">{sol.desc2}</p>
-                </div>
-
-                {/* Riotters-style 2-Col Metric Rows with Hairline Fill */}
-                <div className="grid grid-cols-2">
-                  {sol.metrics.map((m, i) => (
-                    <div
-                      key={m.label}
-                      className={`relative flex h-[82px] flex-col justify-center border-t border-[#24363f]/24 px-3 ${i >= sol.metrics.length - 2 ? "border-b" : ""
-                        } dark:border-white/20`}
-                    >
-                      <div
-                        className="pointer-events-none absolute inset-y-0 left-0 bg-[#24363f]/5 dark:bg-white/5"
-                        style={{ width: `${m.fill}%` }}
-                      />
-                      <span className="relative font-mono text-[11px] text-[#24363f]/64 uppercase dark:text-white/64">
-                        {m.label}
-                      </span>
-                      <span className="relative font-display-predict text-[24px] font-light md:text-[30px]">
-                        {m.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+          <div
+            key={activeSolution.key}
+            className="grid grid-cols-1 gap-10 pt-10 lg:grid-cols-12"
+          >
+            <div className="flex flex-col justify-between gap-10 lg:col-span-5">
+              <div className="flex flex-col gap-5 text-[20px] leading-[28px] font-light md:text-[24px] md:leading-[32px]">
+                <p>{activeSolution.desc1}</p>
+                <p className="opacity-75">{activeSolution.desc2}</p>
               </div>
 
-              <div className="flex flex-col gap-4 lg:col-span-7">
-                <div className="relative h-[360px] w-full overflow-hidden rounded-[8px] md:h-[580px]">
-                  <img
-                    src={sol.videoImage}
-                    alt={sol.label}
-                    className="size-full object-cover"
-                  />
-                </div>
-                <div className="flex flex-wrap justify-end gap-2">
-                  {sol.tags.map((tag) => (
-                    <GlassBadge
-                      key={tag}
-                      className="border border-[#24363f]/24 bg-transparent font-mono text-[11px] font-normal text-[#24363f]/75 uppercase dark:border-white/24 dark:text-white/75"
-                    >
-                      {tag}
-                    </GlassBadge>
-                  ))}
-                </div>
+              {/* Riotters-style 2-Col Metric Rows with Hairline Fill */}
+              <div className="grid grid-cols-2">
+                {activeSolution.metrics.map((m, i) => (
+                  <div
+                    key={m.label}
+                    className={`relative flex h-[82px] flex-col justify-center border-t border-[#24363f]/24 px-3 ${i >= activeSolution.metrics.length - 2 ? "border-b" : ""
+                      } dark:border-white/20`}
+                  >
+                    <span className="relative font-mono text-[11px] text-[#24363f]/64 uppercase dark:text-white/64">
+                      {m.label}
+                    </span>
+                    <span className="relative font-display-predict text-[24px] font-light md:text-[30px]">
+                      {m.value}
+                    </span>
+                  </div>
+                ))}
               </div>
-            </TabsContent>
-          ))}
-        </Tabs>
+            </div>
+
+            <div className="flex flex-col gap-4 lg:col-span-7">
+              <div className="relative h-[360px] w-full overflow-hidden rounded-[8px] md:h-[580px]">
+                <img
+                  src={activeSolution.videoImage}
+                  alt={activeSolution.label}
+                  className="size-full object-cover"
+                />
+              </div>
+              <div className="flex flex-wrap justify-end gap-2">
+                {activeSolution.tags.map((tag) => (
+                  <GlassBadge
+                    key={tag}
+                    className="bg-primary text-primary-foreground"
+                  >
+                    {tag}
+                  </GlassBadge>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* SECTION 6: CAPABILITIES / SCIENCE (bg-white, 3-col sticky architectural selector) */}
       <section id="capabilities" className="relative z-10 border-t border-[#24363f]/24 bg-white px-4 py-16 md:px-6 dark:border-white/20 dark:bg-black">
         <div className="flex flex-col items-end justify-between gap-6 pb-10 lg:flex-row lg:items-start">
-          <h2 className="font-display-predict order-last w-full text-[64px] leading-[64px] font-light tracking-[-3px] text-[#c7cccb] md:text-[120px] md:leading-[110px] lg:order-none lg:w-auto lg:text-[200px] lg:leading-[185px] lg:tracking-[-10px]">
+          <h2 className="font-display-predict w-full text-xl font-light text-[#c7cccb] md:text-xl lg:text-5xl">
             Science
           </h2>
           <div className="flex h-8 shrink-0 items-center justify-center rounded-full border border-[#24363f]/24 px-4 dark:border-white/24">
@@ -743,7 +738,7 @@ export default function DevicePage() {
       {/* SECTION 7: SOFTWARE / ECOSYSTEM HOTSPOT CANVAS (bg-white) */}
       <section id="software" className="relative z-10 flex flex-col bg-white px-4 py-16 md:px-6 dark:bg-black">
         <div className="flex flex-col items-end justify-between gap-6 border-t border-[#24363f]/24 pt-12 pb-8 lg:flex-row lg:items-start lg:pb-16 dark:border-white/20">
-          <h2 className="font-display-predict order-last w-full text-[64px] leading-[64px] font-light tracking-[-3px] text-[#c7cccb] md:text-[120px] md:leading-[110px] lg:order-none lg:w-auto lg:text-[200px] lg:leading-[185px] lg:tracking-[-10px]">
+          <h2 className="font-display-predict w-full text-xl font-light text-[#c7cccb] md:text-xl lg:text-5xl">
             Ecosystem
           </h2>
           <div className="flex h-8 shrink-0 items-center justify-center rounded-full border border-[#24363f]/24 px-4 dark:border-white/24">
@@ -858,7 +853,7 @@ export default function DevicePage() {
           <p className="font-mono text-[12px] tracking-[1.3px] text-[#24363f]/64 uppercase dark:text-white/64">
             Experience the future
           </p>
-          <h2 className="font-display-predict text-[48px] leading-[52px] font-light tracking-[-2px] sm:text-[76px] sm:leading-[80px] md:text-[104px] md:leading-[106px]">
+          <h2 className="font-display-predict text-xl font-light md:text-xl lg:text-5xl">
             Muscle Intelligence
           </h2>
           <div className="flex items-center gap-3">

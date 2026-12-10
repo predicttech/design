@@ -30,7 +30,7 @@
   body {
     background-color: var(--pn-bg);
     color: var(--pn-text);
-    font-family: var(--font-roboto), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
@@ -40,5 +40,5 @@
 }
 
 .font-ui-predict {
-  font-family: var(--font-roboto), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
