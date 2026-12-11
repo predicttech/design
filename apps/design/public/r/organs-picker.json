@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organs-picker",
+  "type": "registry:block",
+  "description": "All organs",
+  "files": [
+    {
+      "path": "registry/predict/ui/organs/organs-picker.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { cn } from \"@workspace/ui/lib/utils\"\nimport { ORGANS } from \"@workspace/ui/predict/organs\"\n\nexport function OrgansPicker() {\n  const [id, setId] = useState(\"brain\")\n  const organ = ORGANS.find((o) => o.id === id) ?? ORGANS[0]!\n  const { Component } = organ\n\n  return (\n    <div className=\"flex w-full max-w-[640px] flex-col gap-4\">\n      <div role=\"group\" aria-label=\"Organ\" className=\"flex flex-wrap gap-2\">\n        {ORGANS.map((o) => (\n          <button\n            key={o.id}\n            type=\"button\"\n            aria-pressed={o.id === id}\n            onClick={() => setId(o.id)}\n            className={cn(\n              \"h-8 rounded-full border px-3 text-xs transition-colors\",\n              o.id === id\n                ? \"border-primary bg-primary text-primary-foreground\"\n                : \"text-muted-foreground hover:text-foreground\"\n            )}\n          >\n            {o.name}\n          </button>\n        ))}\n      </div>\n      <Component key={organ.id} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

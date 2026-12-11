@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organs-card",
+  "type": "registry:block",
+  "description": "In a card",
+  "files": [
+    {
+      "path": "registry/predict/ui/organs/organs-card.tsx",
+      "content": "\"use client\"\n\nimport { Liver } from \"@workspace/ui/predict/organs/liver\"\n\nexport function OrgansCard() {\n  return (\n    <div className=\"grid w-full max-w-[640px] overflow-hidden rounded-3xl border sm:grid-cols-2\">\n      <Liver\n        controls={false}\n        className=\"h-72 rounded-none border-0 sm:h-full\"\n      />\n      <div className=\"flex flex-col justify-center gap-2 p-6\">\n        <span className=\"text-xs font-medium tracking-widest text-muted-foreground uppercase\">\n          Liver health\n        </span>\n        <p className=\"text-4xl font-semibold text-foreground tabular-nums\">ALT 24</p>\n        <p className=\"text-sm text-muted-foreground\">\n          U/L · within range. Your liver enzymes are steady since your last test.\n        </p>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

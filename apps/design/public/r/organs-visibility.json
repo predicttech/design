@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organs-visibility",
+  "type": "registry:block",
+  "description": "Showing and hiding parts",
+  "files": [
+    {
+      "path": "registry/predict/ui/organs/organs-visibility.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { Lungs, lungsModel } from \"@workspace/ui/predict/organs/lungs\"\n\nconst GROUPS = [...new Set(lungsModel.structures.map((s) => s.group))]\n\nexport function OrgansVisibility() {\n  const [hidden, setHidden] = useState<Set<string>>(new Set())\n  const visibility = Object.fromEntries(\n    lungsModel.structures.map((s) => [s.id, !hidden.has(s.group)])\n  )\n\n  return (\n    <div className=\"flex w-full max-w-[640px] flex-col gap-4\">\n      <fieldset className=\"flex flex-wrap gap-x-5 gap-y-2\">\n        <legend className=\"sr-only\">Show parts</legend>\n        {GROUPS.map((group) => (\n          <label key={group} className=\"flex items-center gap-2 text-sm\">\n            <input\n              type=\"checkbox\"\n              className=\"accent-primary\"\n              checked={!hidden.has(group)}\n              onChange={() =>\n                setHidden((prev) => {\n                  const next = new Set(prev)\n                  if (next.has(group)) next.delete(group)\n                  else next.add(group)\n                  return next\n                })\n              }\n            />\n            {group}\n          </label>\n        ))}\n      </fieldset>\n      <Lungs visibility={visibility} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

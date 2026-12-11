@@ -29,6 +29,7 @@ import {
   MascotUsage,
   MinimumSize,
 } from "./src/components/design/logo-section"
+import { OrgansGallery } from "./src/components/design/organs-gallery"
 import {
   ChartColors,
   ColorTokens,
@@ -331,6 +332,7 @@ export const mdxComponents = {
   DataStyles,
   FontFamilies,
   NumberStyles,
+  OrgansGallery,
   PaletteColors,
   StatusColors,
   TypeDoAvoid,

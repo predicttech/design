@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organs-controls",
+  "type": "registry:block",
+  "description": "Your own controls",
+  "files": [
+    {
+      "path": "registry/predict/ui/organs/organs-controls.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { Button } from \"@workspace/ui/components/button\"\nimport type { OrganViewerHandle } from \"@workspace/ui/predict/organs/organ-viewer\"\nimport { Brain, brainModel } from \"@workspace/ui/predict/organs/brain\"\n\nexport function OrgansControls() {\n  const viewer = useRef<OrganViewerHandle>(null)\n\n  return (\n    <div className=\"flex w-full max-w-[640px] flex-col gap-4\">\n      <Brain ref={viewer} controls={false} />\n      <div className=\"flex flex-wrap gap-2\">\n        {brainModel.views.map((v) => (\n          <Button\n            key={v.name}\n            variant=\"outline\"\n            size=\"sm\"\n            onClick={() => viewer.current?.setView(v.name)}\n          >\n            {v.name}\n          </Button>\n        ))}\n        <Button variant=\"outline\" size=\"sm\" onClick={() => viewer.current?.rotate(0.6)}>\n          Rotate\n        </Button>\n        <Button variant=\"outline\" size=\"sm\" onClick={() => viewer.current?.reset()}>\n          Reset\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

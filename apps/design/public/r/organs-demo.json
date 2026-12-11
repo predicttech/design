@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organs-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/ui/organs/organs-demo.tsx",
+      "content": "\"use client\"\n\nimport { Heart } from \"@workspace/ui/predict/organs/heart\"\n\nexport function OrgansDemo() {\n  return <Heart className=\"w-full max-w-[560px]\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

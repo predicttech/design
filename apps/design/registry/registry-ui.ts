@@ -419,4 +419,70 @@ export const ui: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "organs-demo",
+    description: "Basic",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/organs/organs-demo.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "organs-picker",
+    description: "All organs",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/organs/organs-picker.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "organs-selection",
+    description: "Selecting structures",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/organs/organs-selection.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "organs-visibility",
+    description: "Showing and hiding parts",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/organs/organs-visibility.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "organs-controls",
+    description: "Your own controls",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/organs/organs-controls.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "organs-card",
+    description: "In a card",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/organs/organs-card.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
 ]

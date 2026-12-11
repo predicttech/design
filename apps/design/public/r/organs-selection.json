@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organs-selection",
+  "type": "registry:block",
+  "description": "Selecting structures",
+  "files": [
+    {
+      "path": "registry/predict/ui/organs/organs-selection.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { cn } from \"@workspace/ui/lib/utils\"\nimport { Kidneys, kidneysModel } from \"@workspace/ui/predict/organs/kidneys\"\n\nexport function OrgansSelection() {\n  const [selectedId, setSelectedId] = useState<string | null>(null)\n  const selected = kidneysModel.structures.find((s) => s.id === selectedId)\n\n  return (\n    <div className=\"grid w-full max-w-[720px] gap-4 md:grid-cols-[1fr_220px]\">\n      <Kidneys selectedId={selectedId} onSelectionChange={setSelectedId} />\n      <div className=\"flex flex-col gap-3\">\n        <ul className=\"flex flex-col gap-1\">\n          {kidneysModel.structures.map((s) => (\n            <li key={s.id}>\n              <button\n                type=\"button\"\n                aria-pressed={s.id === selectedId}\n                onClick={() => setSelectedId(s.id === selectedId ? null : s.id)}\n                className={cn(\n                  \"flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm\",\n                  s.id === selectedId\n                    ? \"bg-secondary text-secondary-foreground\"\n                    : \"text-muted-foreground hover:bg-muted\"\n                )}\n              >\n                <span\n                  aria-hidden\n                  className=\"size-2.5 shrink-0 rounded-full\"\n                  style={{ backgroundColor: s.color }}\n                />\n                {s.label}\n              </button>\n            </li>\n          ))}\n        </ul>\n        <p className=\"text-sm text-muted-foreground\">\n          {selected?.description ?? \"Click a structure on the model or in the list.\"}\n        </p>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

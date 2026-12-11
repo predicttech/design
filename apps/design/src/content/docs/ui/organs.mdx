@@ -1,0 +1,117 @@
+---
+title: Organs
+description: "Interactive 3D organs that people can rotate, zoom and explore, part by part."
+---
+
+## Demos
+
+The heart. Drag to rotate, scroll or pinch to zoom, and click a part to select it.
+
+<ComponentPreview name="organs-demo" />
+
+## Usage
+
+Use an organ to show where a result comes from in the body: the liver beside liver enzymes, the kidneys beside eGFR, the heart beside a cardiac score. Show one organ at a time, next to the data it explains.
+
+Each organ is its own component, so a page loads only the ones it uses.
+
+```tsx
+import { Heart } from "@workspace/ui/predict/organs/heart"
+
+<Heart className="h-96" />
+```
+
+To pick from all of them, import the `ORGANS` list.
+
+```tsx
+import { ORGANS } from "@workspace/ui/predict/organs"
+```
+
+### Organs
+
+| Organ | Component | Import from `@workspace/ui/predict/organs/` | Model licence |
+| --- | --- | --- | --- |
+| Adrenals | `Adrenals` | `adrenals` | CC BY-SA 2.1 JP |
+| Brain | `Brain` | `brain` | CC BY 4.0 |
+| Gallbladder | `Gallbladder` | `gallbladder` | CC BY-SA 2.1 JP |
+| Heart | `Heart` | `heart` | CC BY 4.0 |
+| Joints | `Joints` | `joints` | CC BY-SA 4.0 |
+| Kidneys | `Kidneys` | `kidneys` | CC BY 4.0 |
+| Liver | `Liver` | `liver` | CC BY 4.0 |
+| Lungs | `Lungs` | `lungs` | CC BY-SA 2.1 JP |
+| Muscles | `Muscles` | `muscles` | CC BY-SA 2.1 JP |
+| Nerves | `Nerves` | `nerves` | CC BY-SA 4.0 |
+| Skeleton | `Skeleton` | `skeleton` | CC BY-SA 2.1 JP |
+| Vessels | `Vessels` | `vessels` | CC BY-SA 2.1 JP |
+
+Each file also exports the organ's model, such as `heartModel`, with its parts, named views and credit. `Skeleton` shares its name with the loading skeleton in `@workspace/ui/components/skeleton`; rename one on import if you use both, for example `import { Skeleton as SkeletonOrgan }`.
+
+### Anatomy
+
+- **Stage** — The canvas, with a soft `bg-muted` tint that follows the theme.
+- **Parts** — The structures of the organ, each with its own colour. Clicking one selects it and fades the rest.
+- **Toolbar** — The view menu, zoom in, zoom out and reset, at the top right. Hide it with `controls={false}`.
+- **Credit** — The info button at the bottom right that opens the model's credit and licence.
+
+### Credit
+
+The component code is MIT, from [OrganUI](https://organui.com). The 3D models are not: each keeps its own Creative Commons licence, listed above. Keep the credit button on. If you hide it with `attribution={false}`, show the model's `attribution.credit` and licence somewhere else on the screen. CC BY-SA models also require that changed versions of the model are shared under the same licence.
+
+### Notes
+
+- It draws with WebGL through three.js. Where WebGL fails, it shows a message with a **Try again** button.
+- Models load at runtime from jsDelivr, between 0.4 MB (kidneys) and 5.9 MB (brain). To serve them yourself, copy the GLB and pass its URL as `src`.
+- The viewer is a focusable region. Arrow keys rotate, plus and minus zoom, and screen readers hear how to use it.
+- With reduced motion turned on, camera moves jump instead of gliding.
+
+## Examples
+
+### All organs
+
+Switch organs from the `ORGANS` list. Give the component a `key` so each organ starts fresh.
+
+<ComponentPreview name="organs-picker" />
+
+### Selecting structures
+
+Control the selection with `selectedId` and `onSelectionChange`, and list the parts from the model.
+
+<ComponentPreview name="organs-selection" />
+
+### Showing and hiding parts
+
+`visibility` maps part ids to `true` or `false`. Parts you leave out stay visible.
+
+<ComponentPreview name="organs-visibility" />
+
+### Your own controls
+
+Hide the toolbar and drive the camera through the `ref`: `setView`, `zoom`, `rotate` and `reset`.
+
+<ComponentPreview name="organs-controls" />
+
+### In a card
+
+Without its toolbar and border, the organ sits inside a result card.
+
+<ComponentPreview name="organs-card" />
+
+## Props
+
+Every organ takes the same props. Unlisted props pass through to the wrapping `div`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | the organ's model URL | GLB to load instead of the default. |
+| `selectedId` | `string \| null` | `null` | The selected part. |
+| `onSelectionChange` | `(id: string) => void` | — | Called when a part is clicked. |
+| `visibility` | `Record<string, boolean>` | model defaults | Shows or hides parts by id. |
+| `defaultView` | `string` | the organ's default | The named view shown first. |
+| `onViewChange` | `(view: string \| null) => void` | — | Called with the view name, or `null` after a free rotate. |
+| `controls` | `boolean` | `true` | Shows the toolbar. |
+| `attribution` | `boolean` | `true` | Shows the credit button. |
+| `label` | `string` | `"Interactive … model"` | Accessible name of the viewer. |
+| `ref` | `Ref<OrganViewerHandle>` | — | `setView`, `zoom`, `rotate`, `reset`. |
+| `className` | `string` | — | Classes merged onto the wrapper. The default height is `h-[28rem]`. |
+
+`OrganProps`, `OrganModel` and `OrganViewerHandle` are exported from `@workspace/ui/predict/organs`. Adapted from [OrganUI](https://organui.com) (MIT).

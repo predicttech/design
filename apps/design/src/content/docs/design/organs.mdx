@@ -1,0 +1,33 @@
+---
+title: Organs
+description: "The twelve body systems PREDICT can show in 3D, and when to use each."
+---
+
+PREDICT shows results on the part of the body they come from. Each organ below is a live 3D model: drag one to turn it. For the component and its props, see [Organs](/docs/ui/organs) in UI.
+
+<OrgansGallery />
+
+## Which organ for which result
+
+| Organ | Use it with |
+| --- | --- |
+| Adrenals | Cortisol, stress and adrenal hormones |
+| Brain | Sleep, cognition, mood and stress |
+| Gallbladder | Bile and fat digestion, bilirubin |
+| Heart | Heart rate, HRV, blood pressure, cardiac risk |
+| Joints | Mobility, inflammation, uric acid |
+| Kidneys | eGFR, creatinine, urea, hydration |
+| Liver | ALT, AST, GGT, fatty liver |
+| Lungs | SpO₂, breathing rate, VO₂ max |
+| Muscles | Strength, recovery, creatine kinase, muscle mass |
+| Nerves | Vitamin B12, nerve health, NMS signals |
+| Skeleton | Bone density, vitamin D, calcium |
+| Vessels | Cholesterol, ApoB, circulation |
+
+## Guidelines
+
+- **One organ per result.** Show the organ next to the number it explains, not as decoration.
+- **Start at the default view.** Each organ opens from the front. Let people turn it themselves.
+- **Select, don't recolour.** To point at a part, select it with `selectedId`. Don't change the anatomical colours to brand purple.
+- **Keep the credit.** Every model needs its credit visible. The info button in the corner does that; keep it on.
+- **Load only what's on screen.** Models are 0.4 to 5.9 MB each. On pages with several organs, start each viewer when it scrolls into view, as this page does.
