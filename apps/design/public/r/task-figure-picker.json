@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-figure-picker",
+  "type": "registry:block",
+  "description": "All tasks",
+  "files": [
+    {
+      "path": "registry/predict/ui/task-figure/task-figure-picker.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { cn } from \"@workspace/ui/lib/utils\"\nimport {\n  TASK_GROUPS,\n  TASK_MOTIONS,\n  TaskFigure,\n  type TaskGroup,\n} from \"@workspace/ui/predict/task-figure\"\n\nexport function TaskFigurePicker() {\n  const [group, setGroup] = useState<TaskGroup>(\"upper\")\n  const tasks = TASK_MOTIONS.filter((task) => task.group === group)\n  const [id, setId] = useState(\"grip_mvc\")\n  const task = tasks.find((t) => t.id === id) ?? tasks[0]!\n\n  return (\n    <div className=\"flex w-full max-w-[640px] flex-col gap-4\">\n      <div role=\"group\" aria-label=\"Body region\" className=\"flex flex-wrap gap-2\">\n        {(Object.keys(TASK_GROUPS) as TaskGroup[]).map((g) => (\n          <button\n            key={g}\n            type=\"button\"\n            aria-pressed={g === group}\n            onClick={() => setGroup(g)}\n            className={cn(\n              \"h-8 rounded-full border px-3 text-xs transition-colors\",\n              g === group\n                ? \"border-primary bg-primary text-primary-foreground\"\n                : \"text-muted-foreground hover:text-foreground\"\n            )}\n          >\n            {TASK_GROUPS[g]}\n          </button>\n        ))}\n      </div>\n      <select\n        aria-label=\"Task\"\n        value={task.id}\n        onChange={(event) => setId(event.target.value)}\n        className=\"h-9 rounded-md border bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n      >\n        {tasks.map((t) => (\n          <option key={t.id} value={t.id}>\n            {t.name}\n          </option>\n        ))}\n      </select>\n      <TaskFigure key={task.id} task={task.id} className=\"h-96\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

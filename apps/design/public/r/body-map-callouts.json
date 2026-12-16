@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-map-callouts",
+  "type": "registry:block",
+  "description": "Labels",
+  "files": [
+    {
+      "path": "registry/predict/ui/body-map/body-map-callouts.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport {\n  BODY_REGION_LABELS,\n  BodyMap,\n  type BodyCallout,\n  type BodyRegion,\n} from \"@workspace/ui/predict/body-map\"\n\nconst PROTOCOLS: Record<BodyRegion, number> = {\n  shoulder: 6,\n  elbow_wrist_hand: 9,\n  hip: 7,\n  knee: 11,\n  ankle_foot: 8,\n  whole_body: 14,\n}\n\nconst SUGGESTED: BodyRegion[] = [\"knee\", \"hip\"]\n\nconst CALLOUTS: BodyCallout[] = (Object.keys(PROTOCOLS) as BodyRegion[]).map((region) => ({\n  region,\n  title: BODY_REGION_LABELS[region],\n  sub: `${PROTOCOLS[region]} protocols`,\n  suggested: SUGGESTED.includes(region),\n}))\n\nexport function BodyMapCallouts() {\n  const [selected, setSelected] = useState<BodyRegion | null>(null)\n\n  return (\n    <div className=\"flex w-full flex-col items-center gap-2\">\n      <BodyMap\n        callouts={CALLOUTS}\n        suggested={SUGGESTED}\n        selected={selected}\n        onSelect={setSelected}\n        labelFor={(region) => `${BODY_REGION_LABELS[region]} · ${PROTOCOLS[region]} protocols`}\n      />\n      <p aria-live=\"polite\" className=\"text-sm text-muted-foreground\">\n        {selected ? `Picked: ${BODY_REGION_LABELS[selected]}` : \"Pick a region or its label\"}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

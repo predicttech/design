@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-map-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/ui/body-map/body-map-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { cn } from \"@workspace/ui/lib/utils\"\nimport {\n  BODY_REGION_LABELS,\n  BodyMap,\n  type BodyRegion,\n} from \"@workspace/ui/predict/body-map\"\n\nconst REGIONS = Object.keys(BODY_REGION_LABELS) as BodyRegion[]\n\nexport function BodyMapDemo() {\n  const [hovered, setHovered] = useState<BodyRegion | null>(null)\n  const [selected, setSelected] = useState<BodyRegion | null>(null)\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-center gap-6\">\n      <div className=\"grid gap-1 text-center\">\n        <p className=\"text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase\">\n          Body explorer\n        </p>\n        <h2 className=\"text-2xl font-medium tracking-tight\">Where are we testing today?</h2>\n      </div>\n      <div role=\"group\" aria-label=\"Regions\" className=\"flex flex-wrap justify-center gap-2\">\n        {REGIONS.map((region) => (\n          <button\n            key={region}\n            type=\"button\"\n            aria-pressed={region === selected}\n            onMouseEnter={() => setHovered(region)}\n            onMouseLeave={() => setHovered(null)}\n            onFocus={() => setHovered(region)}\n            onBlur={() => setHovered(null)}\n            onClick={() => setSelected(region)}\n            className={cn(\n              \"h-9 rounded-full border px-4 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n              region === selected\n                ? \"border-foreground bg-foreground text-background\"\n                : \"text-muted-foreground hover:text-foreground\"\n            )}\n          >\n            {BODY_REGION_LABELS[region]}\n          </button>\n        ))}\n      </div>\n      <BodyMap\n        hovered={hovered}\n        onHoverChange={setHovered}\n        selected={selected}\n        onSelect={setSelected}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

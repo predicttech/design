@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-figure-gallery",
+  "type": "registry:block",
+  "description": "Many figures",
+  "files": [
+    {
+      "path": "registry/predict/ui/task-figure/task-figure-gallery.tsx",
+      "content": "\"use client\"\n\nimport { TaskFigure, getTaskMotion } from \"@workspace/ui/predict/task-figure\"\n\nconst TASKS = [\n  \"grip_mvc\",\n  \"wb_sts5\",\n  \"nr_finger_tapping\",\n  \"sh_active_elevation_supine\",\n  \"nr_arm_outstretched_hold\",\n  \"tremor_rest_upper\",\n]\n\nexport function TaskFigureGallery() {\n  return (\n    <ul className=\"grid w-full max-w-[720px] grid-cols-2 gap-3 sm:grid-cols-3\">\n      {TASKS.map((id) => (\n        <li key={id} className=\"flex flex-col gap-2\">\n          <TaskFigure task={id} controls={false} note={false} className=\"h-44\" />\n          <span className=\"text-xs text-muted-foreground\">\n            {getTaskMotion(id)?.name}\n          </span>\n        </li>\n      ))}\n    </ul>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

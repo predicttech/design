@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-map-explorer",
+  "type": "registry:block",
+  "description": "Body map to body part",
+  "files": [
+    {
+      "path": "registry/predict/ui/body-map/body-map-explorer.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { ArrowLeftIcon } from \"lucide-react\"\n\nimport { Button } from \"@workspace/ui/components/button\"\nimport {\n  BODY_REGION_LABELS,\n  BodyMap,\n  BodyPart,\n  type BodyRegion,\n} from \"@workspace/ui/predict/body-map\"\n\nexport function BodyMapExplorer() {\n  const [region, setRegion] = useState<BodyRegion | null>(null)\n\n  if (!region) {\n    return (\n      <div className=\"flex w-full flex-col items-center gap-2\">\n        <p className=\"text-sm text-muted-foreground\">Pick a region to see it with its band</p>\n        <BodyMap onSelect={setRegion} />\n      </div>\n    )\n  }\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-center gap-3\">\n      <div className=\"flex w-full items-center justify-between gap-2\">\n        <Button variant=\"ghost\" size=\"sm\" onClick={() => setRegion(null)}>\n          <ArrowLeftIcon data-icon=\"inline-start\" aria-hidden=\"true\" />\n          Body map\n        </Button>\n        <p className=\"text-sm font-medium\">{BODY_REGION_LABELS[region]}</p>\n      </div>\n      <BodyPart key={region} region={region} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

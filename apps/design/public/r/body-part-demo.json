@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-part-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/ui/body-map/body-part-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { cn } from \"@workspace/ui/lib/utils\"\nimport {\n  BODY_REGION_LABELS,\n  BodyPart,\n  type BodyRegion,\n} from \"@workspace/ui/predict/body-map\"\n\nconst REGIONS = Object.keys(BODY_REGION_LABELS) as BodyRegion[]\n\nexport function BodyPartDemo() {\n  const [region, setRegion] = useState<BodyRegion>(\"knee\")\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-center gap-4\">\n      <div role=\"group\" aria-label=\"Regions\" className=\"flex flex-wrap justify-center gap-2\">\n        {REGIONS.map((r) => (\n          <button\n            key={r}\n            type=\"button\"\n            aria-pressed={r === region}\n            onClick={() => setRegion(r)}\n            className={cn(\n              \"h-9 rounded-full border px-4 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n              r === region\n                ? \"border-foreground bg-foreground text-background\"\n                : \"text-muted-foreground hover:text-foreground\"\n            )}\n          >\n            {BODY_REGION_LABELS[r]}\n          </button>\n        ))}\n      </div>\n      <BodyPart key={region} region={region} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

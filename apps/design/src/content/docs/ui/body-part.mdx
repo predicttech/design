@@ -1,0 +1,84 @@
+---
+title: Body part
+description: "One region of the muscle figure, wearing its EMG band, that turns so people see where the band goes."
+---
+
+## Demos
+
+Pick a region. Drag it to turn it, or pick a view.
+
+<ComponentPreview name="body-part-demo" />
+
+## Usage
+
+Use a body part where someone needs to see one region up close: where a band goes on the thigh, which way the forearm band faces, or the region a protocol tests. To let people pick the region first, open it from a [body map](/docs/ui/body-map).
+
+```tsx
+import { BodyPart } from "@workspace/ui/predict/body-map"
+
+<BodyPart region="hip" />
+```
+
+`region` is one of the body map's regions. Five of them wear the band where it goes:
+
+| Region | Band |
+| --- | --- |
+| `shoulder` | Upper arm |
+| `elbow_wrist_hand` | Upper arm and forearm |
+| `hip` | Thigh |
+| `knee` | Thigh and calf |
+| `ankle_foot` | Calf |
+| `whole_body` | None |
+
+### Frames
+
+Like the body map, a body part is a turntable of rendered images, not a live 3D scene. Each region has 144 square frames, one every 2.5 degrees, in `public/figure/anatomy/<region>/color_00.webp` to `color_143.webp`. A region is 3.4 to 4.9 MB; all six come to 25 MB. A part only starts loading when it scrolls into view, and parts of the same region share their frames.
+
+### Anatomy
+
+- **Stage** — The region on its turntable, over a soft brand-tinted glow. Drag it, or focus it and press the arrow keys, to turn it.
+- **View bar** — Views that face each band, such as "Thigh, front", and a step either way. The views of every region are in `BODY_PART_VIEWS`. Hide the bar with `controls={false}`.
+- **Credit** — The anatomy credit the licence asks for. Hide it with `credit={false}` only if you credit it elsewhere.
+
+### Notes
+
+- It shows the first view for a moment, then turns slowly. After a drag or a view button, it rests for five seconds before turning again. Pass `spin={false}` to keep it still.
+- With reduced motion turned on, it never turns on its own.
+- The renders show the right side. Pass `mirror` for the left: the image is flipped, and dragging still turns it the way the pointer goes.
+- Off screen, it stops drawing.
+
+## Examples
+
+### Band placement
+
+Show where one band goes: start at the view that faces it, keep it still, and mirror it for the left side. `BAND_REGION` gives the region for a band.
+
+<ComponentPreview name="body-part-band" />
+
+```tsx
+import { BAND_REGION, BODY_PART_VIEWS, BodyPart } from "@workspace/ui/predict/body-map"
+
+const region = BAND_REGION.thigh
+const view = BODY_PART_VIEWS[region].find((v) => v.band === "thigh")!
+
+<BodyPart region={region} angle={view.angle} mirror spin={false} controls={false} />
+```
+
+### Every region
+
+Without their view bar, parts make a compact grid.
+
+<ComponentPreview name="body-part-gallery" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `region` | `BodyRegion` | — |
+| `angle` | `number` | `0` |
+| `spin` | `boolean` | `true` |
+| `mirror` | `boolean` | `false` |
+| `controls` | `boolean` | `true` |
+| `credit` | `boolean` | `true` |
+| `src` | `string` | `"/figure/anatomy"` |
+| `label` | `string` | The region and its bands |

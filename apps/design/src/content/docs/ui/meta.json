@@ -9,6 +9,9 @@
     "orb",
     "motion-gradient",
     "human-video",
-    "organs"
+    "organs",
+    "body-map",
+    "body-part",
+    "task-figure"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-figure-custom",
+  "type": "registry:block",
+  "description": "Your own motion",
+  "files": [
+    {
+      "path": "registry/predict/ui/task-figure/task-figure-custom.tsx",
+      "content": "\"use client\"\n\nimport {\n  TaskFigureViewer,\n  type FigureMotion,\n} from \"@workspace/ui/predict/task-figure\"\n\n// A biceps curl: seated, a dumbbell in the right hand, three seconds a rep.\nconst curl: FigureMotion = {\n  base: \"sit\",\n  duration: 4,\n  view: \"three_quarter\",\n  props: [{ type: \"chair\" }, { type: \"dumbbell\", at: \"hand_r\" }],\n  keys: [\n    {\n      t: 0,\n      joints: { elbow_flex_r: 10, forearm_pron_r: -80, grip_r: 0.8 },\n      caption: \"Arm straight\",\n    },\n    { t: 1.5, joints: { elbow_flex_r: 130 }, caption: \"Curl up\" },\n    { t: 2.2, caption: \"Hold\" },\n    { t: 3.6, joints: { elbow_flex_r: 10 }, caption: \"Lower slowly\" },\n    { t: 4 },\n  ],\n  note: \"One arm shown; do both.\",\n}\n\nexport function TaskFigureCustom() {\n  return (\n    <TaskFigureViewer\n      motion={curl}\n      label=\"Figure doing a biceps curl\"\n      className=\"h-96 w-full max-w-[560px]\"\n    />\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

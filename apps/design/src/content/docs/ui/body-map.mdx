@@ -1,0 +1,106 @@
+---
+title: Body map
+description: "A muscle figure that turns, so people can point at the part of the body they want to test."
+---
+
+## Demos
+
+Point at a region on the figure or in the list, and click to pick it. Drag the figure to turn it.
+
+<ComponentPreview name="body-map-demo" />
+
+## Usage
+
+Use a body map where someone picks where to test: the first step of a body explorer, or a filter for protocols by region.
+
+```tsx
+import { BodyMap, type BodyRegion } from "@workspace/ui/predict/body-map"
+
+const [region, setRegion] = useState<BodyRegion | null>(null)
+
+<BodyMap selected={region} onSelect={setRegion} />
+```
+
+The figure has six regions: `shoulder`, `elbow_wrist_hand`, `hip`, `knee`, `ankle_foot` and `whole_body`. Their labels are in `BODY_REGION_LABELS`.
+
+### Frames
+
+The figure is not a live 3D scene. It is a turntable of images rendered from a 3D muscle model, served from `public/figure/anatomy`:
+
+- `meta.json`: the size, the region names and the outline of every sensor band, frame by frame.
+- `color_00.webp` to `color_23.webp`: the figure every 15 degrees.
+- `seg_00.png` to `seg_23.png`: which region every pixel belongs to, for pointing and highlights.
+- `turn/color_00.webp` to `turn/color_71.webp`: a finer turn, drawn while the figure spins.
+
+The frames come to 4.4 MB. Another app needs its own copy in its `public` folder, or a `src` that points where they are served.
+
+### Anatomy
+
+- **Stage** — The figure on a soft brand-tinted glow. Drag it, or focus it and press the arrow keys, to turn it.
+- **Highlights** — The region pointed at is lit; the picked region glows in the brand colour; `suggested` regions are tinted softly.
+- **Tooltip** — The region's name follows the pointer. Change it with `labelFor`.
+- **Labels** — With `callouts`, a label beside the figure for each region you list, joined to it by a leader line. Shoulders, arms and knees sit on the left, the rest on the right. A dot marks `suggested: true`.
+- **Bands** — Rings around the limbs where a sensor band goes, from `bands`. The far side of a ring is dashed.
+- **Turn bar** — Front, Side and Back, and a step either way. Hide it with `controls={false}`.
+- **Credit** — The anatomy credit the licence asks for. Hide it with `credit={false}` only if you credit it elsewhere.
+
+### Notes
+
+- While nobody points at it, the figure turns slowly. It stops when the pointer is on it or a region is pointed at from outside, and starts again a moment after. Pass `spin={false}` to keep it still.
+- With reduced motion turned on, it never spins on its own and steps between frames when turned.
+- Off screen, it stops drawing.
+- Regions can only be picked with a pointer on the figure itself. Give it `callouts`, which can be focused and picked with Enter or Space, or pair it with a list of regions as in the first demo, so keyboard and screen reader users can pick too.
+- With `callouts`, the figure gets a label column on each side and the component widens to `max-w-2xl`.
+- The model is from Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D © DBCLS (CC BY-SA 2.1 JP). Changed frames must be shared under the same licence.
+
+## Examples
+
+### Labels
+
+Label each region with a count, and mark the suggested ones. The labels stay put as the figure turns; their lines follow it.
+
+<ComponentPreview name="body-map-callouts" />
+
+```tsx
+<BodyMap
+  callouts={[
+    { region: "knee", title: "Knees", sub: "11 protocols", suggested: true },
+    { region: "shoulder", title: "Shoulders", sub: "6 protocols" },
+  ]}
+  selected={region}
+  onSelect={setRegion}
+/>
+```
+
+### Body map to body part
+
+Pick a region on the map to open it as a [body part](/docs/ui/body-part), wearing its band.
+
+<ComponentPreview name="body-map-explorer" />
+
+### Suggested regions and sensor bands
+
+Tint the regions suggested for a patient and ring where the bands go.
+
+<ComponentPreview name="body-map-bands" />
+
+```tsx
+<BodyMap suggested={["knee", "hip"]} bands={["thigh", "calf"]} spin={false} />
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `selected` | `BodyRegion \| null` | `null` |
+| `onSelect` | `(region: BodyRegion) => void` | — |
+| `hovered` | `BodyRegion \| null` | Pointer on the figure |
+| `onHoverChange` | `(region: BodyRegion \| null) => void` | — |
+| `suggested` | `BodyRegion[]` | `[]` |
+| `bands` | `("upper_arm" \| "forearm" \| "thigh" \| "calf")[]` | `[]` |
+| `labelFor` | `(region: BodyRegion) => ReactNode` | The region's label |
+| `callouts` | `{ region, title, sub?, suggested? }[]` | `[]` |
+| `spin` | `boolean` | `true` |
+| `controls` | `boolean` | `true` |
+| `credit` | `boolean` | `true` |
+| `src` | `string` | `"/figure/anatomy"` |

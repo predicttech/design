@@ -485,4 +485,125 @@ export const ui: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "body-map-demo",
+    description: "Basic",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/body-map/body-map-demo.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "body-map-bands",
+    description: "Suggested regions and sensor bands",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/body-map/body-map-bands.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "body-map-callouts",
+    description: "Labels",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/body-map/body-map-callouts.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "body-map-explorer",
+    description: "Body map to body part",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/body-map/body-map-explorer.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "body-part-demo",
+    description: "Basic",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/body-map/body-part-demo.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "body-part-band",
+    description: "Band placement",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/body-map/body-part-band.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "body-part-gallery",
+    description: "Every region",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/body-map/body-part-gallery.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "task-figure-demo",
+    description: "Basic",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/task-figure/task-figure-demo.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "task-figure-picker",
+    description: "All tasks",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/task-figure/task-figure-picker.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "task-figure-gallery",
+    description: "Many figures",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/task-figure/task-figure-gallery.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    name: "task-figure-custom",
+    description: "Your own motion",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/task-figure/task-figure-custom.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
 ]

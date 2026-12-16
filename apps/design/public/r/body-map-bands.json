@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-map-bands",
+  "type": "registry:block",
+  "description": "Suggested regions and sensor bands",
+  "files": [
+    {
+      "path": "registry/predict/ui/body-map/body-map-bands.tsx",
+      "content": "\"use client\"\n\nimport { BodyMap } from \"@workspace/ui/predict/body-map\"\n\nexport function BodyMapBands() {\n  return (\n    <BodyMap\n      suggested={[\"knee\", \"hip\"]}\n      bands={[\"thigh\", \"calf\"]}\n      spin={false}\n      labelFor={(region) =>\n        region === \"knee\" || region === \"hip\" ? \"Suggested from the profile\" : \"Not suggested\"\n      }\n    />\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

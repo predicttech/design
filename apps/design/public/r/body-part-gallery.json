@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-part-gallery",
+  "type": "registry:block",
+  "description": "Every region",
+  "files": [
+    {
+      "path": "registry/predict/ui/body-map/body-part-gallery.tsx",
+      "content": "\"use client\"\n\nimport { BODY_REGION_LABELS, BodyPart, type BodyRegion } from \"@workspace/ui/predict/body-map\"\n\nconst REGIONS: BodyRegion[] = [\"shoulder\", \"elbow_wrist_hand\", \"hip\", \"knee\", \"ankle_foot\"]\n\nexport function BodyPartGallery() {\n  return (\n    <div className=\"grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3\">\n      {REGIONS.map((region) => (\n        <figure key={region} className=\"flex flex-col items-center gap-1 rounded-xl border p-2\">\n          <BodyPart region={region} controls={false} credit={false} />\n          <figcaption className=\"text-xs text-muted-foreground\">\n            {BODY_REGION_LABELS[region]}\n          </figcaption>\n        </figure>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

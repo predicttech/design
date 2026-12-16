@@ -1,0 +1,111 @@
+---
+title: Task figure
+description: "A 3D figure that performs a clinical test, step by step, so people see how to do it."
+---
+
+## Demos
+
+Five-times sit-to-stand. Pick another camera view from the menu, or pause it.
+
+<ComponentPreview name="task-figure-demo" />
+
+## Usage
+
+Use a task figure where someone has to do a test: beside the instructions for a grip test, a sit-to-stand or a balance hold. It shows the posture, the movement, the furniture and the equipment, with a caption for each step.
+
+```tsx
+import { TaskFigure } from "@workspace/ui/predict/task-figure"
+
+<TaskFigure task="grip_mvc" className="h-96" />
+```
+
+`task` is an id from `TASK_MOTIONS`: 284 clinical tasks in four groups (upper limb, hip and knee, ankle and whole body, neurological). Each entry has an `id`, `name`, `group` and `motion`.
+
+```tsx
+import { TASK_MOTIONS, getTaskMotion } from "@workspace/ui/predict/task-figure"
+```
+
+### Anatomy
+
+- **Stage** — The canvas, with a soft `bg-muted` tint. The figure stands on a faint floor disc, with contact shadows where it touches a support.
+- **Figure** — A pale mannequin outlined in the brand colour, with fingers that grip and pinch. Its colours come from the theme.
+- **Props** — Chairs, plinths, tables, walls, steps and the equipment a test uses, such as a dynamometer, a strap or a dumbbell.
+- **Toolbar** — The camera view menu and play or pause, at the top right. Hide it with `controls={false}`.
+- **Caption** — The current step, at the bottom. Hide it with `caption={false}`.
+- **Note** — The info button at the bottom right, when the motion has a note saying what the animation simplifies.
+
+### Notes
+
+- Every figure on a page shares one WebGL context, so a grid of dozens costs little. Figures off screen sleep, at most twelve animate at once at 30 fps, and the rest show a still of their most telling moment.
+- With reduced motion turned on, figures show that still and play only on hover or focus. Pass `playing` to force it on or off.
+- Where WebGL is unavailable, the figure says so in place of the canvas.
+- There is no model file to load: the figure is built from capsules in code, so it appears at once.
+
+## Examples
+
+### All tasks
+
+Group the library by `group` and switch tasks. Give the figure a `key` so each task starts from its first step.
+
+<ComponentPreview name="task-figure-picker" />
+
+### Many figures
+
+Without their toolbar and note, figures make a compact grid of tests.
+
+<ComponentPreview name="task-figure-gallery" />
+
+### Your own motion
+
+`TaskFigureViewer` takes any motion. A motion names a starting posture, a camera view, its props and timed keys of joint angles in degrees. Joints you leave out of a key keep their last value.
+
+<ComponentPreview name="task-figure-custom" />
+
+```tsx
+import { TaskFigureViewer, type FigureMotion } from "@workspace/ui/predict/task-figure"
+
+const curl: FigureMotion = {
+  base: "sit",
+  duration: 4,
+  props: [{ type: "dumbbell", at: "hand_r" }],
+  keys: [
+    { t: 0, joints: { elbow_flex_r: 10, grip_r: 0.8 }, caption: "Arm straight" },
+    { t: 1.5, joints: { elbow_flex_r: 130 }, caption: "Curl up" },
+    { t: 3.6, joints: { elbow_flex_r: 10 }, caption: "Lower slowly" },
+    { t: 4 },
+  ],
+}
+```
+
+| Field | Values |
+| --- | --- |
+| `base` | `stand`, `sit`, `long_sit`, `supine`, `prone`, `side_l`, `side_r`, `kneel`, `half_kneel_r`, `half_kneel_l` |
+| `view` | `front`, `side`, `three_quarter`, `back`, `top`, `foot_end`, `head_end` |
+| `focus` | A body point to frame closely, such as `hand_r` |
+| `props` | `{ type, at?, side?, d?, h? }`: furniture beside the body, or equipment `at` a body point or limb |
+| `keys` | `{ t, joints?, caption?, x?, z?, turn?, tilt?, lean?, lift?, ground?, surface?, ease? }` |
+| `tremor` | `{ joint, amp, hz }`: a shake added on top of the keys |
+| `travel` | `true` when the body walks; the camera follows it |
+| `note` | What the animation simplifies, shown behind the info button |
+
+The joint names are in `FIGURE_JOINTS`, such as `shoulder_flex_r`, `elbow_flex_l`, `knee_flex_r` and `trunk_flex`. `grip`, `pinch` and `finger_tap` run from 0 to 1. Body points are in `FIGURE_POINTS` and prop types in `FIGURE_PROPS`.
+
+## Props
+
+`TaskFigure` takes `task`; `TaskFigureViewer` takes `motion`. Both take the rest. Unlisted props pass through to the wrapping `div`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `task` | `string` | — | A task id from `TASK_MOTIONS`. `TaskFigure` only. |
+| `motion` | `FigureMotion` | standing still | The motion to perform. `TaskFigureViewer` only. |
+| `view` | `FigureView` | the motion's view | Overrides the camera view. |
+| `playing` | `boolean \| "auto"` | `"auto"` | `"auto"` plays unless the reader prefers reduced motion. |
+| `caption` | `boolean` | `true` | Shows the current step. |
+| `onCaptionChange` | `(caption?: string) => void` | — | Called when the step changes. |
+| `controls` | `boolean` | `true` | Shows the toolbar. |
+| `onViewChange` | `(view?: FigureView) => void` | — | Called when a reader picks a view. |
+| `note` | `boolean` | `true` | Shows the note button when the motion has a note. |
+| `label` | `string` | `"Figure performing …"` | Accessible name of the figure. |
+| `className` | `string` | — | Classes merged onto the wrapper. The default height is `h-72`. |
+
+Ported from the PREDICT doctor demo's task figures.
