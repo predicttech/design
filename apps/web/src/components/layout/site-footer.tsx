@@ -6,6 +6,7 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { GlassButton } from "@workspace/ui/components/liquid-glass/glass-button"
 import { GlassTabs } from "@workspace/ui/components/liquid-glass/glass-tabs"
+import { PredictLogo } from "@workspace/ui/predict/logo"
 
 export function SiteFooter() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -18,7 +19,7 @@ export function SiteFooter() {
   const currentTheme = mounted && resolvedTheme === "dark" ? "dark" : "light"
 
   return (
-    <footer className="mx-auto w-full max-w-[1440px] px-6 md:px-[48px]">
+    <footer className="mx-auto w-full max-w-[1440px] px-4 md:px-[48px]">
       <div className="flex flex-col gap-16 border-t border-[var(--pn-divider)] pb-10 pt-16">
         {/* Footer Top */}
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
@@ -39,7 +40,7 @@ export function SiteFooter() {
             </GlassButton>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:gap-[72px]">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-10 lg:gap-[72px]">
             <div className="flex flex-col gap-3.5">
               <p className="text-[12px] tracking-[1.08px] text-[var(--pn-text-muted)] uppercase">
                 Shop
@@ -79,7 +80,7 @@ export function SiteFooter() {
               </Link>
             </div>
 
-            <div className="flex flex-col gap-3.5">
+            <div className="col-span-2 flex flex-col gap-3.5 sm:col-span-1">
               <p className="text-[12px] tracking-[1.08px] text-[var(--pn-text-muted)] uppercase">
                 Company
               </p>
@@ -102,10 +103,10 @@ export function SiteFooter() {
         {/* Footer Bottom */}
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <Link href="/" aria-label="PREDICT">
-            <img
-              src="/figma-assets/72783.svg"
-              alt="PREDICT"
-              className="h-[20px] w-[164.54px] dark:invert"
+            <PredictLogo
+              role="img"
+              aria-label="PREDICT"
+              className="h-[20px] w-[128px] text-[var(--pn-text-strong)]"
             />
           </Link>
           <p className="text-[12px] text-[var(--pn-text-muted)]">

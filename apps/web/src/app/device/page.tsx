@@ -266,7 +266,7 @@ export default function DevicePage() {
   }
 
   return (
-    <main className="relative mx-auto w-full max-w-[1440px] px-6 md:px-[48px] overflow-x-clip bg-white text-[#24363f] dark:bg-black dark:text-[#e6edf2]">
+    <main className="relative mx-auto w-full max-w-[1440px] px-4 md:px-[48px] overflow-x-clip bg-white text-[#24363f] dark:bg-black dark:text-[#e6edf2]">
       {/* Fixed Frame HUD (Riotters style) */}
       <div className="pointer-events-none fixed bottom-4 left-4 z-30 rounded-full bg-white/80 px-3.5 py-1.5 font-mono text-[12px] text-[#24363f] backdrop-blur-md dark:bg-black/70 dark:text-white">
         Frame: <span>{hud.frame}</span> · Rot: {hud.deg}°
@@ -280,7 +280,7 @@ export default function DevicePage() {
 
       <section
         id="hero"
-        className="relative flex h-[calc(100svh-112px)] min-h-[560px] flex-col justify-between overflow-hidden bg-white px-4 pb-8 pt-6 md:px-6 dark:bg-black"
+        className="relative flex h-[calc(100svh-112px)] min-h-[560px] flex-col justify-between overflow-hidden bg-white px-0 pb-8 pt-6 md:px-6 dark:bg-black"
       >
         {/* Predictive Arc Signal Background */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_88%,transparent_100%)]">
@@ -334,7 +334,7 @@ export default function DevicePage() {
       </section>
 
       {/* SECTION 2: INTRO / A DAY WITH X (12-col border-y split) */}
-      <section id="intro-section" className="relative bg-white px-4 md:px-6 dark:bg-black">
+      <section id="intro-section" className="relative bg-white px-0 md:px-6 dark:bg-black">
         <div className="grid grid-cols-1 border-y border-[#24363f]/24 lg:grid-cols-12 dark:border-white/20">
           <div className="relative z-10 flex flex-col gap-8 py-20 lg:col-span-6 lg:border-r lg:border-[#24363f]/24 lg:py-[240px] lg:pr-16 dark:lg:border-white/20">
             <p className="font-mono text-[12px] tracking-[1.2px] text-[#24363f]/64 uppercase dark:text-white/60">
@@ -352,7 +352,7 @@ export default function DevicePage() {
       </section>
 
       {/* SECTION 3: GEAR / PRE-ORDER CONFIGURATOR */}
-      <section id="gear" className="relative bg-white px-4 pt-12 md:px-6 dark:bg-black">
+      <section id="gear" className="relative bg-white px-0 pt-12 md:px-6 dark:bg-black">
         <div className="flex flex-col items-end justify-between gap-6 pb-12 lg:flex-row lg:items-start lg:pb-20">
           <h2 className="font-display-predict order-last w-full text-[72px] leading-[72px] font-light tracking-[-4px] md:text-[140px] md:leading-[130px] lg:order-none lg:w-auto lg:text-[200px] lg:leading-[185px] lg:tracking-[-10px]">
             X-100C
@@ -522,7 +522,7 @@ export default function DevicePage() {
       {/* SECTION 4: DRONE LOCK WITH SEMICIRCULAR DOME ARC & 3-COLUMN STATS */}
       <section
         id="drone-lock"
-        className="relative bg-white px-4 lg:h-[220vh] lg:px-6 dark:bg-black"
+        className="relative bg-white px-0 lg:h-[220vh] lg:px-6 dark:bg-black"
       >
         <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-end">
           <div className="relative grid grid-cols-1 border-y border-[#24363f]/24 lg:grid-cols-12 dark:border-white/24">
@@ -596,7 +596,7 @@ export default function DevicePage() {
       </section>
 
       {/* SECTION 5: SOLUTIONS / OUTCOME (bg-white, oversized tabs + metric progress bars + visual) */}
-      <section id="solutions" className="relative z-10 flex flex-col bg-white px-4 pb-20 pt-16 md:px-6 dark:bg-black">
+      <section id="solutions" className="relative z-10 flex flex-col bg-white px-0 pb-20 pt-16 md:px-6 dark:bg-black">
         <div className="flex flex-col items-end justify-between gap-6 border-t border-[#24363f]/24 pt-12 pb-8 lg:flex-row lg:items-start lg:pb-16 dark:border-white/20">
           <h2 className="font-display-predict w-full text-xl font-light text-[#c7cccb] md:text-xl lg:text-5xl">
             Outcome
@@ -677,7 +677,7 @@ export default function DevicePage() {
       </section>
 
       {/* SECTION 6: CAPABILITIES / SCIENCE (bg-white, 3-col sticky architectural selector) */}
-      <section id="capabilities" className="relative z-10 border-t border-[#24363f]/24 bg-white px-4 py-16 md:px-6 dark:border-white/20 dark:bg-black">
+      <section id="capabilities" className="relative z-10 border-t border-[#24363f]/24 bg-white px-0 py-16 md:px-6 dark:border-white/20 dark:bg-black">
         <div className="flex flex-col items-end justify-between gap-6 pb-10 lg:flex-row lg:items-start">
           <h2 className="font-display-predict w-full text-xl font-light text-[#c7cccb] md:text-xl lg:text-5xl">
             Science
@@ -736,7 +736,7 @@ export default function DevicePage() {
       </section>
 
       {/* SECTION 7: SOFTWARE / ECOSYSTEM HOTSPOT CANVAS (bg-white) */}
-      <section id="software" className="relative z-10 flex flex-col bg-white px-4 py-16 md:px-6 dark:bg-black">
+      <section id="software" className="relative z-10 flex flex-col bg-white px-0 py-16 md:px-6 dark:bg-black">
         <div className="flex flex-col items-end justify-between gap-6 border-t border-[#24363f]/24 pt-12 pb-8 lg:flex-row lg:items-start lg:pb-16 dark:border-white/20">
           <h2 className="font-display-predict w-full text-xl font-light text-[#c7cccb] md:text-xl lg:text-5xl">
             Ecosystem
@@ -790,7 +790,7 @@ export default function DevicePage() {
                 </Button>
 
                 {isOpen && (
-                  <div className="mt-3 w-[280px] bg-[#24363f] text-white shadow-2xl sm:w-[310px]">
+                  <div className="mt-3 hidden w-[310px] bg-[#24363f] text-white shadow-2xl sm:block">
                     <div className="flex items-center justify-between border-b border-white/24 px-4 py-2 font-mono text-[13px]">
                       <span>{spot.id}</span>
                       <span>ECOSYSTEM</span>
@@ -816,15 +816,43 @@ export default function DevicePage() {
               </div>
             )
           })}
+
+          {/* Phone: card docks to the canvas bottom so it is never clipped */}
+          {HOTSPOTS.filter((h) => h.id === activeHotspot).map((spot) => (
+            <React.Fragment key={spot.id}>
+              <div className="absolute inset-x-3 bottom-3 z-30 bg-[#24363f] text-white shadow-2xl sm:hidden">
+                      <div className="flex items-center justify-between border-b border-white/24 px-4 py-2 font-mono text-[13px]">
+                        <span>{spot.id}</span>
+                        <span>ECOSYSTEM</span>
+                      </div>
+                      <div className="flex flex-col gap-2 px-4 py-4">
+                        <p className="text-[17px] font-medium leading-6">{spot.title}</p>
+                        <p className="text-[13px] leading-5 text-white/75">{spot.body}</p>
+                      </div>
+                      <div className="flex items-center justify-between border-t border-white/24 px-4 py-2 font-mono text-[12px]">
+                        <span>{spot.level}</span>
+                        <div className="flex h-2 items-center gap-1">
+                          {[1, 2, 3].map((b) => (
+                            <div
+                              key={b}
+                              className={`h-full w-1.5 ${b <= spot.bars ? "bg-white" : "bg-white/25"
+                                }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+            </React.Fragment>
+          ))}
         </div>
       </section>
 
       {/* SECTION 8: COLLABORATORS + FINAL LANDING SECTION */}
       <section
         id="landing-section"
-        className="relative z-10 flex flex-col justify-between gap-16 bg-white px-6 py-16 dark:bg-black"
+        className="relative z-10 flex flex-col justify-between gap-16 bg-white px-0 py-16 md:px-6 dark:bg-black"
       >
-        <div className="flex items-center justify-between font-mono text-[12px] text-[#24363f]/64 uppercase dark:text-white/64">
+        <div className="flex flex-col gap-1 font-mono text-[11px] text-[#24363f]/64 uppercase sm:flex-row sm:items-center sm:justify-between sm:text-[12px] dark:text-white/64">
           <p>[ PREDICT · COLLABORATORS ]</p>
           <p>[ X-100C · BATCH 01 ]</p>
         </div>
@@ -883,7 +911,7 @@ export default function DevicePage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between font-mono text-[12px] text-[#24363f]/64 uppercase dark:text-white/64">
+        <div className="flex flex-col gap-1 font-mono text-[11px] text-[#24363f]/64 uppercase sm:flex-row sm:items-center sm:justify-between sm:text-[12px] dark:text-white/64">
           <p>[ PREDICT ]</p>
           <p>[ RESEARCH-GRADE NEUROMUSCULAR DATA ]</p>
         </div>

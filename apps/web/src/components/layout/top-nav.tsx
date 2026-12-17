@@ -13,6 +13,7 @@ import {
   GlassDropdownMenuTrigger,
 } from "@workspace/ui/components/liquid-glass/glass-dropdown-menu"
 import { Input } from "@workspace/ui/components/input"
+import { PredictLogo } from "@workspace/ui/predict/logo"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -24,7 +25,12 @@ import {
 } from "@/src/lib/predict-data"
 import { usePredictStore } from "@/src/components/store/predict-store"
 
-const FOR_YOU_NAV: { key?: MegaMenuKey; label: string; href: string; external?: boolean }[] = [
+const FOR_YOU_NAV: {
+  key?: MegaMenuKey
+  label: string
+  href: string
+  external?: boolean
+}[] = [
   { key: "shop", label: "Shop", href: "/shop" },
   { key: "science", label: "Science", href: "/science" },
   { key: "ecosystem", label: "Ecosystem", href: "/ecosystem" },
@@ -32,7 +38,12 @@ const FOR_YOU_NAV: { key?: MegaMenuKey; label: string; href: string; external?: 
   { label: "Join Waitlist", href: "/waitlist", external: true },
 ]
 
-const FOR_PROVIDERS_NAV: { key?: MegaMenuKey; label: string; href: string; external?: boolean }[] = [
+const FOR_PROVIDERS_NAV: {
+  key?: MegaMenuKey
+  label: string
+  href: string
+  external?: boolean
+}[] = [
   { key: "research", label: "Research", href: "/research" },
   { key: "collaboration", label: "Collaboration", href: "/collaboration" },
   { key: "predict-lab", label: "Predict Lab", href: "/predict-lab" },
@@ -43,8 +54,14 @@ const FOR_PROVIDERS_NAV: { key?: MegaMenuKey; label: string; href: string; exter
 export function TopNav() {
   const pathname = usePathname()
   const router = useRouter()
-  const { audience, setAudience, region, setRegionCode, cartCount, setCartOpen } =
-    usePredictStore()
+  const {
+    audience,
+    setAudience,
+    region,
+    setRegionCode,
+    cartCount,
+    setCartOpen,
+  } = usePredictStore()
 
   const [openMenu, setOpenMenu] = useState<MegaMenuKey | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -95,62 +112,69 @@ export function TopNav() {
 
   const searchResults = searchQuery.trim()
     ? PRODUCTS.filter(
-      (p) =>
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.description.toLowerCase().includes(searchQuery.toLowerCase())
-    )
+        (p) =>
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.description.toLowerCase().includes(searchQuery.toLowerCase())
+      )
     : PRODUCTS
+
+  const audienceTabs = (
+    <GlassTabs<AudienceMode>
+      aria-label="Audience mode"
+      value={audience}
+      onValueChange={handleAudienceChange}
+      size="md"
+      className="rounded-[6px] bg-[var(--pn-toggle-bg)] p-1"
+      highlightClassName="rounded-[4px] bg-[var(--pn-bg)] shadow-[0_6px_16px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.06)]"
+      options={[
+        {
+          value: "for-you",
+          label: (
+            <span className="text-[11px] font-normal tracking-[1.08px] uppercase">
+              For You
+            </span>
+          ),
+        },
+        {
+          value: "for-providers",
+          label: (
+            <span className="text-[11px] font-normal tracking-[1.08px] uppercase">
+              For Providers
+            </span>
+          ),
+        },
+      ]}
+    />
+  )
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[var(--pn-bg)]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[112px] max-w-[1440px] flex-col justify-between px-4 pb-[6px] pt-[20px] md:px-[48px]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 pt-4 pb-[6px] sm:h-[112px] sm:justify-between sm:gap-0 sm:pt-[20px] md:px-[48px]">
         {/* Top Row */}
         <div className="relative flex h-[40px] w-full items-center justify-between">
           {/* Left: Store Toggle using Liquid Glass Tabs */}
-          <div className="flex items-center">
-            <GlassTabs<AudienceMode>
-              aria-label="Audience mode"
-              value={audience}
-              onValueChange={handleAudienceChange}
-              size="md"
-              className="rounded-[6px] bg-[var(--pn-toggle-bg)] p-1"
-              highlightClassName="rounded-[4px] bg-[var(--pn-bg)] shadow-[0_6px_16px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.06)]"
-              options={[
-                {
-                  value: "for-you",
-                  label: (
-                    <span className="text-[11px] font-normal tracking-[1.08px] uppercase">
-                      For You
-                    </span>
-                  ),
-                },
-                {
-                  value: "for-providers",
-                  label: (
-                    <span className="text-[11px] font-normal tracking-[1.08px] uppercase">
-                      For Providers
-                    </span>
-                  ),
-                },
-              ]}
-            />
-          </div>
+          <div className="hidden items-center sm:flex">{audienceTabs}</div>
+
+          {/* Phone: Logo on the left */}
+          <Link
+            href={audience === "for-providers" ? "/providers" : "/"}
+            className="flex items-center sm:hidden"
+            aria-label="PREDICT Home"
+          >
+            <PredictLogo className="h-[18px] w-[115px] text-[var(--pn-text)]" />
+          </Link>
 
           {/* Center: Predict Logo */}
           <Link
             href={audience === "for-providers" ? "/providers" : "/"}
-            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 sm:block"
+            className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 sm:block"
             aria-label="PREDICT Home"
           >
-            <img
-              src="/figma-assets/42a97.svg"
-              alt="PREDICT"
-              className="h-[20px] w-[164.54px] dark:invert"
-            />
+            <PredictLogo className="h-[20px] w-[128px] text-[var(--pn-text)]" />
           </Link>
 
           {/* Right: Utilities */}
-          <div className="flex items-center gap-4 md:gap-6">
+          <div className="flex items-center gap-1 md:gap-6">
             {/* Region Dropdown */}
             <GlassDropdownMenu>
               <GlassDropdownMenuTrigger asChild>
@@ -158,7 +182,7 @@ export function TopNav() {
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-8 gap-2 px-2.5 text-[12px] font-normal tracking-[1.08px] text-[var(--pn-text)] uppercase"
+                  className="h-8 gap-1.5 px-2 text-[12px] font-normal tracking-[1.08px] text-[var(--pn-text)] uppercase"
                 >
                   <img
                     src="/figma-assets/6ce97.svg"
@@ -168,7 +192,10 @@ export function TopNav() {
                   <span>{region.code}</span>
                 </Button>
               </GlassDropdownMenuTrigger>
-              <GlassDropdownMenuContent align="end" className="w-[210px] rounded-[8px] p-1.5">
+              <GlassDropdownMenuContent
+                align="end"
+                className="w-[210px] rounded-[8px] p-1.5"
+              >
                 {REGIONS.map((r) => (
                   <GlassDropdownMenuItem
                     key={r.code}
@@ -189,7 +216,7 @@ export function TopNav() {
             </GlassDropdownMenu>
 
             {/* Icons */}
-            <div className="flex items-center gap-1 md:gap-2">
+            <div className="flex items-center md:gap-2">
               <Button
                 render={<Link href="/waitlist" />}
                 nativeButton={false}
@@ -233,7 +260,7 @@ export function TopNav() {
                   className="size-[22px] dark:invert"
                 />
                 {cartCount > 0 && (
-                  <Badge className="absolute right-0.5 top-0.5 flex size-4 items-center justify-center rounded-full bg-[var(--pn-accent)] p-0 text-[10px] text-white">
+                  <Badge className="absolute top-0.5 right-0.5 flex size-4 items-center justify-center rounded-full bg-[var(--pn-accent)] p-0 text-[10px] text-white">
                     {cartCount}
                   </Badge>
                 )}
@@ -246,8 +273,7 @@ export function TopNav() {
                 asChild
                 material="tinted"
                 size="md"
-                className="bg-primary text-primary-foreground"
-
+                className="hidden bg-primary text-primary-foreground md:inline-flex"
               >
                 <Link href="/shop/predict-o">Book a Test</Link>
               </GlassButton>
@@ -255,13 +281,18 @@ export function TopNav() {
           </div>
         </div>
 
+        {/* Phone: audience toggle gets its own full-width row */}
+        <div className="flex sm:hidden [&>*]:w-full">{audienceTabs}</div>
+
         {/* Bottom Row: Main Menu */}
         <nav
           aria-label="Main navigation"
-          className="flex items-center justify-center gap-6 overflow-x-auto"
+          className="-mx-4 no-scrollbar flex items-center justify-start gap-6 overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0"
         >
           {navItems.map((item) => {
-            const isActive = item.key ? openMenu === item.key : pathname === item.href
+            const isActive = item.key
+              ? openMenu === item.key
+              : pathname === item.href
             const isFaded = openMenu !== null && item.key !== openMenu
 
             if (item.key) {
@@ -270,17 +301,23 @@ export function TopNav() {
                   key={item.label}
                   type="button"
                   onClick={() =>
-                    setOpenMenu((prev) => (prev === item.key ? null : item.key!))
+                    setOpenMenu((prev) =>
+                      prev === item.key ? null : item.key!
+                    )
                   }
-                  className={`group flex cursor-pointer flex-col items-start gap-[2px] transition-opacity ${isFaded ? "opacity-55" : "opacity-100"
-                    }`}
+                  className={`group flex cursor-pointer flex-col items-start gap-[2px] transition-opacity ${
+                    isFaded ? "opacity-55" : "opacity-100"
+                  }`}
                 >
-                  <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] text-[var(--pn-text)] uppercase whitespace-nowrap">
+                  <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] whitespace-nowrap text-[var(--pn-text)] uppercase">
                     {item.label}
                   </span>
                   <span
-                    className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                      }`}
+                    className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${
+                      isActive
+                        ? "opacity-100"
+                        : "opacity-0 group-hover:opacity-60"
+                    }`}
                   />
                 </button>
               )
@@ -290,10 +327,11 @@ export function TopNav() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`group flex flex-col items-start gap-[2px] transition-opacity ${isFaded ? "opacity-55" : "opacity-100"
-                  }`}
+                className={`group flex flex-col items-start gap-[2px] transition-opacity ${
+                  isFaded ? "opacity-55" : "opacity-100"
+                }`}
               >
-                <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] text-[var(--pn-text)] uppercase whitespace-nowrap">
+                <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] whitespace-nowrap text-[var(--pn-text)] uppercase">
                   {item.label}
                   {item.external && (
                     <img
@@ -304,8 +342,11 @@ export function TopNav() {
                   )}
                 </span>
                 <span
-                  className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                    }`}
+                  className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${
+                    isActive
+                      ? "opacity-100"
+                      : "opacity-0 group-hover:opacity-60"
+                  }`}
                 />
               </Link>
             )
@@ -317,11 +358,11 @@ export function TopNav() {
       {openMenu && (
         <>
           <div
-            className="fixed inset-x-0 top-[112px] bottom-0 z-40 bg-[var(--pn-overlay)] backdrop-blur-sm"
+            className="absolute inset-x-0 top-full z-40 h-screen bg-[var(--pn-overlay)] backdrop-blur-sm"
             onClick={() => setOpenMenu(null)}
           />
-          <div className="absolute inset-x-0 top-[112px] z-50 border-t border-dashed border-[var(--pn-divider)] bg-[var(--pn-bg)] shadow-xl">
-            <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-6 py-10 md:grid-cols-12 md:px-[48px]">
+          <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100svh-8rem)] overflow-y-auto border-t border-dashed border-[var(--pn-divider)] bg-[var(--pn-bg)] shadow-xl">
+            <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-4 py-10 md:grid-cols-12 md:px-[48px]">
               <div className="flex flex-col gap-3 md:col-span-5">
                 <p className="text-[11px] tracking-[1.08px] text-[var(--pn-text-muted)] uppercase">
                   {MEGA_MENUS[openMenu].title}
@@ -391,11 +432,11 @@ export function TopNav() {
       {searchOpen && (
         <>
           <div
-            className="fixed inset-x-0 top-[112px] bottom-0 z-40 bg-[var(--pn-overlay)] backdrop-blur-sm"
+            className="absolute inset-x-0 top-full z-40 h-screen bg-[var(--pn-overlay)] backdrop-blur-sm"
             onClick={() => setSearchOpen(false)}
           />
-          <div className="absolute inset-x-0 top-[112px] z-50 border-t border-dashed border-[var(--pn-divider)] bg-[var(--pn-bg)] shadow-xl">
-            <div className="mx-auto max-w-[1440px] px-6 py-8 md:px-[48px]">
+          <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100svh-8rem)] overflow-y-auto border-t border-dashed border-[var(--pn-divider)] bg-[var(--pn-bg)] shadow-xl">
+            <div className="mx-auto max-w-[1440px] px-4 py-8 md:px-[48px]">
               <div className="flex items-center gap-3 border-b border-[var(--pn-divider)] pb-4">
                 <img
                   src="/figma-assets/7656c.svg"

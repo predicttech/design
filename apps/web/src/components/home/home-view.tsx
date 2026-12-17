@@ -229,7 +229,7 @@ export function HomeView() {
             </p>
           </div>
 
-          <div className="flex items-end justify-center gap-10 bg-card rounded-[6px] px-8 pb-8 pt-10 lg:col-span-5">
+          <div className="flex items-end justify-center gap-6 rounded-[6px] bg-card px-4 pb-8 pt-10 sm:gap-10 sm:px-8 lg:col-span-5">
             <div className="flex flex-col items-center gap-3">
               <p className="font-display-predict text-[28px] text-[var(--pn-text-muted)]">
                 {activeStudy.baselinePct}

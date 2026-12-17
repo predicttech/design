@@ -170,7 +170,7 @@ export default function ProvidersHomePage() {
             >
               <Badge
                 variant="outline"
-                className="w-[150px] shrink-0 justify-center rounded-[12px] border-[var(--pn-divider)] py-1 text-[11px] font-normal tracking-[1.08px] text-[var(--pn-text-muted)] uppercase"
+                className="w-fit shrink-0 justify-center rounded-[12px] md:w-[150px] border-[var(--pn-divider)] py-1 text-[11px] font-normal tracking-[1.08px] text-[var(--pn-text-muted)] uppercase"
               >
                 {paper.topic}
               </Badge>

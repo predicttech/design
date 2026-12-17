@@ -42,3 +42,10 @@
 .font-ui-predict {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
