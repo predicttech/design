@@ -38,7 +38,7 @@ export default function RegisterPage() {
           <p className="mt-[3cqw] whitespace-nowrap text-[11cqw] leading-tight font-bold tracking-tight">
             25–28 Jan 2027
           </p>
-          <p className="mt-[3cqw] border-t-2 border-sky-400/70 pt-[1cqw] text-[5.5cqw] font-bold tracking-[0.24em]">
+          <p className="mt-[3cqw] border-t-2 border-sky-400/70 pt-10 text-[5.5cqw] font-bold tracking-[0.24em]">
             Dubai, UAE
           </p>
           <p className="mt-[5cqw] inline-flex items-center rounded-[2.5cqw] bg-[#3c2776] text-white px-[5cqw] py-[2.5cqw] text-[5.4cqw] leading-tight font-semibold tracking-wide">
