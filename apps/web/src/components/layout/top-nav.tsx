@@ -13,7 +13,7 @@ import {
   GlassDropdownMenuTrigger,
 } from "@workspace/ui/components/liquid-glass/glass-dropdown-menu"
 import { Input } from "@workspace/ui/components/input"
-import { PredictLogo } from "@workspace/ui/predict/logo"
+import { PredictLogo, PredictMark } from "@workspace/ui/predict/logo"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -31,12 +31,12 @@ const FOR_YOU_NAV: {
   href: string
   external?: boolean
 }[] = [
-  { key: "shop", label: "Shop", href: "/shop" },
-  { key: "science", label: "Science", href: "/science" },
-  { key: "ecosystem", label: "Ecosystem", href: "/ecosystem" },
-  { key: "about", label: "About", href: "/about" },
-  { label: "Join Waitlist", href: "/waitlist", external: true },
-]
+    { key: "shop", label: "Shop", href: "/shop" },
+    { key: "science", label: "Science", href: "/science" },
+    { key: "ecosystem", label: "Ecosystem", href: "/ecosystem" },
+    { key: "about", label: "About", href: "/about" },
+    { label: "Join Waitlist", href: "/waitlist", external: true },
+  ]
 
 const FOR_PROVIDERS_NAV: {
   key?: MegaMenuKey
@@ -44,12 +44,12 @@ const FOR_PROVIDERS_NAV: {
   href: string
   external?: boolean
 }[] = [
-  { key: "research", label: "Research", href: "/research" },
-  { key: "collaboration", label: "Collaboration", href: "/collaboration" },
-  { key: "predict-lab", label: "Predict Lab", href: "/predict-lab" },
-  { label: "Predict Care", href: "/predict-care" },
-  { label: "Join Waitlist", href: "/waitlist", external: true },
-]
+    { key: "research", label: "Research", href: "/research" },
+    { key: "collaboration", label: "Collaboration", href: "/collaboration" },
+    { key: "predict-lab", label: "Predict Lab", href: "/predict-lab" },
+    { label: "Predict Care", href: "/predict-care" },
+    { label: "Join Waitlist", href: "/waitlist", external: true },
+  ]
 
 export function TopNav() {
   const pathname = usePathname()
@@ -112,10 +112,10 @@ export function TopNav() {
 
   const searchResults = searchQuery.trim()
     ? PRODUCTS.filter(
-        (p) =>
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.description.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+      (p) =>
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.description.toLowerCase().includes(searchQuery.toLowerCase())
+    )
     : PRODUCTS
 
   const audienceTabs = (
@@ -161,7 +161,7 @@ export function TopNav() {
             className="flex items-center sm:hidden"
             aria-label="PREDICT Home"
           >
-            <PredictLogo className="h-[18px] w-[115px] text-[var(--pn-text)]" />
+            <PredictMark className="h-[18px] text-[var(--pn-text)]" />
           </Link>
 
           {/* Center: Predict Logo */}
@@ -305,19 +305,17 @@ export function TopNav() {
                       prev === item.key ? null : item.key!
                     )
                   }
-                  className={`group flex cursor-pointer flex-col items-start gap-[2px] transition-opacity ${
-                    isFaded ? "opacity-55" : "opacity-100"
-                  }`}
+                  className={`group flex cursor-pointer flex-col items-start gap-[2px] transition-opacity ${isFaded ? "opacity-55" : "opacity-100"
+                    }`}
                 >
                   <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] whitespace-nowrap text-[var(--pn-text)] uppercase">
                     {item.label}
                   </span>
                   <span
-                    className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${
-                      isActive
-                        ? "opacity-100"
-                        : "opacity-0 group-hover:opacity-60"
-                    }`}
+                    className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${isActive
+                      ? "opacity-100"
+                      : "opacity-0 group-hover:opacity-60"
+                      }`}
                   />
                 </button>
               )
@@ -327,9 +325,8 @@ export function TopNav() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`group flex flex-col items-start gap-[2px] transition-opacity ${
-                  isFaded ? "opacity-55" : "opacity-100"
-                }`}
+                className={`group flex flex-col items-start gap-[2px] transition-opacity ${isFaded ? "opacity-55" : "opacity-100"
+                  }`}
               >
                 <span className="flex items-center gap-[2px] text-[12px] leading-[18px] font-normal tracking-[1.08px] whitespace-nowrap text-[var(--pn-text)] uppercase">
                   {item.label}
@@ -342,11 +339,10 @@ export function TopNav() {
                   )}
                 </span>
                 <span
-                  className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${
-                    isActive
-                      ? "opacity-100"
-                      : "opacity-0 group-hover:opacity-60"
-                  }`}
+                  className={`h-px w-full bg-[var(--pn-text)] transition-opacity ${isActive
+                    ? "opacity-100"
+                    : "opacity-0 group-hover:opacity-60"
+                    }`}
                 />
               </Link>
             )

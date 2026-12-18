@@ -39,10 +39,7 @@ export default function RootLayout({
         <GlassStyles />
         <ThemeProvider>
           <PredictStoreProvider>
-            <TopNav />
             <main>{children}</main>
-            <SiteFooter />
-            <CartDrawer />
           </PredictStoreProvider>
         </ThemeProvider>
       </body>
