@@ -49,7 +49,7 @@ export default function RegisterPage() {
       </div>
 
       <div className="col-start-1 row-start-3 flex items-center justify-center px-4 py-10 sm:px-10 lg:col-start-2 lg:row-start-2">
-        <div className="w-full max-w-[480px] rounded-lg border border-slate-200 bg-white p-5 shadow-xl sm:p-8">
+        <div className="w-full max-w-[480px] rounded-2xl border border-white/20 bg-black/40 p-5 text-white scheme-dark shadow-2xl shadow-slate-950/25 backdrop-blur-lg backdrop-saturate-150 sm:p-8">
           <h1 className="font-display-predict mb-7 text-5xl">Register</h1>
           <RegistrationForm />
         </div>

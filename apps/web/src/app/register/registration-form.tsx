@@ -54,7 +54,7 @@ export function RegistrationForm() {
             placeholder={field.placeholder}
             maxLength={field.maxLength ?? 100}
             pattern={field.pattern ?? ".*\\S.*"}
-            className="h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-3.5 text-base placeholder:text-slate-500 focus:outline-2 focus:outline-[#061631]"
+            className="h-11 min-w-0 rounded-lg border border-white/40 bg-white/10 px-3.5 text-base placeholder:text-white/70 focus:outline-2 focus:outline-white"
           />
         </label>
       ))}
@@ -62,15 +62,15 @@ export function RegistrationForm() {
         <legend className="mb-2 text-sm">Category</legend>
         <div className="grid grid-cols-2 gap-2">
           {categories.map((category) => (
-            <label key={category} className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-sm hover:bg-slate-50 has-checked:border-[#061631] has-checked:bg-blue-50">
-              <input type="radio" name="category" value={category} required className="size-4 accent-[#061631]" />
+            <label key={category} className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/40 px-3 py-2.5 text-sm hover:bg-white/10 has-checked:border-white has-checked:bg-white/20">
+              <input type="radio" name="category" value={category} required className="size-4 accent-white" />
               {category}
             </label>
           ))}
         </div>
       </fieldset>
-      {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
-      <button type="submit" disabled={pending} className="mt-2 flex h-12 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#061631] text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-70">
+      {error && <p role="alert" className="text-sm text-rose-200">{error}</p>}
+      <button type="submit" disabled={pending} className="mt-2 flex h-12 cursor-pointer items-center justify-center gap-3 rounded-full bg-white text-sm font-medium text-black hover:bg-slate-200 disabled:opacity-70">
         {pending ? "Registering…" : "Register"}
         <ArrowRight size={18} />
       </button>
