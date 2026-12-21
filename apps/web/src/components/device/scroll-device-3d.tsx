@@ -50,7 +50,7 @@ let fbxCachePromise: Promise<THREE.Group> | null = null
 
 function loadDeviceFbx(): Promise<THREE.Group> {
   if (!fbxCachePromise) {
-    fbxCachePromise = fetch("/device/device.fbx")
+    fbxCachePromise = fetch("/device/device-new.fbx")
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to load FBX: ${res.status}`)
         return res.arrayBuffer()
@@ -75,12 +75,23 @@ function loadDeviceFbx(): Promise<THREE.Group> {
           console.warn = origWarn
         }
 
-        const box = new THREE.Box3().setFromObject(object)
+        // The FBX includes a studio set. Use the device's rest pose for scroll rotation.
+        const device = new THREE.Group()
+        object.updateMatrixWorld(true)
+        object.traverse((part) => {
+          if (!(part instanceof THREE.SkinnedMesh)) return
+          const mesh = new THREE.Mesh(part.geometry, part.material)
+          mesh.name = part.name
+          mesh.applyMatrix4(part.matrixWorld)
+          device.add(mesh)
+        })
+        device.rotation.x = Math.PI / 2
+        const box = new THREE.Box3().setFromObject(device)
         const size = new THREE.Vector3()
         box.getSize(size)
         const maxDim = Math.max(size.x, size.y, size.z) || 1
-        object.scale.setScalar(2.55 / maxDim)
-        return object
+        device.scale.setScalar(2.55 / maxDim)
+        return device
       })
       .catch((err) => {
         fbxCachePromise = null
@@ -97,7 +108,7 @@ function applyColorToMaterial(
   const src = mat as THREE.MeshStandardMaterial & THREE.MeshPhongMaterial
   return new THREE.MeshStandardMaterial({
     name: src.name,
-    color: src.color ? src.color.clone().lerp(tint, 0.88) : tint.clone(),
+    color: /\/ (Shell|Cap)$/.test(src.name) ? tint.clone() : src.color,
     map: src.map ?? null,
     normalMap: src.normalMap ?? null,
     roughness: 0.28,
