@@ -1,0 +1,1680 @@
+{
+  "index": {
+    "key": "S0305",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family",
+    "subtitle": "Review the updates each relative has chosen to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Meera","Mood update at 8:10 am"],["Suresh","Steps today"],["Priya","Nothing shared yet"]]}
+    ],
+    "actions": [
+      {"label":"Meera Said how they feel, 8:10 am","href":"/patient/family?step=meera"},
+      {"label":"Send invite","href":"/patient/family?step=invite-a-relative"},
+      {"label":"Add a child","href":"/patient/family?step=add-a-child"},
+      {"label":"Family challenge","href":"/patient/family?step=family-challenge"},
+      {"label":"Week in review","href":"/patient/family?step=your-week-with-meera"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Suresh Steps, today"},
+      {"label":"Priya Nothing shared yet"},
+      {"label":"List unavailable","href":"/patient/family?step=family-could-not-load","alternate":true},
+      {"label":"Meera has not shared yet","href":"/patient/family?step=no-shared-updates","alternate":true},
+      {"label":"Largest text","href":"/patient/family?step=family","alternate":true},
+      {"label":"Nobody here yet","href":"/patient/family?step=invite-your-first-relative","alternate":true},
+      {"label":"Invitation received","href":"/patient/family?step=rohan-invited-you","alternate":true},
+      {"label":"Guardian request","href":"/patient/family?step=guardian-request","alternate":true},
+      {"label":"Family","href":"/patient/family?step=family-2","alternate":true}
+    ]
+  },
+  "invite-a-relative": {
+    "key": "S0306",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Invite a relative",
+    "subtitle": "Tell Meera to expect the invitation. She chooses what to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Meera"],["Invitation","Specific to this number"]]}
+    ],
+    "actions": [
+      {"label":"Send invite","href":"/patient/family?step=invitation-sent"},
+      {"label":"Name"},
+      {"label":"Phone number"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"Invite someone","href":"/patient/family?step=invite-someone","alternate":true}
+    ]
+  },
+  "invitation-sent": {
+    "key": "S0307",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Invitation sent",
+    "subtitle": "Nothing is shared until Meera chooses what to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Meera"],["Link expires","After 30 days"]]}
+    ],
+    "actions": [
+      {"label":"Back to Family","href":"/patient/family?step=invitation-pending"},
+      {"label":"Cancel invite","href":"/patient/family?step=invitation-closed"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "rohan-invited-you": {
+    "key": "S0308",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Rohan invited you",
+    "subtitle": "Choose what Rohan can see in your family circle.",
+    "blocks": [
+      {"kind":"details","rows":[["Shared now","Nothing"],["Your choice","Join or decide later"]]}
+    ],
+    "actions": [
+      {"label":"Choose what to share","href":"/patient/family?step=what-can-rohan-see"},
+      {"label":"Not now","href":"/patient/family?step=you-did-not-join"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/access?step=rohan-invited-you"},
+      {"label":"Wrong number","href":"/patient/family?step=number-does-not-match","alternate":true}
+    ]
+  },
+  "what-can-rohan-see": {
+    "key": "S0309",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "What can Rohan see?",
+    "subtitle": "Choose the categories you want to share before joining.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Rohan"],["Shared now","Nothing"]]}
+    ],
+    "actions": [
+      {"label":"Join","href":"/patient/family?step=you-joined-the-family"},
+      {"label":"What each switch shares","href":"/patient/family?step=what-each-switch-shares"},
+      {"label":"Mood"},
+      {"label":"Steps and activity"},
+      {"label":"Sleep"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Heart and vitals"},
+      {"label":"Visits"},
+      {"label":"Medicines"},
+      {"label":"Scores"},
+      {"label":"Blood results"},
+      {"label":"Back","href":"/patient/family?step=rohan-invited-you"}
+    ]
+  },
+  "you-joined-the-family": {
+    "key": "S0310",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "You joined the family",
+    "subtitle": "Joining does not turn on any additional categories.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Rohan"],["Visible","Only what you selected"],["All switches off","Nothing shared"]]}
+    ],
+    "actions": [
+      {"label":"See what Rohan sees","href":"/patient/family?step=who-can-see-my-updates"},
+      {"label":"Review no-reply alerts","href":"/patient/family?step=no-reply-alerts"},
+      {"label":"Done","href":"/patient/family?step=who-can-see-my-updates"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "meera": {
+    "key": "S0311",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera",
+    "subtitle": "Review updates your mother has shared with you.",
+    "blocks": [
+      {"kind":"details","rows":[["Last heard","8:10 am"],["Steps","5,500 a day"],["Recent change","Walks resumed"]]}
+    ],
+    "actions": [
+      {"label":"Messages Reached home","href":"/patient/family?step=message-meera"},
+      {"label":"Say hello","href":"/patient/family?step=hello-sent"},
+      {"label":"What you share Nothing yet","href":"/patient/family?step=what-you-share-with-meera"},
+      {"label":"Quiet hours 10 pm to 7 am","href":"/patient/family?step=quiet-hours"},
+      {"label":"Call"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"Shared with you","href":"/patient/family?step=shared-by-mum","alternate":true}
+    ]
+  },
+  "message-meera": {
+    "key": "S0312",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Message Meera",
+    "subtitle": "Read the latest family message and choose a reply.",
+    "blocks": [
+      {"kind":"details","rows":[["From","Meera"],["Received","6:10 pm"],["Message","Reached home. Tea is on."]]}
+    ],
+    "actions": [
+      {"label":"Say hello","href":"/patient/family?step=hello-sent"},
+      {"label":"Call me?","href":"/patient/family?step=hello-sent"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"M Meera Mother Call"},
+      {"label":"Add"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Message"},
+      {"label":"Back","href":"/patient/family?step=meera"},
+      {"label":"Message not sent","href":"/patient/family?step=message-not-sent","alternate":true}
+    ]
+  },
+  "hello-sent": {
+    "key": "S0313",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Hello sent",
+    "subtitle": "Review your conversation with Meera.",
+    "blocks": [
+      {"kind":"details","rows":[["Message","Hello"],["Sent","7:42 pm"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/family?step=meera"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"M Meera Mother Call"},
+      {"label":"Say hello"},
+      {"label":"Call me?"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Add"},
+      {"label":"Message"},
+      {"label":"Hello received by Meera","href":"/patient/family?step=rohan-says-hello","alternate":true}
+    ]
+  },
+  "report-declined": {
+    "key": "S0314",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Report declined",
+    "subtitle": "The report was removed from Rohan’s account.",
+    "blocks": [
+      {"kind":"details","rows":[["Your record","Report never added"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/family"},
+      {"label":"Undo","href":"/patient/family?step=a-report-for-you"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "who-can-see-my-updates": {
+    "key": "S0315",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Who can see my updates?",
+    "subtitle": "Review what you chose to share. You can pause access or change individual categories.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Rohan"],["Access","Only selected categories"]]}
+    ],
+    "actions": [
+      {"label":"Rohan Looked today, 9:02 am","href":"/patient/family?step=who-looked"},
+      {"label":"Pause","href":"/patient/family?step=pause-sharing"},
+      {"label":"Change","href":"/patient/family?step=what-can-rohan-see"},
+      {"label":"Say hello to Rohan","href":"/patient/family?step=rohan-says-hello"},
+      {"label":"Rohan, son Nothing shared yet"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "who-looked": {
+    "key": "S0316",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Who looked?",
+    "subtitle": "Check the activity record for earlier access. Pausing stops new updates.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Rohan"],["History","Previously shared categories"]]}
+    ],
+    "actions": [
+      {"label":"Change what Rohan sees","href":"/patient/family?step=what-can-rohan-see"},
+      {"label":"Stop sharing with Rohan"},
+      {"label":"Back to Who can see Meera’s updates","href":"/patient/family?step=who-can-see-my-updates"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Recent changes","href":"/patient/family?step=recent-changes","alternate":true}
+    ]
+  },
+  "invite-your-first-relative": {
+    "key": "S0317",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Invite your first relative",
+    "subtitle": "Each person chooses what to share and can stop at any time.",
+    "blocks": [
+      {"kind":"details","rows":[["Family list","Empty"]]}
+    ],
+    "actions": [
+      {"label":"Invite someone","href":"/patient/family?step=invite-a-relative"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "family-could-not-load": {
+    "key": "S0318",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family could not load",
+    "subtitle": "Check your connection and try again.",
+    "blocks": [
+      {"kind":"details","rows":[["Access settings","Unchanged"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "invitation-pending": {
+    "key": "S0319",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Invitation pending",
+    "subtitle": "Check whether the recipient needs another link.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Meera"],["Sent","24 Nov"],["Open until","24 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Send again (2 left)","href":"/patient/family?step=invitation-sent"},
+      {"label":"Cancel invite","href":"/patient/family?step=invitation-closed"},
+      {"label":"Invite someone","href":"/patient/family?step=invite-a-relative"},
+      {"label":"Suresh Steps, today"},
+      {"label":"Priya Nothing shared yet"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back to Family home","href":"/patient/family"}
+    ]
+  },
+  "invitation-closed": {
+    "key": "S0320",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Invitation closed",
+    "subtitle": "Invite Meera again or remove the closed invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Meera"],["Status","Closed"]]}
+    ],
+    "actions": [
+      {"label":"Invite again","href":"/patient/family?step=invite-a-relative"},
+      {"label":"Remove","href":"/patient/family"},
+      {"label":"Invite someone","href":"/patient/family?step=invite-a-relative"},
+      {"label":"Suresh Steps, today"},
+      {"label":"Priya Nothing shared yet"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "you-did-not-join": {
+    "key": "S0321",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "You did not join",
+    "subtitle": "Rohan sees a closed invitation. You can still choose to join.",
+    "blocks": [
+      {"kind":"details","rows":[["Invitation","Closed"],["Notification","None sent"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/today"},
+      {"label":"Join instead","href":"/patient/family?step=what-can-rohan-see"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "number-does-not-match": {
+    "key": "S0322",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Number does not match",
+    "subtitle": "Use the invited number or ask Rohan for another invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Invitation","For a different number"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/access"},
+      {"label":"Sign in with another number","href":"/patient/access?step=your-invitation-is-saved"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "no-shared-updates": {
+    "key": "S0323",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "No shared updates",
+    "subtitle": "Updates appear here when Meera chooses what to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Relative","Meera"],["Shared information","None"]]}
+    ],
+    "actions": [
+      {"label":"Quiet hours 10 pm to 7 am","href":"/patient/family?step=quiet-hours"},
+      {"label":"Say hello","href":"/patient/family?step=hello-sent"},
+      {"label":"Messages None yet","href":"/patient/family?step=message-meera"},
+      {"label":"What you share Nothing yet","href":"/patient/family?step=what-you-share-with-meera"},
+      {"label":"Call"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "what-you-share-with-meera": {
+    "key": "S0324",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "What you share with Meera",
+    "subtitle": "Choose which categories Meera can see.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Meera"],["Initial settings","All off"]]}
+    ],
+    "actions": [
+      {"label":"See what Meera sees","href":"/patient/family?step=meeras-view"},
+      {"label":"All your sharing, in You","href":"/patient/account?step=you"},
+      {"label":"Leave this family","href":"/patient/family?step=leave-this-family"},
+      {"label":"Mood"},
+      {"label":"Steps and activity"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Sleep"},
+      {"label":"Heart and vitals"},
+      {"label":"Visits"},
+      {"label":"Medicines"},
+      {"label":"Scores"},
+      {"label":"Blood results"},
+      {"label":"Back","href":"/patient/family?step=meera"},
+      {"label":"Two types shared","href":"/patient/family?step=sharing-with-meera","alternate":true},
+      {"label":"What you share","href":"/patient/family?step=what-you-share","alternate":true}
+    ]
+  },
+  "meeras-view": {
+    "key": "S0325",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera’s view",
+    "subtitle": "Preview your profile as it appears to Meera.",
+    "blocks": [
+      {"kind":"details","rows":[["Visible","Name and photo"],["Shared readings","None"]]}
+    ],
+    "actions": [
+      {"label":"Message","href":"/patient/family?step=message-meera"},
+      {"label":"Call"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=what-you-share-with-meera"}
+    ]
+  },
+  "quiet-hours": {
+    "key": "S0326",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Quiet hours",
+    "subtitle": "Alerts about Meera follow the quiet hours you set in You.",
+    "blocks": [
+      {"kind":"details","rows":[["From","10 pm"],["Until","7 am"]]}
+    ],
+    "actions": [
+      {"label":"Change in You 10 pm to 7 am","href":"/patient/account?step=reminders-and-alerts"},
+      {"label":"Let urgent alerts through"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=meera"},
+      {"label":"Quiet hours","href":"/patient/family?step=quiet-hours-2","alternate":true}
+    ]
+  },
+  "message-not-sent": {
+    "key": "S0327",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Message not sent",
+    "subtitle": "Check your connection and retry the message.",
+    "blocks": [
+      {"kind":"details","rows":[["To","Meera"],["Message","Hello"],["Status","Offline"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/family?step=hello-sent"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"M Meera Mother Call"},
+      {"label":"Add"},
+      {"label":"Message"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=meera"}
+    ]
+  },
+  "meeras-report": {
+    "key": "S0328",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera’s report",
+    "subtitle": "Review the recipient before sending this report.",
+    "blocks": [
+      {"kind":"details","rows":[["Added","24 Nov"],["Delivery","Not sent"],["Your record","Kept separate"]]}
+    ],
+    "actions": [
+      {"label":"Send to Meera","href":"/patient/family?step=a-report-for-you"},
+      {"label":"Delete my copy","href":"/patient/twin?step=report-deleted"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=a-relatives-report"}
+    ]
+  },
+  "pause-sharing": {
+    "key": "S0329",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Pause sharing?",
+    "subtitle": "Choose when Rohan will be able to see new updates again.",
+    "blocks": [
+      {"kind":"details","rows":[["Temporary","Until tomorrow morning"],["Manual","Until you switch it on"]]}
+    ],
+    "actions": [
+      {"label":"Pause until tomorrow","href":"/patient/family?step=sharing-paused"},
+      {"label":"Keep sharing","href":"/patient/family?step=who-can-see-my-updates"},
+      {"label":"Rohan Looked today, 9:02 am"},
+      {"label":"Pause"},
+      {"label":"Change"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Rohan, son Nothing shared yet"},
+      {"label":"Say hello to Rohan"},
+      {"label":"Until tomorrow morning Sharing comes back by itself."},
+      {"label":"Until I switch it on Stays off until you say."}
+    ]
+  },
+  "sharing-paused": {
+    "key": "S0330",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Sharing paused",
+    "subtitle": "Automatic resumption applies only to a timed pause. Manual pauses stay off until you resume.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Rohan"],["New updates","Paused"]]}
+    ],
+    "actions": [
+      {"label":"Sharing resumes at the chosen time","href":"/patient/family?step=who-can-see-my-updates","alternate":true},
+      {"label":"Rohan Looked today, 9:02 am"},
+      {"label":"Pause"},
+      {"label":"Change"},
+      {"label":"Rohan, son Nothing shared yet"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Say hello to Rohan"},
+      {"label":"Back to Family home","href":"/patient/family"}
+    ]
+  },
+  "family-challenge": {
+    "key": "S0331",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family challenge",
+    "subtitle": "Each person works towards their own step goal.",
+    "blocks": [
+      {"kind":"details","rows":[["Duration","7 days from 23 Nov"],["Participants","Adults"],["Visible to others","Percentage of goal"]]}
+    ],
+    "actions": [
+      {"label":"Join","href":"/patient/family?step=family-progress"},
+      {"label":"Not now","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "family-progress": {
+    "key": "S0332",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family progress",
+    "subtitle": "Everyone’s steps contribute to the shared ring.",
+    "blocks": [
+      {"kind":"details","rows":[["Progress","75% together"],["Challenge","Day 3 of 7"]]}
+    ],
+    "actions": [
+      {"label":"Week complete","href":"/patient/family?step=week-complete","alternate":true},
+      {"label":"Leave challenge","href":"/patient/family?step=you-left-the-challenge"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"Family challenge","href":"/patient/family?step=family-challenge-2","alternate":true}
+    ]
+  },
+  "you-left-the-challenge": {
+    "key": "S0333",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "You left the challenge",
+    "subtitle": "Your family circle stays available.",
+    "blocks": [
+      {"kind":"details","rows":[["Challenge","Day 3 of 7"],["Your status","Not taking part"]]}
+    ],
+    "actions": [
+      {"label":"Invite someone","href":"/patient/family?step=invite-a-relative"},
+      {"label":"Meera Said how they feel, 8:10 am","href":"/patient/family?step=meera"},
+      {"label":"Suresh Steps, today"},
+      {"label":"Priya Nothing shared yet"},
+      {"label":"Back to Family home","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "week-complete": {
+    "key": "S0334",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Week complete",
+    "subtitle": "Review your family’s progress together.",
+    "blocks": [
+      {"kind":"details","rows":[["Week","23 to 29 Nov"],["Combined progress","75%"]]}
+    ],
+    "actions": [
+      {"label":"Start another week","href":"/patient/family?step=family-challenge"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"Optional places","href":"/patient/family?step=optional-rankings","alternate":true}
+    ]
+  },
+  "optional-rankings": {
+    "key": "S0335",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Optional rankings",
+    "subtitle": "Compare percentages of individual goals.",
+    "blocks": [
+      {"kind":"details","rows":[["Challenge","Day 5 of 7"],["Your progress","75%"]]}
+    ],
+    "actions": [
+      {"label":"Start another week","href":"/patient/family?step=family-challenge"},
+      {"label":"Show places"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "what-each-switch-shares": {
+    "key": "S0336",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "What each switch shares",
+    "subtitle": "Review the categories before granting access.",
+    "blocks": [
+      {"kind":"details","rows":[["Mood","How you said you feel"],["Activity","Steps, workouts and movement"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/family?step=what-can-rohan-see"},
+      {"label":"Back to choices","href":"/patient/family?step=what-can-rohan-see"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "guardian-request": {
+    "key": "S0337",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Guardian request",
+    "subtitle": "Review Aarav’s request using your own Predict account.",
+    "blocks": [
+      {"kind":"details","rows":[["Requested by","Aarav"],["Status","Needs adult agreement"]]}
+    ],
+    "actions": [
+      {"label":"Review","href":"/patient/family?step=verify-your-identity"},
+      {"label":"I am not the guardian","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "sharing-with-meera": {
+    "key": "S0338",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Sharing with Meera",
+    "subtitle": "Review the categories Meera can currently see.",
+    "blocks": [
+      {"kind":"details","rows":[["Access","2 of 8 categories enabled"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/family?step=meera"},
+      {"label":"Stop sharing with Meera","href":"/patient/family?step=sharing-stopped"},
+      {"label":"Leave this family","href":"/patient/family?step=leave-this-family"},
+      {"label":"Mood"},
+      {"label":"Steps and activity"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Sleep"},
+      {"label":"Heart and vitals"},
+      {"label":"Visits"},
+      {"label":"Medicines"},
+      {"label":"Scores"},
+      {"label":"Blood results"}
+    ]
+  },
+  "sharing-stopped": {
+    "key": "S0339",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Sharing stopped",
+    "subtitle": "Meera no longer has access to the information you shared.",
+    "blocks": [
+      {"kind":"details","rows":[["Current access","Nothing shared"],["Notification","None sent"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/family?step=sharing-with-meera"},
+      {"label":"Mood"},
+      {"label":"Steps and activity"},
+      {"label":"Sleep"},
+      {"label":"Heart and vitals"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Visits"},
+      {"label":"Medicines"},
+      {"label":"Scores"},
+      {"label":"Blood results"},
+      {"label":"Back","href":"/patient/family?step=meera"}
+    ]
+  },
+  "leave-this-family": {
+    "key": "S0340",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Leave this family?",
+    "subtitle": "Access ends in both directions. You will need a new invitation to return.",
+    "blocks": [
+      {"kind":"details","rows":[["Affected relatives","Meera, Suresh and Priya"],["Notification","None"]]}
+    ],
+    "actions": [
+      {"label":"Stay","href":"/patient/family?step=what-you-share-with-meera"},
+      {"label":"Leave","href":"/patient/family?step=you-left-the-family"},
+      {"label":"Mood"},
+      {"label":"Steps and activity"},
+      {"label":"Sleep"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Heart and vitals"},
+      {"label":"Visits"},
+      {"label":"Medicines"},
+      {"label":"Scores"},
+      {"label":"Blood results"},
+      {"label":"Back","href":"/patient/family?step=what-you-share-with-meera"}
+    ]
+  },
+  "you-left-the-family": {
+    "key": "S0341",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "You left the family",
+    "subtitle": "No one in this circle can see your record now.",
+    "blocks": [
+      {"kind":"details","rows":[["Family access","Ended"],["Notification","None sent"]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "a-report-for-you": {
+    "key": "S0342",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "A report for you",
+    "subtitle": "Accept the report to open it. Declining removes it.",
+    "blocks": [
+      {"kind":"details","rows":[["Added by","Rohan"],["Date","24 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Accept","href":"/patient/twin?step=your-reports"},
+      {"label":"Decline","href":"/patient/family?step=report-declined"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "rohan-says-hello": {
+    "key": "S0343",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Rohan says hello",
+    "subtitle": "Reply with a greeting or a voice note.",
+    "blocks": [
+      {"kind":"details","rows":[["Received","Today at 7:42 pm"]]}
+    ],
+    "actions": [
+      {"label":"Say hello back","href":"/patient/family?step=meera-replied"},
+      {"label":"Send a voice note"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "meera-replied": {
+    "key": "S0344",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera replied",
+    "subtitle": "Review the latest message in your conversation.",
+    "blocks": [
+      {"kind":"details","rows":[["From","Meera"],["Received","7:50 pm"],["Message","Walked to the temple today."]]}
+    ],
+    "actions": [
+      {"label":"Say hello","href":"/patient/family?step=hello-sent"},
+      {"label":"Call me?","href":"/patient/family?step=hello-sent"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"M Meera Mother Call"},
+      {"label":"Add"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Message"},
+      {"label":"Back","href":"/patient/family?step=meera"}
+    ]
+  },
+  "meera-needs-you": {
+    "key": "S0345",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera needs you",
+    "subtitle": "Open Predict to review the request.",
+    "blocks": [
+      {"kind":"details","rows":[["Family alert","Meera"]]}
+    ],
+    "actions": [
+      {"label":"Open","href":"/patient/family?step=meera-asked-for-help"},
+      {"label":"Dismiss","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "meera-asked-for-help": {
+    "key": "S0346",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera asked for help",
+    "subtitle": "This example includes a reading Meera chose to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Request","25 Nov, 7:12 am"],["Blood pressure","132/86 mmHg"]]}
+    ],
+    "actions": [
+      {"label":"Call Meera"},
+      {"label":"Call Dr. Nair, Meera’s doctor"},
+      {"label":"Call 112"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"No reading shared","href":"/patient/family?step=meera-asked-for-help-2","alternate":true},
+      {"label":"Family / Red flag","href":"/patient/family?step=family-check-in","alternate":true}
+    ]
+  },
+  "meera-asked-for-help-2": {
+    "key": "S0347",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera asked for help",
+    "subtitle": "Meera has not shared readings with you.",
+    "blocks": [
+      {"kind":"details","rows":[["Request","25 Nov, 7:12 am"],["Reading","Not shared"]]}
+    ],
+    "actions": [
+      {"label":"Call Meera"},
+      {"label":"Call 112"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "no-reply-alerts": {
+    "key": "S0348",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "No-reply alerts",
+    "subtitle": "Choose whether Rohan should be alerted after missed mood questions.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Rohan"],["After","3 days without a reply"]]}
+    ],
+    "actions": [
+      {"label":"Yes, tell Rohan","href":"/patient/family?step=no-reply-alerts-are-on"},
+      {"label":"Not now","href":"/patient/family?step=who-can-see-my-updates"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=you-joined-the-family"}
+    ]
+  },
+  "no-reply-alerts-are-on": {
+    "key": "S0349",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "No-reply alerts are on",
+    "subtitle": "You can turn off this alert here or in You.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Rohan"],["After","3 days without a reply"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/family?step=who-can-see-my-updates"},
+      {"label":"Switch off","href":"/patient/family?step=who-can-see-my-updates"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"Alert reaches Rohan","href":"/patient/family?step=meera-has-not-replied","alternate":true}
+    ]
+  },
+  "meera-has-not-replied": {
+    "key": "S0350",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Meera has not replied",
+    "subtitle": "You can call or message Meera directly.",
+    "blocks": [
+      {"kind":"details","rows":[["Mood question","No reply for 3 days"]]}
+    ],
+    "actions": [
+      {"label":"Message","href":"/patient/family?step=message-meera"},
+      {"label":"What you share Nothing yet","href":"/patient/family?step=what-you-share-with-meera"},
+      {"label":"Quiet hours 10 pm to 7 am","href":"/patient/family?step=quiet-hours"},
+      {"label":"Call"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=meera"}
+    ]
+  },
+  "add-a-child": {
+    "key": "S0351",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Add a child",
+    "subtitle": "Begin a guardian request for a child in your care.",
+    "blocks": [
+      {"kind":"details","rows":[["Age group","Under 18"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/family?step=verify-your-identity"},
+      {"label":"Date of birth"},
+      {"label":"Name"},
+      {"label":"Aarav’s own phone number"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"Family / Add child","href":"/patient/family?step=add-a-child-2","alternate":true}
+    ]
+  },
+  "verify-your-identity": {
+    "key": "S0352",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Verify your identity",
+    "subtitle": "Both steps are needed before agreeing for Aarav.",
+    "blocks": [
+      {"kind":"details","rows":[["First","DigiLocker"],["Next","ID photo review"]]}
+    ],
+    "actions": [
+      {"label":"Open DigiLocker","href":"/patient/family?step=add-an-id-photo"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=add-a-child"},
+      {"label":"Child sees pending request","href":"/patient/family?step=waiting-for-a-guardian","alternate":true},
+      {"label":"DigiLocker failed","href":"/patient/family?step=identity-check-failed","alternate":true}
+    ]
+  },
+  "add-an-id-photo": {
+    "key": "S0353",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Add an ID photo",
+    "subtitle": "A person at Predict will check your ID.",
+    "blocks": [
+      {"kind":"details","rows":[["Remaining step","ID photo"],["Options","Take a photo or choose a file"]]}
+    ],
+    "actions": [
+      {"label":"Take a photo","href":"/patient/family?step=your-id-is-being-checked"},
+      {"label":"Choose a file","href":"/patient/family?step=your-id-is-being-checked"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=verify-your-identity"}
+    ]
+  },
+  "your-id-is-being-checked": {
+    "key": "S0354",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Your ID is being checked",
+    "subtitle": "Nothing is shared until both steps are complete.",
+    "blocks": [
+      {"kind":"details","rows":[["Review time","Within 1 working day"],["Sharing","Pending"]]}
+    ],
+    "actions": [
+      {"label":"ID checked","href":"/patient/family?step=consent-for-aarav","alternate":true},
+      {"label":"Withdraw my ID","href":"/patient/family?step=verify-your-identity"},
+      {"label":"Done","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=verify-your-identity"},
+      {"label":"ID not accepted","href":"/patient/family?step=id-photo-not-accepted","alternate":true}
+    ]
+  },
+  "consent-for-aarav": {
+    "key": "S0355",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Consent for Aarav",
+    "subtitle": "Review what Predict keeps before agreeing for Aarav.",
+    "blocks": [
+      {"kind":"details","rows":[["Record","Aarav’s reports"],["Consent","Awaiting your decision"]]}
+    ],
+    "actions": [
+      {"label":"Agree and add Aarav","href":"/patient/family?step=aarav-is-added"},
+      {"label":"Watch or band data"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family?step=your-id-is-being-checked"}
+    ]
+  },
+  "aarav-is-added": {
+    "key": "S0356",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Aarav is added",
+    "subtitle": "You can withdraw your consent later.",
+    "blocks": [
+      {"kind":"details","rows":[["Sign-in","Aarav’s own number"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/family"},
+      {"label":"Withdraw consent"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"},
+      {"label":"Family / Child view","href":"/patient/family?step=aaravs-account","alternate":true}
+    ]
+  },
+  "id-photo-not-accepted": {
+    "key": "S0357",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "ID photo not accepted",
+    "subtitle": "The photo was too blurred to read. Choose a clearer photo.",
+    "blocks": [
+      {"kind":"details","rows":[["Remaining step","ID photo"],["Shared information","None"]]}
+    ],
+    "actions": [
+      {"label":"Add another photo","href":"/patient/family?step=add-an-id-photo"},
+      {"label":"Not now","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "your-week-with-meera": {
+    "key": "S0358",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Your week with Meera",
+    "subtitle": "Review your shared activity through Sunday 29 November.",
+    "blocks": [
+      {"kind":"details","rows":[["Greetings","4 hellos"],["Walks on the same day","2"]]}
+    ],
+    "actions": [
+      {"label":"Thank Meera","href":"/patient/family?step=message-meera"},
+      {"label":"Turn it off","href":"/patient/account?step=reminders-and-alerts"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "family": {
+    "key": "S0359",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family",
+    "subtitle": "Review the updates each relative has chosen to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Meera","Mood update at 8:10 am"],["Suresh","Steps today"],["Priya","Nothing shared yet"]]}
+    ],
+    "actions": [
+      {"label":"Meera Said how they feel, 8:10 am","href":"/patient/family?step=meera"},
+      {"label":"Suresh Steps, today"},
+      {"label":"Priya Nothing shared yet"},
+      {"label":"Back to Family home","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "identity-check-failed": {
+    "key": "S0360",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Identity check failed",
+    "subtitle": "DigiLocker could not verify your age. You can try again.",
+    "blocks": [
+      {"kind":"details","rows":[["Check","Incomplete"],["Steps left","2"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/family?step=verify-your-identity"},
+      {"label":"Not now","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "waiting-for-a-guardian": {
+    "key": "S0361",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Waiting for a guardian",
+    "subtitle": "Nothing is shared until your guardian completes the checks.",
+    "blocks": [
+      {"kind":"details","rows":[["Guardian steps left","2"],["Shared information","None"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/access?step=waiting-for-a-guardian"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/family"}
+    ]
+  },
+  "family-2": {
+    "key": "S0601",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family",
+    "subtitle": "Choose a relative to see what they have shared or invite someone.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Shared updates and invitations"]]}
+    ],
+    "actions": [
+      {"label":"M Meera Mother","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Invite someone","href":"/patient/family?step=invite-someone"},
+      {"label":"Mum","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Aarav","href":"/patient/family?step=aaravs-account"},
+      {"label":"Family challenge","href":"/patient/family?step=family-challenge-2"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Add child","href":"/patient/family?step=add-a-child"},
+      {"label":"R Rohan You"},
+      {"label":"P Priya Partner"},
+      {"label":"S Suresh Father"},
+      {"label":"Nudge"},
+      {"label":"Message"},
+      {"label":"Urgent alert","href":"/patient/family?step=meera-needs-you","alternate":true},
+      {"label":"Family home","href":"/patient/family","alternate":true},
+      {"label":"M Meera","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Mum Shared","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Aarav Child","href":"/patient/family?step=aaravs-account"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Quick log","href":"/patient/log?step=your-log-today"},
+      {"label":"Ask Predict","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Family"},
+      {"label":"Dad Shared"},
+      {"label":"People"}
+    ]
+  },
+  "invite-someone": {
+    "key": "S0602",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Invite someone",
+    "subtitle": "The person you invite chooses what to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Invitation","By phone"]]}
+    ],
+    "actions": [
+      {"label":"Send invite","href":"/patient/family?step=invitation-sent"},
+      {"label":"Name"},
+      {"label":"Phone number"},
+      {"label":"resend otp?"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/family?step=family-2"},
+      {"label":"Invite","href":"/patient/family?step=invite-a-relative","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "shared-by-mum": {
+    "key": "S0607",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Shared by Mum",
+    "subtitle": "Only the details she shares are available here.",
+    "blocks": [
+      {"kind":"details","rows":[["Score","74"],["Sleep","6.8 h"],["Heart rate","66 bpm"]]}
+    ],
+    "actions": [
+      {"label":"What you share","href":"/patient/family?step=what-you-share"},
+      {"label":"Changes","href":"/patient/family?step=recent-changes"},
+      {"label":"Quiet hours","href":"/patient/family?step=quiet-hours-2"},
+      {"label":"Score 74"},
+      {"label":"Sleep 6.8 h"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Heart rate 66 bpm"},
+      {"label":"Back","href":"/patient/family?step=family-2"},
+      {"label":"Meera","href":"/patient/family?step=meera","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "what-you-share": {
+    "key": "S0616",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "What you share",
+    "subtitle": "Choose the categories Mum can see.",
+    "blocks": [
+      {"kind":"details","rows":[["Categories","Score, sleep, blood results and medicines"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Score"},
+      {"label":"Sleep"},
+      {"label":"Blood results"},
+      {"label":"Medicines"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"What you share","href":"/patient/family?step=what-you-share-with-meera","alternate":true},
+      {"label":"Back to Shared with you","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "recent-changes": {
+    "key": "S0617",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Recent changes",
+    "subtitle": "Review Mum’s shared updates from the past seven days.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","Three short nights"],["Steps","Walks resumed"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/family?step=shared-by-mum"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Who looked","href":"/patient/family?step=who-looked","alternate":true},
+      {"label":"Open recent changes"},
+      {"label":"Back to Shared with you","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "quiet-hours-2": {
+    "key": "S0618",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Quiet hours",
+    "subtitle": "Choose when to pause alerts about Mum.",
+    "blocks": [
+      {"kind":"details","rows":[["Settings","Night and weekend alerts"]]}
+    ],
+    "actions": [
+      {"label":"Open quiet hours","href":"/patient/family?step=quiet-hours"},
+      {"label":"Night alerts"},
+      {"label":"Weekend alerts"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/family?step=shared-by-mum"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Shared with you","href":"/patient/family?step=shared-by-mum"}
+    ]
+  },
+  "family-challenge-2": {
+    "key": "S0619",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family challenge",
+    "subtitle": "Review this week’s step challenge.",
+    "blocks": [
+      {"kind":"details","rows":[["Goal","10,000 steps"],["Week","1"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Progress","href":"/patient/family?step=family-progress","alternate":true},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "add-a-child-2": {
+    "key": "S0930",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Add a child",
+    "subtitle": "Enter the details for the account you manage.",
+    "blocks": [
+      {"kind":"details","rows":[["Details","Name and birth date"]]}
+    ],
+    "actions": [
+      {"label":"Add child","href":"/patient/family?step=verify-your-identity"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Name"},
+      {"label":"Birth date"},
+      {"label":"Add a child","href":"/patient/family?step=add-a-child","alternate":true}
+    ]
+  },
+  "aaravs-account": {
+    "key": "S0936",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Aarav’s account",
+    "subtitle": "Review the child account you manage.",
+    "blocks": [
+      {"kind":"details","rows":[["Average sleep","9.5 h"]]}
+    ],
+    "actions": [
+      {"label":"Review sharing","href":"/patient/account?step=parent-or-guardian"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"}
+    ],
+    "more": [
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Back to Family","href":"/patient/family?step=family-2"},
+      {"label":"Added","href":"/patient/family?step=aarav-is-added","alternate":true}
+    ]
+  },
+  "family-check-in": {
+    "key": "S0944",
+    "role": "PATIENT APP",
+    "icon": "person",
+    "section": "FAMILY",
+    "title": "Family check-in",
+    "subtitle": "Review Mum’s alert and choose whether to call.",
+    "blocks": [
+      {"kind":"details","rows":[["Alert","Resting heart rate"],["Period","3 days"]]}
+    ],
+    "actions": [
+      {"label":"Call Mum"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"}
+    ],
+    "more": [
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Dismiss","href":"/patient/family?step=family-2"},
+      {"label":"Urgent alert (reading is an example)","href":"/patient/family?step=meera-asked-for-help","alternate":true}
+    ]
+  }
+}

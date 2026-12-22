@@ -1,0 +1,419 @@
+{
+  "index": {
+    "key": "S0591",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patients",
+    "subtitle": "Choose a patient or prepare an invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Active patients","24"],["Shivam K.","Report ready"],["Priya S.","Awaiting test"]]}
+    ],
+    "actions": [
+      {"label":"Open dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Add patient","href":"/patients/dashboard?step=add-a-patient"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"},
+      {"label":"Movement clinic","href":"/clinic"},
+      {"label":"Back to Patients","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Patients"}
+    ]
+  },
+  "add-a-patient": {
+    "key": "S0592",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Add a patient",
+    "subtitle": "Prepare a phone invitation using the patient’s details.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient details","Name, phone and birth date"]]}
+    ],
+    "actions": [
+      {"label":"Send invite"},
+      {"label":"Name"},
+      {"label":"Phone"},
+      {"label":"Birth date"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patients/dashboard"},
+      {"label":"Invitation pending","href":"/patients/dashboard","alternate":true},
+      {"label":"Add patient","href":"/patients/invite","alternate":true},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "patient-dashboard": {
+    "key": "S0599",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient dashboard",
+    "subtitle": "Review Shivam’s recent measurements and plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Shivam K."],["Resting heart rate","58 bpm"],["Sleep","7.2 h"]]}
+    ],
+    "actions": [
+      {"label":"Wearable data","href":"/patients/dashboard?step=wearable-readings"},
+      {"label":"Edit patient","href":"/patients/dashboard?step=edit-the-patient-record"},
+      {"label":"Remove patient","href":"/patients/dashboard?step=remove-this-patient"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"}
+    ],
+    "more": [
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Message patient"},
+      {"label":"Back to Patient list","href":"/patients/dashboard"},
+      {"label":"Patient overview","href":"/patients/overview","alternate":true},
+      {"label":"Back to Doctor dashboard / Patient list","href":"/patients/dashboard"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"},
+      {"label":"Dashboard"}
+    ]
+  },
+  "nutrition-and-diet": {
+    "key": "S0604",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Nutrition and diet",
+    "subtitle": "Review Shivam’s current plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Goal","Build muscle"],["Plan","Day 4"],["Protein","82 of 110 g"]]}
+    ],
+    "actions": [
+      {"label":"Edit plan"},
+      {"label":"Back to Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"}
+    ],
+    "more": [
+      {"label":"Nutrition plan","href":"/patients/nutrition","alternate":true},
+      {"label":"Back to Doctor dashboard / Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"},
+      {"label":"Nutrition"}
+    ]
+  },
+  "assigned-exercises": {
+    "key": "S0605",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Assigned exercises",
+    "subtitle": "Review the patient’s exercise progress this week.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Squat","3 × 8 · Done"],["Row","3 × 10 · Done"],["Plank","3 × 40 s · Open"]]}
+    ],
+    "actions": [
+      {"label":"Assign exercise"},
+      {"label":"Back to Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"}
+    ],
+    "more": [
+      {"label":"Assigned exercise programme","href":"/patients/exercise","alternate":true},
+      {"label":"Back to Doctor dashboard / Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"},
+      {"label":"Exercises"}
+    ]
+  },
+  "prescriptions": {
+    "key": "S0606",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Prescriptions",
+    "subtitle": "Review the end date for each active item.",
+    "blocks": [
+      {"kind":"details","rows":[["Vitamin D","Until January"],["Predict +","Until February"]]}
+    ],
+    "actions": [
+      {"label":"New prescription"},
+      {"label":"Back to Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"}
+    ],
+    "more": [
+      {"label":"Medicines","href":"/patients/medicines","alternate":true},
+      {"label":"Back to Doctor dashboard / Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"},
+      {"label":"Prescriptions"}
+    ]
+  },
+  "edit-the-patient-record": {
+    "key": "S0613",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Edit the patient record",
+    "subtitle": "Review contact details before saving changes.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Shivam K."],["Details","Name, phone and notes"]]}
+    ],
+    "actions": [
+      {"label":"Save changes","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Name"},
+      {"label":"Phone"},
+      {"label":"Notes"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Edit patient","href":"/patients/overview?step=edit-patient-details","alternate":true},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "remove-this-patient": {
+    "key": "S0614",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Remove this patient?",
+    "subtitle": "The patient keeps their own data.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Shivam K."],["If removed","Access ends today"]]}
+    ],
+    "actions": [
+      {"label":"Cancel","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Remove","href":"/patients/dashboard"}
+    ],
+    "more": [
+      {"label":"Remove patient","href":"/patients/overview?step=remove-this-patient","alternate":true},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "clinician-profile": {
+    "key": "S0615",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Clinician profile",
+    "subtitle": "Review your clinic and account settings.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Mehta Health"],["Registration","On file"]]}
+    ],
+    "actions": [
+      {"label":"Back to Patient list","href":"/patients/dashboard"},
+      {"label":"Clinic Mehta Health"},
+      {"label":"Registration On file"},
+      {"label":"Notifications On"}
+    ],
+    "more": [
+      {"label":"Clinician profile","href":"/profile","alternate":true},
+      {"label":"Back to Doctor dashboard / Patient list","href":"/patients/dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile"}
+    ]
+  },
+  "wearable-readings": {
+    "key": "S0625",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Wearable readings",
+    "subtitle": "Review the selected patient’s readings and trends.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Shivam K."],["Resting heart rate","58 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Resting heart rate","href":"/patients/dashboard?step=resting-heart-rate"},
+      {"label":"Data quality","href":"/patients/dashboard?step=data-quality"},
+      {"label":"Devices","href":"/patients/dashboard?step=device-status"},
+      {"label":"Share or export","href":"/patients/dashboard?step=share-or-export"},
+      {"label":"Back to Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"}
+    ],
+    "more": [
+      {"label":"Patient measurements","href":"/patients/data","alternate":true},
+      {"label":"Back to Doctor dashboard / Patient dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "resting-heart-rate": {
+    "key": "S0626",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Resting heart rate",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","58 bpm"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Compare sources","href":"/patients/dashboard?step=compare-sources"},
+      {"label":"Compare baseline","href":"/patients/dashboard?step=compared-with-baseline"},
+      {"label":"Data quality","href":"/patients/dashboard?step=data-quality"},
+      {"label":"Back to Patient wearable metrics list","href":"/patients/dashboard?step=wearable-readings"}
+    ],
+    "more": [
+      {"label":"Resting heart rate history","href":"/patients/data?step=resting-heart-rate","alternate":true},
+      {"label":"Back to Doctor: wearable data / Patient wearable metrics list","href":"/patients/dashboard?step=wearable-readings"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "compare-sources": {
+    "key": "S0627",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Compare sources",
+    "subtitle": "Review the separate resting heart rate readings.",
+    "blocks": [
+      {"kind":"details","rows":[["Apple Watch","58 bpm · Selected"],["Home scale","61 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Device status","href":"/patients/dashboard?step=device-status"},
+      {"label":"Back to Metric detail with trend","href":"/patients/dashboard?step=resting-heart-rate"}
+    ],
+    "more": [
+      {"label":"Resting heart rate history","href":"/patients/data?step=resting-heart-rate","alternate":true},
+      {"label":"Back to Doctor: wearable data / Metric detail with trend","href":"/patients/dashboard?step=resting-heart-rate"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "data-quality": {
+    "key": "S0628",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Data quality",
+    "subtitle": "Review the coverage for each measure over the last 14 days.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","13 of 14 nights"],["Heart rate","12 of 14 days"],["Temperature","6 of 14 nights"]]}
+    ],
+    "actions": [
+      {"label":"Device status","href":"/patients/dashboard?step=device-status"},
+      {"label":"Back to Patient wearable metrics list","href":"/patients/dashboard?step=wearable-readings"}
+    ],
+    "more": [
+      {"label":"Metric: thin data","href":"/patients/data?step=resting-heart-rate-2","alternate":true},
+      {"label":"Back to Doctor: wearable data / Patient wearable metrics list","href":"/patients/dashboard?step=wearable-readings"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "device-status": {
+    "key": "S0629",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Device status",
+    "subtitle": "Review the last sync for each of Shivam’s devices.",
+    "blocks": [
+      {"kind":"details","rows":[["Apple Watch","Today"],["Home scale","2 days ago"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch Synced today","href":"/patients/dashboard?step=data-quality"},
+      {"label":"Home scale Synced 2 days ago","href":"/patients/dashboard?step=data-quality"},
+      {"label":"Back to Patient wearable metrics list","href":"/patients/dashboard?step=wearable-readings"}
+    ],
+    "more": [
+      {"label":"Patient measurements","href":"/patients/data","alternate":true},
+      {"label":"Back to Doctor: wearable data / Patient wearable metrics list","href":"/patients/dashboard?step=wearable-readings"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "compared-with-baseline": {
+    "key": "S0630",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Compared with baseline",
+    "subtitle": "Review this week alongside the patient’s usual readings.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 vs 58 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Review data quality","href":"/patients/dashboard?step=data-quality"},
+      {"label":"Back to Metric detail with trend","href":"/patients/dashboard?step=resting-heart-rate"}
+    ],
+    "more": [
+      {"label":"Resting heart rate history","href":"/patients/data?step=resting-heart-rate","alternate":true},
+      {"label":"Back to Doctor: wearable data / Metric detail with trend","href":"/patients/dashboard?step=resting-heart-rate"},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  },
+  "share-or-export": {
+    "key": "S0631",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Share or export",
+    "subtitle": "Review the wearable summary and its destination.",
+    "blocks": [
+      {"kind":"details","rows":[["File","PDF"],["Other destinations","Patient or records"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patients/dashboard?step=wearable-readings"},
+      {"label":"Export PDF"},
+      {"label":"Share with patient"},
+      {"label":"Send to records"}
+    ],
+    "more": [
+      {"label":"Share or export","href":"/patients/overview?step=share-or-export","alternate":true},
+      {"label":"Patients","href":"/patients/dashboard"},
+      {"label":"Dashboard","href":"/patients/dashboard?step=patient-dashboard"},
+      {"label":"Nutrition","href":"/patients/dashboard?step=nutrition-and-diet"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions"},
+      {"label":"Profile","href":"/patients/dashboard?step=clinician-profile"}
+    ]
+  }
+}

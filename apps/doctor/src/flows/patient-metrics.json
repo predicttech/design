@@ -1,0 +1,1408 @@
+{
+  "index": {
+    "key": "S0165",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Time asleep",
+    "subtitle": "Last night was 40 minutes shorter than your usual sleep.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","7 h 40 m"],["Usual sleep","8 h 20 m"]]}
+    ],
+    "actions": [
+      {"label":"Week","href":"/patient/metrics?step=sleep-this-week"},
+      {"label":"Day"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"The one outside in your Daily score 4 of 5 in your usual range.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Time asleep","href":"/patient/metrics?step=time-asleep","alternate":true}
+    ]
+  },
+  "sleep-this-week": {
+    "key": "S0166",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Sleep this week",
+    "subtitle": "Compare sleep times across the week.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","7 h 40 m asleep"],["View","Weekly"]]}
+    ],
+    "actions": [
+      {"label":"Night","href":"/patient/metrics"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Apple Watch 7 of the last 7 nights. See how sure we are."}
+    ],
+    "more": [
+      {"label":"The one outside in your Daily score 4 of 5 in your usual range.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Magnesium trial, day 12 of 28 You started it. Sleep is its main…","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"}
+    ]
+  },
+  "resting-heart-rate": {
+    "key": "S0167",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Resting heart rate",
+    "subtitle": "Review last night’s reading alongside your usual range so far.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Usual range","55 to 62 bpm"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch 21 of the last 28 nights. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"One of the five in your Daily score Inside your usual range so far.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Resting heart rate","href":"/patient/metrics?step=resting-heart-rate-4","alternate":true},
+      {"label":"Resting heart rate · 2","href":"/patient/metrics?step=resting-heart-rate-3","alternate":true}
+    ]
+  },
+  "hourly-heart-rate": {
+    "key": "S0168",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Hourly heart rate",
+    "subtitle": "Review yesterday’s readings by hour.",
+    "blocks": [
+      {"kind":"details","rows":[["Average","72 bpm"],["Range","54 to 128 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"Apple Watch Hours with readings, 23 of 24. See how sure we are."},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Hourly heart rate (mean, min, max)","href":"/patient/metrics?step=hourly-heart-rate-2","alternate":true}
+    ]
+  },
+  "heart-rate-variability": {
+    "key": "S0169",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Heart rate variability",
+    "subtitle": "The reading and range use the same method.",
+    "blocks": [
+      {"kind":"details","rows":[["Method","SDNN"],["Last night","62 ms"],["Usual range","48 to 71 ms"]]}
+    ],
+    "actions": [
+      {"label":"One of the five in your Daily score Inside your usual range so far.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Apple Watch Short readings, SDNN method. See how sure we are."},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"HRV overview","href":"/patient/metrics?step=heart-rate-variability-2","alternate":true},
+      {"label":"SDNN","href":"/patient/metrics?step=sdnn","alternate":true}
+    ]
+  },
+  "breathing-rate": {
+    "key": "S0170",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Breathing rate",
+    "subtitle": "Review the overnight reading from your watch.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","14 breaths a minute"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"One of the five in your Daily score Inside your usual range so far.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Apple Watch 21 of the last 28 nights. See how sure we are."},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Breathing and oxygen overview","href":"/patient/metrics?step=breathing-and-oxygen","alternate":true},
+      {"label":"Respiratory rate","href":"/patient/metrics?step=respiratory-rate","alternate":true}
+    ]
+  },
+  "overnight-blood-oxygen": {
+    "key": "S0171",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Overnight blood oxygen",
+    "subtitle": "This is an estimate from your watch.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","96%"],["Source","Watch estimate"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics"}
+    ],
+    "more": [
+      {"label":"Overnight SpO2","href":"/patient/metrics?step=overnight-spo2","alternate":true},
+      {"label":"Spot SpO2","href":"/patient/metrics?step=spot-spo2","alternate":true}
+    ]
+  },
+  "wrist-temperature": {
+    "key": "S0172",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Wrist temperature",
+    "subtitle": "This shows the change from your wrist temperature baseline.",
+    "blocks": [
+      {"kind":"details","rows":[["Overnight change","+0.1 °C"],["Site","Wrist"]]}
+    ],
+    "actions": [
+      {"label":"One of the five in your Daily score Counted inside by the score’…","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Apple Watch A change from its own baseline, not a thermometer."},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Temperature overview","href":"/patient/metrics?step=temperature","alternate":true},
+      {"label":"Wrist temperature deviation","href":"/patient/metrics?step=wrist-deviation","alternate":true},
+      {"label":"Skin temperature deviation","href":"/patient/metrics?step=skin-deviation","alternate":true}
+    ]
+  },
+  "steps": {
+    "key": "S0173",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Steps",
+    "subtitle": "Review yesterday’s activity and your exercise programme.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Yesterday","8,420 steps"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Exercise programme From your clinic. 2 of 3 done this week.","href":"/patient/plans?step=exercise-programme"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Apple Watch Counted once. Your phone is not added."},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Steps","href":"/patient/metrics?step=steps-2","alternate":true}
+    ]
+  },
+  "last-night": {
+    "key": "S0174",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Last night",
+    "subtitle": "Review each reading in your daily summary.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["In your usual range","4 of 5"],["Time asleep","7 h 40 m"],["Steps yesterday","8,420"]]}
+    ],
+    "actions": [
+      {"label":"Steps","href":"/patient/metrics?step=steps"},
+      {"label":"Family Meera Said how they feel, 8:10 am R +1","href":"/patient/family"},
+      {"label":"Back to All metrics","href":"/patient/metrics?step=all-metrics"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "estimated-vo-max": {
+    "key": "S0175",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Estimated VO₂ max",
+    "subtitle": "This estimate comes from your watch.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["November","42 ml/kg/min"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Year"},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"Apple Watch An estimate, not a lab test. See how sure we are."},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Estimated VO2 max","href":"/patient/metrics?step=estimated-vo2-max","alternate":true}
+    ]
+  },
+  "blood-pressure": {
+    "key": "S0176",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Blood pressure",
+    "subtitle": "Review the latest measurement from your home cuff.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","120/80 mmHg"],["Source","Home cuff"]]}
+    ],
+    "actions": [
+      {"label":"Add a reading","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Year"}
+    ],
+    "more": [
+      {"label":"Home cuff Entered by you. 6 readings this week."},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Blood pressure overview","href":"/patient/metrics?step=blood-pressure-2","alternate":true},
+      {"label":"Systolic and diastolic","href":"/patient/metrics?step=systolic-and-diastolic","alternate":true}
+    ]
+  },
+  "fasting-glucose": {
+    "key": "S0177",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Fasting glucose",
+    "subtitle": "This reading comes from your meter.",
+    "blocks": [
+      {"kind":"details","rows":[["Today at 7:10 am","92 mg/dL"],["Timing","Fasting"]]}
+    ],
+    "actions": [
+      {"label":"Add a reading","href":"/patient/devices?step=add-glucose"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Sensor","href":"/patient/metrics?step=sensor-glucose"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Year"},
+      {"label":"Meter Entered by you. Meter, sensor and lab stay apart."},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Glucose overview","href":"/patient/metrics?step=glucose","alternate":true},
+      {"label":"General glucose","href":"/patient/metrics?step=general-glucose","alternate":true},
+      {"label":"Wearable: Glucose / Meter, CGM or lab glucose (fasting, 1 h, 2 h…","href":"/patient/metrics?step=glucose-by-timing","alternate":true},
+      {"label":"Fasting glucose","href":"/patient/metrics?step=fasting-glucose-2","alternate":true},
+      {"label":"Post-meal glucose","href":"/patient/metrics?step=1-hour-after-meal","alternate":true}
+    ]
+  },
+  "sensor-glucose": {
+    "key": "S0178",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Sensor glucose",
+    "subtitle": "Keep sensor readings separate from meter readings.",
+    "blocks": [
+      {"kind":"details","rows":[["Yesterday’s average","98 mg/dL"],["Method","Sensor"]]}
+    ],
+    "actions": [
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Sensor On the sensor 92 % of yesterday."},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"}
+    ]
+  },
+  "weight": {
+    "key": "S0179",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Weight",
+    "subtitle": "Review the measurement from your home scale.",
+    "blocks": [
+      {"kind":"details","rows":[["Mon 23 Nov","72.4 kg"],["Source","Home scale"]]}
+    ],
+    "actions": [
+      {"label":"Add a reading","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Year"}
+    ],
+    "more": [
+      {"label":"Home scale Nothing since Monday. Open Predict near the scale.","href":"/patient/account?step=check-your-home-scale"},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"All metrics","href":"/patient/metrics?step=measurement-sources"},
+      {"label":"Weight and body history (read-only)","href":"/patient/metrics?step=weight-and-body","alternate":true}
+    ]
+  },
+  "body-composition": {
+    "key": "S0180",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Body composition",
+    "subtitle": "Compare body fat readings from the same method.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Clinic analyser","21%"],["Measured","18 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"All metrics","href":"/patient/metrics?step=measurement-sources"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Home scale overview","href":"/patient/metrics?step=home-scale","alternate":true},
+      {"label":"Body fat","href":"/patient/metrics?step=body-fat","alternate":true},
+      {"label":"Fat-free mass","href":"/patient/metrics?step=fat-free-mass","alternate":true},
+      {"label":"Body water","href":"/patient/metrics?step=body-water","alternate":true}
+    ]
+  },
+  "body-temperature": {
+    "key": "S0181",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Body temperature",
+    "subtitle": "Temperature readings are grouped by measurement site.",
+    "blocks": [
+      {"kind":"details","rows":[["Sun 22 Nov","36.7 °C"],["Site","Mouth"]]}
+    ],
+    "actions": [
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Thermometer Where it was taken is kept with the reading."},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Wearable: Temperature / Body temperature (mouth, armpit, ear, fo…","href":"/patient/metrics?step=body-temperature-2","alternate":true},
+      {"label":"Add temperature reading","href":"/patient/metrics?step=add-temperature","alternate":true}
+    ]
+  },
+  "all-metrics": {
+    "key": "S0182",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "All metrics",
+    "subtitle": "Choose a measurement to see its source and history.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Walking average","96 bpm"],["Time asleep","7 h 40 m"]]}
+    ],
+    "actions": [
+      {"label":"Resting heart rate Inside your usual so far 58 bpm","href":"/patient/metrics?step=resting-heart-rate"},
+      {"label":"Walking average Today 96 bpm","href":"/patient/devices?step=walking-average"},
+      {"label":"Hourly heart rate Yesterday, 54 to 128 72 bpm","href":"/patient/metrics?step=hourly-heart-rate"},
+      {"label":"HRV, SDNN Inside your usual so far 62 ms","href":"/patient/metrics?step=heart-rate-variability"},
+      {"label":"Time asleep 40 min under your usual 7 h 40 m","href":"/patient/metrics"}
+    ],
+    "more": [
+      {"label":"Breathing rate Inside your usual so far 14 a minute","href":"/patient/metrics?step=breathing-rate"},
+      {"label":"Blood oxygen, overnight Estimated by the watch 96 %","href":"/patient/metrics?step=overnight-blood-oxygen"},
+      {"label":"Blood oxygen, spot Mon 23 Nov, 9 pm 97 %","href":"/patient/metrics?step=spot-spo2"},
+      {"label":"Wrist, change From your watch’s baseline +0.1 °C","href":"/patient/metrics?step=wrist-temperature"},
+      {"label":"Body temperature Mouth, Sun 22 Nov 36.7 °C","href":"/patient/metrics?step=body-temperature"},
+      {"label":"Steps Yesterday 8,420","href":"/patient/metrics?step=steps"},
+      {"label":"Distance Yesterday 6.1 km","href":"/patient/metrics?step=distance"},
+      {"label":"Active energy Estimated, yesterday 420 kcal","href":"/patient/metrics?step=active-energy"},
+      {"label":"Exercise minutes Yesterday 34 min","href":"/patient/metrics?step=exercise-minutes"},
+      {"label":"VO2 max Estimated, November 42 ml/kg/min","href":"/patient/metrics?step=estimated-vo-max"},
+      {"label":"Blood pressure Home cuff, 7:30 am 120/80 mmHg","href":"/patient/metrics?step=blood-pressure"},
+      {"label":"Fasting Meter, today 7:10 am 92 mg/dL","href":"/patient/metrics?step=fasting-glucose"},
+      {"label":"1 h after meal Meter, Mon 23 Nov 128 mg/dL","href":"/patient/metrics?step=1-hour-after-meal"},
+      {"label":"Any time Meter, Sun 22 Nov 96 mg/dL","href":"/patient/metrics?step=general-glucose"},
+      {"label":"Weight Home scale, Mon 23 Nov 72.4 kg","href":"/patient/metrics?step=weight"},
+      {"label":"Body fat, clinic Clinic analyser, 18 Nov 21 %","href":"/patient/devices?step=body-fat"},
+      {"label":"Body fat, home scale Estimated, Mon 23 Nov 23 %","href":"/patient/metrics?step=body-fat"},
+      {"label":"Add more","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/today?step=explore-predict"},
+      {"label":"End of the list","href":"/patient/metrics?step=measurement-sources","alternate":true},
+      {"label":"Largest text","href":"/patient/metrics?step=resting-heart-rate-2","alternate":true},
+      {"label":"Activity overview","href":"/patient/metrics?step=activity","alternate":true}
+    ]
+  },
+  "measurement-sources": {
+    "key": "S0183",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Measurement sources",
+    "subtitle": "Review body measurements by device or method.",
+    "blocks": [
+      {"kind":"details","rows":[["Weight","Home scale"],["Body fat","Clinic analyser or home scale"]]}
+    ],
+    "actions": [
+      {"label":"Weight Home scale, Mon 23 Nov 72.4 kg","href":"/patient/metrics?step=weight"},
+      {"label":"Resting heart rate Inside your usual so far 58 bpm","href":"/patient/metrics?step=resting-heart-rate"},
+      {"label":"Walking average Today 96 bpm","href":"/patient/devices?step=walking-average"},
+      {"label":"Hourly heart rate Yesterday, 54 to 128 72 bpm","href":"/patient/metrics?step=hourly-heart-rate"},
+      {"label":"HRV, SDNN Inside your usual so far 62 ms","href":"/patient/metrics?step=heart-rate-variability"}
+    ],
+    "more": [
+      {"label":"Time asleep 40 min under your usual 7 h 40 m","href":"/patient/metrics"},
+      {"label":"Breathing rate Inside your usual so far 14 a minute","href":"/patient/metrics?step=breathing-rate"},
+      {"label":"Blood oxygen, overnight Estimated by the watch 96 %","href":"/patient/metrics?step=overnight-blood-oxygen"},
+      {"label":"Blood oxygen, spot Mon 23 Nov, 9 pm 97 %","href":"/patient/metrics?step=spot-spo2"},
+      {"label":"Wrist, change From your watch’s baseline +0.1 °C","href":"/patient/metrics?step=wrist-temperature"},
+      {"label":"Body temperature Mouth, Sun 22 Nov 36.7 °C","href":"/patient/metrics?step=body-temperature"},
+      {"label":"Steps Yesterday 8,420","href":"/patient/metrics?step=steps"},
+      {"label":"Distance Yesterday 6.1 km","href":"/patient/metrics?step=distance"},
+      {"label":"Active energy Estimated, yesterday 420 kcal","href":"/patient/metrics?step=active-energy"},
+      {"label":"Exercise minutes Yesterday 34 min","href":"/patient/metrics?step=exercise-minutes"},
+      {"label":"VO2 max Estimated, November 42 ml/kg/min","href":"/patient/metrics?step=estimated-vo-max"},
+      {"label":"Blood pressure Home cuff, 7:30 am 120/80 mmHg","href":"/patient/metrics?step=blood-pressure"},
+      {"label":"Fasting Meter, today 7:10 am 92 mg/dL","href":"/patient/metrics?step=fasting-glucose-2"},
+      {"label":"1 h after meal Meter, Mon 23 Nov 128 mg/dL","href":"/patient/metrics?step=1-hour-after-meal"},
+      {"label":"Any time Meter, Sun 22 Nov 96 mg/dL","href":"/patient/metrics?step=general-glucose"},
+      {"label":"Body fat, clinic Clinic analyser, 18 Nov 21 %","href":"/patient/metrics?step=body-composition"},
+      {"label":"Body fat, home scale Estimated, Mon 23 Nov 23 %","href":"/patient/metrics?step=body-fat"},
+      {"label":"Add more","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/today?step=explore-predict"}
+    ]
+  },
+  "resting-heart-rate-2": {
+    "key": "S0184",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Resting heart rate",
+    "subtitle": "Review last night’s reading alongside your usual range so far.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Usual range","55 to 62 bpm"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Time asleep","href":"/patient/metrics"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Apple Watch 21 of the last 28 nights. See how sure we are."},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"One of the five in your Daily score Inside your usual range so far.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Back","href":"/patient/metrics?step=all-metrics"}
+    ]
+  },
+  "blood-pressure-2": {
+    "key": "S0426",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Blood pressure",
+    "subtitle": "Review both numbers from the same measurement.",
+    "blocks": [
+      {"kind":"details","rows":[["Systolic","120"],["Diastolic","80"]]}
+    ],
+    "actions": [
+      {"label":"Systolic and diastolic 120 / 80","href":"/patient/metrics?step=systolic-and-diastolic"},
+      {"label":"Add reading","href":"/patient/devices?step=add-blood-pressure"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"Blood pressure","href":"/patient/metrics?step=blood-pressure","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "systolic-and-diastolic": {
+    "key": "S0427",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Systolic and diastolic",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","120/80 mmHg"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=blood-pressure-2"}
+    ],
+    "more": [
+      {"label":"Blood pressure","href":"/patient/metrics?step=blood-pressure","alternate":true},
+      {"label":"Back to Wearable: Blood pressure / Blood pressure overview","href":"/patient/metrics?step=blood-pressure-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "glucose": {
+    "key": "S0449",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Glucose",
+    "subtitle": "Review each reading with its timing.",
+    "blocks": [
+      {"kind":"details","rows":[["General","96 mg/dL"],["Fasting","92 mg/dL"],["One hour after a meal","128 mg/dL"]]}
+    ],
+    "actions": [
+      {"label":"General glucose 96 mg/dL","href":"/patient/metrics?step=general-glucose"},
+      {"label":"Fasting 92 mg/dL","href":"/patient/metrics?step=fasting-glucose-2"},
+      {"label":"1 h after meal 128 mg/dL","href":"/patient/metrics?step=1-hour-after-meal"},
+      {"label":"By timing","href":"/patient/metrics?step=glucose-by-timing"},
+      {"label":"Add reading","href":"/patient/devices?step=add-glucose"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"Glucose","href":"/patient/metrics?step=fasting-glucose","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "general-glucose": {
+    "key": "S0450",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "General glucose",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","96 mg/dL"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=glucose"}
+    ],
+    "more": [
+      {"label":"Glucose","href":"/patient/metrics?step=fasting-glucose","alternate":true},
+      {"label":"Back to Wearable: Glucose / Glucose overview","href":"/patient/metrics?step=glucose"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "fasting-glucose-2": {
+    "key": "S0452",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Fasting glucose",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","92 mg/dL"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=glucose"}
+    ],
+    "more": [
+      {"label":"Glucose","href":"/patient/metrics?step=fasting-glucose","alternate":true},
+      {"label":"Back to Wearable: Glucose / Glucose overview","href":"/patient/metrics?step=glucose"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "1-hour-after-meal": {
+    "key": "S0453",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "1 hour after meal",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","128 mg/dL"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=glucose"}
+    ],
+    "more": [
+      {"label":"Glucose","href":"/patient/metrics?step=fasting-glucose","alternate":true},
+      {"label":"Back to Wearable: Glucose / Glucose overview","href":"/patient/metrics?step=glucose"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "glucose-by-timing": {
+    "key": "S0457",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Glucose by timing",
+    "subtitle": "Compare readings by timing and source.",
+    "blocks": [
+      {"kind":"details","rows":[["Fasting","92 mg/dL"],["After 1 hour","128 mg/dL"],["After 2 hours","110 mg/dL"]]}
+    ],
+    "actions": [
+      {"label":"Fasting 92 mg/dL","href":"/patient/metrics?step=fasting-glucose-2"},
+      {"label":"1 h 128 mg/dL","href":"/patient/metrics?step=1-hour-after-meal"},
+      {"label":"Other 99 mg/dL","href":"/patient/metrics?step=general-glucose"},
+      {"label":"2 h 110 mg/dL"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/metrics?step=glucose"},
+      {"label":"Glucose","href":"/patient/metrics?step=fasting-glucose","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Glucose / Glucose overview","href":"/patient/metrics?step=glucose"}
+    ]
+  },
+  "resting-heart-rate-3": {
+    "key": "S0463",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Resting heart rate",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","58 bpm"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=heart-readings"}
+    ],
+    "more": [
+      {"label":"Resting heart rate","href":"/patient/metrics?step=resting-heart-rate","alternate":true},
+      {"label":"Back to Wearable: Heart / Heart overview","href":"/patient/devices?step=heart-readings"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "hourly-heart-rate-2": {
+    "key": "S0476",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Hourly heart rate",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","72 bpm"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=heart-readings"}
+    ],
+    "more": [
+      {"label":"Hourly heart rate","href":"/patient/metrics?step=hourly-heart-rate","alternate":true},
+      {"label":"Back to Wearable: Heart / Heart overview","href":"/patient/devices?step=heart-readings"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "weight-and-body": {
+    "key": "S0479",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Weight and body",
+    "subtitle": "Review your measurement history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Weight","72.4 kg"],["Body fat","21%"]]}
+    ],
+    "actions": [
+      {"label":"Weight 72.4 kg","href":"/patient/metrics?step=weight"},
+      {"label":"Body fat 21 %","href":"/patient/metrics?step=home-scale"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "heart-rate-variability-2": {
+    "key": "S0490",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Heart rate variability",
+    "subtitle": "Review each measurement method separately.",
+    "blocks": [
+      {"kind":"details","rows":[["SDNN","48 ms"],["Overnight RMSSD","52 ms"],["Spot RMSSD","44 ms"]]}
+    ],
+    "actions": [
+      {"label":"SDNN 48 ms","href":"/patient/metrics?step=sdnn"},
+      {"label":"Overnight RMSSD 52 ms","href":"/patient/devices?step=overnight-rmssd"},
+      {"label":"Spot RMSSD 44 ms","href":"/patient/devices?step=spot-rmssd"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"HRV, SDNN","href":"/patient/metrics?step=heart-rate-variability","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "sdnn": {
+    "key": "S0491",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "SDNN",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","48 ms"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=heart-rate-variability-2"}
+    ],
+    "more": [
+      {"label":"HRV, SDNN","href":"/patient/metrics?step=heart-rate-variability","alternate":true},
+      {"label":"Back to Wearable: HRV / HRV overview","href":"/patient/metrics?step=heart-rate-variability-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "home-scale": {
+    "key": "S0504",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Home scale",
+    "subtitle": "These measurements come from the home scale.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Body fat","21%"],["Fat-free mass","57 kg"],["Body water","55%"]]}
+    ],
+    "actions": [
+      {"label":"Body fat 21 %","href":"/patient/metrics?step=body-fat"},
+      {"label":"Fat-free mass 57 kg","href":"/patient/metrics?step=fat-free-mass"},
+      {"label":"Body water 55 %","href":"/patient/metrics?step=body-water"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/metrics?step=weight-and-body"},
+      {"label":"Body composition","href":"/patient/metrics?step=body-composition","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Weight and body (generic) / Weight and body history (r…","href":"/patient/metrics?step=weight-and-body"}
+    ]
+  },
+  "body-fat": {
+    "key": "S0505",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Body fat",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","21%"],["Source","Home scale"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=home-scale"}
+    ],
+    "more": [
+      {"label":"Body composition","href":"/patient/metrics?step=body-composition","alternate":true},
+      {"label":"Back to Wearable: Home scale / Home scale overview","href":"/patient/metrics?step=home-scale"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "breathing-and-oxygen": {
+    "key": "S0513",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Breathing and oxygen",
+    "subtitle": "Choose an overnight or spot reading.",
+    "blocks": [
+      {"kind":"details","rows":[["Breathing rate","14 per minute"],["Overnight oxygen","96%"],["Spot oxygen","97%"]]}
+    ],
+    "actions": [
+      {"label":"Respiratory rate 14 /min","href":"/patient/metrics?step=respiratory-rate"},
+      {"label":"Overnight SpO2 96 %","href":"/patient/metrics?step=overnight-spo2"},
+      {"label":"Spot SpO2 97 %","href":"/patient/metrics?step=spot-spo2"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"Breathing rate","href":"/patient/metrics?step=breathing-rate","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "respiratory-rate": {
+    "key": "S0514",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Respiratory rate",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","14 per minute"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=breathing-and-oxygen"}
+    ],
+    "more": [
+      {"label":"Breathing rate","href":"/patient/metrics?step=breathing-rate","alternate":true},
+      {"label":"Back to Wearable: Breathing and oxygen / Breathing and oxygen overview","href":"/patient/metrics?step=breathing-and-oxygen"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "fat-free-mass": {
+    "key": "S0515",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Fat-free mass",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","57 kg"],["Source","Home scale"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=home-scale"}
+    ],
+    "more": [
+      {"label":"Body composition","href":"/patient/metrics?step=body-composition","alternate":true},
+      {"label":"Back to Wearable: Home scale / Home scale overview","href":"/patient/metrics?step=home-scale"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "body-water": {
+    "key": "S0516",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Body water",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","55%"],["Source","Home scale"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=home-scale"}
+    ],
+    "more": [
+      {"label":"Body composition","href":"/patient/metrics?step=body-composition","alternate":true},
+      {"label":"Back to Wearable: Home scale / Home scale overview","href":"/patient/metrics?step=home-scale"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "overnight-spo2": {
+    "key": "S0524",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Overnight SpO2",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","96%"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=breathing-and-oxygen"}
+    ],
+    "more": [
+      {"label":"Blood oxygen","href":"/patient/metrics?step=overnight-blood-oxygen","alternate":true},
+      {"label":"Back to Wearable: Breathing and oxygen / Breathing and oxygen overview","href":"/patient/metrics?step=breathing-and-oxygen"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "spot-spo2": {
+    "key": "S0525",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Spot SpO2",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","97%"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=breathing-and-oxygen"}
+    ],
+    "more": [
+      {"label":"Blood oxygen","href":"/patient/metrics?step=overnight-blood-oxygen","alternate":true},
+      {"label":"Back to Wearable: Breathing and oxygen / Breathing and oxygen overview","href":"/patient/metrics?step=breathing-and-oxygen"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "temperature": {
+    "key": "S0532",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Temperature",
+    "subtitle": "Review the site and type of each reading.",
+    "blocks": [
+      {"kind":"details","rows":[["Wrist change","+0.1 °C"],["Skin change","+0.2 °C"],["Body temperature","36.7 °C"]]}
+    ],
+    "actions": [
+      {"label":"Wrist deviation +0.1 C","href":"/patient/metrics?step=wrist-deviation"},
+      {"label":"Skin deviation +0.2 C","href":"/patient/metrics?step=skin-deviation"},
+      {"label":"Body temperature 36.7 C","href":"/patient/metrics?step=body-temperature-2"},
+      {"label":"Add reading","href":"/patient/metrics?step=add-temperature"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"Wrist temperature","href":"/patient/metrics?step=wrist-temperature","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "wrist-deviation": {
+    "key": "S0533",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Wrist deviation",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","+0.1 °C"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=temperature"}
+    ],
+    "more": [
+      {"label":"Wrist temperature","href":"/patient/metrics?step=wrist-temperature","alternate":true},
+      {"label":"Back to Wearable: Temperature / Temperature overview","href":"/patient/metrics?step=temperature"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "skin-deviation": {
+    "key": "S0555",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Skin deviation",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","+0.2 °C"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=temperature"}
+    ],
+    "more": [
+      {"label":"Wrist temperature","href":"/patient/metrics?step=wrist-temperature","alternate":true},
+      {"label":"Back to Wearable: Temperature / Temperature overview","href":"/patient/metrics?step=temperature"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "body-temperature-2": {
+    "key": "S0556",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Body temperature",
+    "subtitle": "Keep each measurement site separate.",
+    "blocks": [
+      {"kind":"details","rows":[["Mouth","36.8 °C"],["Armpit","36.4 °C"],["Ear","36.9 °C"],["Forehead","36.6 °C"]]}
+    ],
+    "actions": [
+      {"label":"Add temperature","href":"/patient/metrics?step=add-temperature"},
+      {"label":"Mouth 36.8 C"},
+      {"label":"Armpit 36.4 C"},
+      {"label":"Ear 36.9 C"},
+      {"label":"Forehead 36.6 C"}
+    ],
+    "more": [
+      {"label":"Unknown 36.7 C"},
+      {"label":"Back","href":"/patient/metrics?step=temperature"},
+      {"label":"Body temperature","href":"/patient/metrics?step=body-temperature","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Temperature / Temperature overview","href":"/patient/metrics?step=temperature"}
+    ]
+  },
+  "add-temperature": {
+    "key": "S0560",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Add temperature",
+    "subtitle": "Record where and when the measurement was taken.",
+    "blocks": [
+      {"kind":"details","rows":[["Entry","Manual temperature reading"]]}
+    ],
+    "actions": [
+      {"label":"Save reading","href":"/patient/metrics?step=body-temperature-2"},
+      {"label":"Value"},
+      {"label":"Where"},
+      {"label":"Time"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/metrics?step=temperature"},
+      {"label":"Body temperature","href":"/patient/metrics?step=body-temperature","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Temperature / Temperature overview","href":"/patient/metrics?step=temperature"}
+    ]
+  },
+  "time-asleep": {
+    "key": "S0573",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Time asleep",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","7.2 h"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=sleep"}
+    ],
+    "more": [
+      {"label":"Sleep, night","href":"/patient/metrics","alternate":true},
+      {"label":"Back to Wearable: Sleep / Sleep overview","href":"/patient/devices?step=sleep"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "resting-heart-rate-4": {
+    "key": "S0590",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Resting heart rate",
+    "subtitle": "Review the history of this measurement.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"details","rows":[["Measure","Resting heart rate"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/today?step=today-3"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Resting heart rate","href":"/patient/metrics?step=resting-heart-rate","alternate":true},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "activity": {
+    "key": "S0608",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Activity",
+    "subtitle": "Review movement and exercise readings.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Steps","8,420"],["Distance","6.1 km"],["Active energy","420 kcal"]]}
+    ],
+    "actions": [
+      {"label":"Steps 8,420","href":"/patient/metrics?step=steps-2"},
+      {"label":"Distance 6.1 km","href":"/patient/metrics?step=distance"},
+      {"label":"Active energy 420 kcal","href":"/patient/metrics?step=active-energy"},
+      {"label":"Exercise minutes 34 min","href":"/patient/metrics?step=exercise-minutes"},
+      {"label":"Estimated VO2 max","href":"/patient/metrics?step=estimated-vo2-max"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "steps-2": {
+    "key": "S0609",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Steps",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Latest","8,420 steps"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=activity"}
+    ],
+    "more": [
+      {"label":"Steps","href":"/patient/metrics?step=steps","alternate":true},
+      {"label":"Back to Wearable: Activity / Activity overview","href":"/patient/metrics?step=activity"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "distance": {
+    "key": "S0610",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Distance",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Latest","6.1 km"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=activity"}
+    ],
+    "more": [
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics","alternate":true},
+      {"label":"Back to Wearable: Activity / Activity overview","href":"/patient/metrics?step=activity"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "active-energy": {
+    "key": "S0611",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Active energy",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Latest","420 kcal"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=activity"}
+    ],
+    "more": [
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics","alternate":true},
+      {"label":"Back to Wearable: Activity / Activity overview","href":"/patient/metrics?step=activity"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "exercise-minutes": {
+    "key": "S0612",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Exercise minutes",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Latest","34 min"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=activity"}
+    ],
+    "more": [
+      {"label":"All metrics","href":"/patient/metrics?step=all-metrics","alternate":true},
+      {"label":"Back to Wearable: Activity / Activity overview","href":"/patient/metrics?step=activity"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "estimated-vo2-max": {
+    "key": "S0620",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "METRIC DETAILS",
+    "title": "Estimated VO2 max",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Latest","42 ml/kg/min"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=activity"}
+    ],
+    "more": [
+      {"label":"VO2 max","href":"/patient/metrics?step=estimated-vo-max","alternate":true},
+      {"label":"Back to Wearable: Activity / Activity overview","href":"/patient/metrics?step=activity"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  }
+}

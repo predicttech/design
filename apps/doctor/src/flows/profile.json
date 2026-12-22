@@ -1,0 +1,34 @@
+{
+  "index": {
+    "key": "S0393",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Clinician profile",
+    "subtitle": "Manage your clinic settings and arrange cover when away.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Mehta Health"],["Notifications","On"],["Cover","Choose a clinician"]]}
+    ],
+    "actions": [
+      {"label":"Patient","href":"/patients"},
+      {"label":"Add new","href":"/patients/invite"},
+      {"label":"Search patients","href":"/patients?step=find-a-patient"},
+      {"label":"Sign out","href":"/patients?step=clinician-sign-in"},
+      {"label":"U Usha Sethi 39 · F · 2L · 42 days active"}
+    ],
+    "more": [
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"S Suresh Sharma 52 · M · 4L · 21 days active"},
+      {"label":"A Anjali Bansal 48 · F · 2L · 42 days Medicine"},
+      {"label":"V Vivaan Mehta 35 · M · 4L · 21 days completed"},
+      {"label":"RK Rakesh Kumar 61 · M · 2L · 30 days active"},
+      {"label":"Everything"},
+      {"label":"Ask PREDICT"},
+      {"label":"Clinic Mehta Health"},
+      {"label":"Registration Reg. no. 000000"},
+      {"label":"Notifications On"},
+      {"label":"Cover when away Choose"},
+      {"label":"Doctor profile","href":"/patients/dashboard?step=clinician-profile","alternate":true}
+    ]
+  }
+}

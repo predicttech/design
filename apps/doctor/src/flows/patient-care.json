@@ -1,0 +1,101 @@
+{
+  "index": {
+    "key": "P053",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE & REFERRALS",
+    "title": "More",
+    "subtitle": "Your care and account",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Doctor","Dr Priya Shah"],["Clinic","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Change my plan","href":"/patient/requests"},
+      {"label":"Updates from your doctor","href":"/patient/requests?step=updates"},
+      {"label":"Reminders and settings","href":"/patient/settings"},
+      {"label":"Tests and referrals · if signed","href":"/patient/care?step=tests-and-referrals"},
+      {"label":"Your report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"Updates · 1 new","href":"/patient/requests?step=updates"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"Visit and sharing","href":"/patient/follow-up?step=review-sharing"},
+      {"label":"Profile and account","href":"/patient/account?step=you"},
+      {"label":"My clinic","href":"/patient/sharing"}
+    ]
+  },
+  "opening-your-report": {
+    "key": "P054",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE & REFERRALS",
+    "title": "Opening your report",
+    "subtitle": "Your report will open here when it’s ready.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Predict Test Clinic"],["Report status","Checking for a signed copy"]]}
+    ],
+    "actions": [
+      {"label":"Report loaded","href":"/patient/reports"},
+      {"label":"No signed copy","href":"/patient/reports?step=waiting-for-your-report"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"No signed report available","href":"/patient/reports?step=waiting-for-your-report"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "tests-and-referrals": {
+    "key": "P055",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE & REFERRALS",
+    "title": "Tests and referrals",
+    "subtitle": "Orders signed by your doctor",
+    "blocks": [
+      {"kind":"details","rows":[["Test","Shoulder X-ray"],["Signed by","Dr Priya Shah"],["Issued","18 December"],["Clinic","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Show Order details"},
+      {"label":"No signed orders","href":"/patient/care?step=no-tests-listed"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Not yet"},
+      {"label":"Done · 1 of 1"},
+      {"label":"Download the PDF"},
+      {"label":"Keep notices"},
+      {"label":"Email"},
+      {"label":"WhatsApp"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "no-tests-listed": {
+    "key": "P056",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE & REFERRALS",
+    "title": "No tests listed",
+    "subtitle": "Predict Test Clinic",
+    "blocks": [
+      {"kind":"details","rows":[["No signed orders yet","If your doctor orders a test or referral, it will appear here once signed."]]}
+    ],
+    "actions": [
+      {"label":"More","href":"/patient/care"},
+      {"label":"Signed order available","href":"/patient/care?step=tests-and-referrals"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Report","href":"/patient/reports"}
+    ]
+  }
+}

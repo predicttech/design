@@ -1,0 +1,288 @@
+{
+  "index": {
+    "key": "P011",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Good morning, Asha",
+    "subtitle": "Friday, 18 December",
+    "blocks": [
+      {"kind":"heading","text":"How did your knee feel?"},
+      {"kind":"details","rows":[["Pain","$score"]]},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"0","effects":[{"set":"pain","value":true},{"set":"score","value":"0 of 10"}]},{"label":"1","effects":[{"set":"pain","value":true},{"set":"score","value":"1 of 10"}]},{"label":"2","effects":[{"set":"pain","value":true},{"set":"score","value":"2 of 10"}]},{"label":"3","effects":[{"set":"pain","value":true},{"set":"score","value":"3 of 10"}]},{"label":"4","effects":[{"set":"pain","value":true},{"set":"score","value":"4 of 10"}]},{"label":"5","effects":[{"set":"pain","value":true},{"set":"score","value":"5 of 10"}]}]},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"6","effects":[{"set":"pain","value":true},{"set":"score","value":"6 of 10"}]},{"label":"7","effects":[{"set":"pain","value":true},{"set":"score","value":"7 of 10"}]},{"label":"8","effects":[{"set":"pain","value":true},{"set":"score","value":"8 of 10"}]},{"label":"9","effects":[{"set":"pain","value":true},{"set":"score","value":"9 of 10"}]},{"label":"10","effects":[{"set":"pain","value":true},{"set":"score","value":"10 of 10"}]}]},
+      {"kind":"heading","text":"New symptoms"},
+      {"kind":"choices","text":"New symptoms","items":[{"label":"None","effects":[{"set":"noSymptoms","value":true},{"set":"symptomSelected","value":false},{"set":"symptomPending","value":false}]},{"label":"Choose symptoms","effects":[{"set":"noSymptoms","value":false},{"set":"symptomPending","value":true}]}]},
+      {"kind":"notice","text":"Stop and call 112","note":"If you get chest pain, feel faint or suddenly very short of breath, stop and call 112 now."}
+    ],
+    "actions": [
+      {"label":"Save morning check","href":"/patient/plan?step=todays-session","effects":[{"branches":[[["AND",["AND",["AND",{"ref":"pain"},{"ref":"noSymptoms"}],["NOT",{"ref":"hold"}]],["NOT",{"ref":"symptomPending"}]],[{"set":"pain","value":false},{"set":"noSymptoms","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan?step=todays-session"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Choose a score and a symptom response. If practice is paused, review the stop."}]]]}]},
+      {"label":"Review a symptom","href":"/patient/practice?step=something-wrong"},
+      {"label":"Ask my doctor","href":"/patient/requests?step=ask-your-doctor"},
+      {"label":"Reminder settings","href":"/patient/settings"},
+      {"label":"Log a previous day","href":"/patient/practice"}
+    ],
+    "more": [
+      {"label":"Change my plan","href":"/patient/requests"},
+      {"label":"Your path","href":"/patient/progress"},
+      {"label":"Next check-up","href":"/patient/progress?step=your-progress"},
+      {"label":"Updates","href":"/patient/requests?step=updates"},
+      {"label":"Training on hold","href":"/patient/plan?step=session-on-hold","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan?step=session-on-hold"}]},
+      {"label":"No approved plan","href":"/patient/plan?step=waiting-for-your-plan","alternate":true},
+      {"label":"Rest day","href":"/patient/plan?step=rest-day"},
+      {"label":"Check already complete","href":"/patient/plan?step=todays-session","effects":[{"branches":[[["AND",["AND",["AND",{"ref":"pain"},{"ref":"noSymptoms"}],["NOT",{"ref":"hold"}]],["NOT",{"ref":"symptomPending"}]],[{"set":"pain","value":false},{"set":"noSymptoms","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan?step=todays-session"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Choose a score and a symptom response. If practice is paused, review the stop."}]]]}],"alternate":true},
+      {"label":"Toggle Sudden weakness on one side, a drooping face or slurred speech","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle New pain or swelling in my calf","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle My wound is hot, red or leaking, or I have a fever","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle My knee gave way","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle My knee caught or locked, then freed","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle My knee is stuck and will not straighten","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle My knee has swollen up","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle I feel dizzy or light-headed","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle Other new weakness in my arm or leg","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Toggle I fell","effects":[{"set":"noSymptoms","value":false},{"set":"symptomSelected","value":true},{"set":"symptomPending","value":true}]},
+      {"label":"Review / selected symptom","href":"/patient/practice?step=session-stopped","effects":[{"branches":[[{"ref":"symptomSelected"},[{"set":"hold","value":true},{"set":"symptomSelected","value":false},{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Choose a fictional symptom before continuing."}]]]}]},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan","effects":[{"branches":[[["NOT",{"ref":"symptomPending"}],[{"go":"/patient/plan?step=your-exercise-plan"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Review the selected symptom first. This example stays paused."}]]]}]},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"},
+      {"label":"My visit","href":"/patient/sharing"},
+      {"label":"My kit","href":"/patient/follow-up?step=check-your-kit","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=check-your-kit"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Open Predict X","href":"/predict-x?step=choose-your-session"},
+      {"label":"All of Today","href":"/patient/today"},
+      {"label":"See today’s exercise","href":"/patient/plan?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/plan?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ]
+  },
+  "todays-session": {
+    "key": "P012",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Today’s session",
+    "subtitle": "Morning check saved · Session A",
+    "blocks": [
+      {"kind":"week","text":"Week of 14 December"},
+      {"kind":"details","rows":[["Short version","10 minutes"],["Quad set","2 sets"],["Supine heel slide","1 set"]]}
+    ],
+    "actions": [
+      {"label":"Start standard","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Start short","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Start travel","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Not today","href":"/patient/practice?step=skip-a-session"},
+      {"label":"Log a previous day","href":"/patient/practice"}
+    ],
+    "more": [
+      {"label":"Change my plan","href":"/patient/requests"},
+      {"label":"Your path","href":"/patient/progress"},
+      {"label":"Next check-up","href":"/patient/progress?step=your-progress"},
+      {"label":"Updates","href":"/patient/requests?step=updates"},
+      {"label":"Unavailable or stopped","href":"/patient/plan?step=session-unavailable"},
+      {"label":"Already completed","href":"/patient/plan?step=already-done-today","alternate":true},
+      {"label":"Log a past session","href":"/patient/practice"},
+      {"label":"Not now"},
+      {"label":"Ask for a step up"},
+      {"label":"Ask your doctor","href":"/patient/requests?step=ask-your-doctor"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "session-on-hold": {
+    "key": "P013",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Session on hold",
+    "subtitle": "Your care team needs to review your update.",
+    "blocks": [
+      {"kind":"details","rows":[["Training","Paused"],["Doctor","Dr Priya Shah"],["Clinic","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Updates from your doctor","href":"/patient/requests?step=updates","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/requests?step=updates"}]},
+      {"label":"Log a rest day · if offered","href":"/patient/plan?step=rest-day","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan?step=rest-day"}]},
+      {"label":"Clinician lifts hold","href":"/patient/plan","effects":[{"set":"hold","value":false},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan"}]},
+      {"label":"Today","href":"/patient/plan","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan"}]},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan?step=your-exercise-plan"}]}
+    ],
+    "more": [
+      {"label":"Progress","href":"/patient/progress","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/progress"}]},
+      {"label":"Report","href":"/patient/reports","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/reports"}]},
+      {"label":"More","href":"/patient/care","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/care"}]},
+      {"label":"Doctor reviews the stop","href":"/follow-up?step=review-the-stop","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/follow-up?step=review-the-stop"}]}
+    ]
+  },
+  "rest-day": {
+    "key": "P014",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Rest day",
+    "subtitle": "Your next exercise day is on your path.",
+    "blocks": [
+      {"kind":"details","rows":[["This week","14–20 December"],["Friday 18","Rest"],["Next check-up","17 January"]]}
+    ],
+    "actions": [
+      {"label":"Your path","href":"/patient/progress"},
+      {"label":"Change my plan","href":"/patient/requests"},
+      {"label":"Next check-up","href":"/patient/progress?step=your-progress"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"}
+    ],
+    "more": [
+      {"label":"Day 14"},
+      {"label":"Day 15"},
+      {"label":"Day 16"},
+      {"label":"Day 17"},
+      {"label":"Day 18"},
+      {"label":"Day 19"},
+      {"label":"Day 20"},
+      {"label":"See your calendar","href":"/patient/progress?step=your-progress"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "waiting-for-your-plan": {
+    "key": "P015",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Waiting for your plan",
+    "subtitle": "Your clinician is preparing your care plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Exercise plan","Not shared"],["Doctor","Dr Priya Shah"],["Clinic","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Your report","href":"/patient/reports"},
+      {"label":"Plan becomes available","href":"/patient/plan"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Updates from your doctor","href":"/patient/requests?step=updates"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"},
+      {"label":"Open latest report","href":"/patient/assessment"}
+    ]
+  },
+  "your-exercise-plan": {
+    "key": "P016",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Your exercise plan",
+    "subtitle": "Week 2 · Set by Dr Priya Shah",
+    "blocks": [
+      {"kind":"week","text":"Week of 14 December"},
+      {"kind":"details","rows":[["Friday 18","Session A"],["Quad set","2 sets"],["Heel slide","2 sets"]]}
+    ],
+    "actions": [
+      {"label":"Choose day · show exercise","href":"/patient/plan?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/plan?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"When to stop","href":"/patient/plan?step=when-to-stop","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/plan?step=when-to-stop"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Short on time?","href":"/patient/plan?step=todays-session","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/plan?step=todays-session"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Away from home?","href":"/patient/plan?step=todays-session","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/plan?step=todays-session"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Change my plan","href":"/patient/requests"}
+    ],
+    "more": [
+      {"label":"Day 14"},
+      {"label":"Day 15"},
+      {"label":"Day 16"},
+      {"label":"Day 17"},
+      {"label":"Day 18"},
+      {"label":"Day 19"},
+      {"label":"Day 20"},
+      {"label":"No approved plan","href":"/patient/plan?step=waiting-for-your-plan","alternate":true},
+      {"label":"Session A"},
+      {"label":"Session B"},
+      {"label":"Rest"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"},
+      {"label":"Guided home practice","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ]
+  },
+  "quad-set": {
+    "key": "P017",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Quad set",
+    "subtitle": "Session A · Illustrative guide",
+    "blocks": [
+      {"kind":"image","text":"knees"},
+      {"kind":"details","rows":[["Exercise","Quad set"],["Source","Your exercise plan"]]}
+    ],
+    "actions": [
+      {"label":"Back to plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Hide demonstration","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Change my plan","href":"/patient/requests"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Hide"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "when-to-stop": {
+    "key": "P018",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "When to stop",
+    "subtitle": "Safety instructions in your plan",
+    "blocks": [
+      {"kind":"details","rows":[["When to stop","Stop if the pain goes above 5 out of 10 or if it’s sharp."],["Stop and call 112","If you get chest pain, feel faint or suddenly very short of breath, stop and call 112 now."]]}
+    ],
+    "actions": [
+      {"label":"Report a symptom","href":"/patient/practice?step=something-wrong"},
+      {"label":"Collapse instructions","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "session-unavailable": {
+    "key": "P022",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Session unavailable",
+    "subtitle": "Check Today for available activities and instructions.",
+    "blocks": [
+      {"kind":"details","rows":[["Session A","Unavailable"],["Date","18 December"]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/plan"}
+    ],
+    "more": [
+      {"label":"Review your progress","href":"/patient/progress"}
+    ]
+  },
+  "already-done-today": {
+    "key": "P023",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY & PLAN",
+    "title": "Already done today",
+    "subtitle": "You have already logged this session.",
+    "blocks": [
+      {"kind":"details","rows":[["Session A","Recorded"],["Date","18 December"],["Repeat session","Available"]]}
+    ],
+    "actions": [
+      {"label":"Review your progress","href":"/patient/progress"},
+      {"label":"Start","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Today","href":"/patient/plan"}
+    ],
+    "more": []
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "index": {
+    "key": "S0411",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Nutrition and diet",
+    "subtitle": "The patient sees the Predict draft until a clinician approves a plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Approval","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Set a plan","href":"/patients/nutrition?step=choose-a-diet-type"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/plan"},
+      {"label":"Nutrition and diet","href":"/patients/dashboard?step=nutrition-and-diet","alternate":true}
+    ]
+  },
+  "choose-a-diet-type": {
+    "key": "S0412",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Choose a diet type",
+    "subtitle": "Set the goal for a new draft or review the previous plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Draft","New"],["Starting point","Goal or preset"]]}
+    ],
+    "actions": [
+      {"label":"Next: targets","href":"/patients/nutrition?step=daily-targets"},
+      {"label":"Repeat last plan","href":"/patients/nutrition?step=check-and-approve"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Weight loss"},
+      {"label":"GLP-1 medicine"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Glucose control"},
+      {"label":"Muscle gain"},
+      {"label":"Fill from preset"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/nutrition","effects":[{"branches":[[{"ref":"show_food"},[{"go":"/patients/nutrition"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  },
+  "daily-targets": {
+    "key": "S0413",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Daily targets",
+    "subtitle": "Enter the lower and upper targets for the draft.",
+    "blocks": [
+      {"kind":"details","rows":[["Energy","kcal"],["Carbs, protein and fat","Grams"],["Fibre","Daily minimum"]]}
+    ],
+    "actions": [
+      {"label":"Next: meals","href":"/patients/nutrition?step=meal-schedule"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Energy low, kcal"},
+      {"label":"Energy high, kcal"},
+      {"label":"Carbs low, g"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Carbs high, g"},
+      {"label":"Protein low, g"},
+      {"label":"Protein high, g"},
+      {"label":"Fat low, g"},
+      {"label":"Fat high, g"},
+      {"label":"Fibre min, g"},
+      {"label":"GI cap"},
+      {"label":"Polyph. min, mg"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/nutrition?step=choose-a-diet-type"}
+    ]
+  },
+  "meal-schedule": {
+    "key": "S0414",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Meal schedule",
+    "subtitle": "Check the times and shares before reviewing the plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Each meal","Time and percentage"],["Total required","100%"]]}
+    ],
+    "actions": [
+      {"label":"Next: check","href":"/patients/nutrition?step=check-and-approve"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Meal"},
+      {"label":"Time"},
+      {"label":"Share, %"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Meal · 2"},
+      {"label":"Time · 2"},
+      {"label":"Share, % · 2"},
+      {"label":"Meal · 3"},
+      {"label":"Time · 3"},
+      {"label":"Share, % · 3"},
+      {"label":"Meal · 4"},
+      {"label":"Time · 4"},
+      {"label":"Share, % · 4"},
+      {"label":"Add a meal time"},
+      {"label":"More food after a harder day From the patient’s watch, at most 0%"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/nutrition?step=daily-targets"}
+    ]
+  },
+  "check-and-approve": {
+    "key": "S0415",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Check and approve",
+    "subtitle": "Review the draft before making it visible to the patient.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Diet type","Muscle gain"],["Status","Awaiting approval"]]}
+    ],
+    "actions": [
+      {"label":"Approve and send to patient","href":"/patients/nutrition?step=nutrition-plan-approved"},
+      {"label":"Save draft","href":"/patients/nutrition","effects":[{"branches":[[{"ref":"show_food"},[{"go":"/patients/nutrition"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/nutrition?step=meal-schedule"}
+    ]
+  },
+  "nutrition-plan-approved": {
+    "key": "S0416",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Nutrition plan approved",
+    "subtitle": "The approved plan is now available to Rohan.",
+    "blocks": [
+      {"kind":"details","rows":[["Goal","Muscle gain"],["Approved by","Dr. Rao"],["Date","25 Nov"],["Protein","52 of 110 g"]]}
+    ],
+    "actions": [
+      {"label":"Edit plan","href":"/patients/nutrition?step=choose-a-diet-type"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"End the approved plan"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/plan"}
+    ]
+  }
+}

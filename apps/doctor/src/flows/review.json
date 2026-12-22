@@ -1,0 +1,262 @@
+{
+  "index": {
+    "key": "T01",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Review assessment",
+    "subtitle": "Choose what to include in the patient copy.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee extension","Complete · 2 simulated reps"],["Step-down","Skipped · Count unavailable"],["Visibility","Private draft"]]}
+    ],
+    "actions": [
+      {"label":"Review report","href":"/review?step=review-and-sign"},
+      {"label":"Measurement ledger","href":"/review?step=measurement-ledger"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=save-the-session"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Detailed assessment","href":"/reports?step=clinical-report"},
+      {"label":"Draft changed","href":"/reports?step=a-newer-draft-is-available","alternate":true}
+    ]
+  },
+  "review-and-sign": {
+    "key": "T02",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Review and sign",
+    "subtitle": "Check the patient copy before releasing the report.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee extension","Completed in this demo"],["Step-down","Skipped · Count unavailable"],["Clinical measurements","None"]]}
+    ],
+    "actions": [
+      {"label":"Sign and release demo report","href":"/review?step=released-report"}
+    ],
+    "more": [
+      {"label":"Simulate a failed signature","href":"/review?step=signature-failed","alternate":true},
+      {"label":"Back","href":"/review"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Sign-in expired","href":"/reports?step=confirm-your-identity","alternate":true},
+      {"label":"A newer draft exists","href":"/reports?step=a-newer-draft-is-available","alternate":true}
+    ]
+  },
+  "released-report": {
+    "key": "T03",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Released report",
+    "subtitle": "The patient can see the signed copy. The home plan needs separate approval.",
+    "blocks": [
+      {"kind":"details","rows":[["Version 1","Released"],["Knee extension","Completed"],["Step-down","Skipped"]]}
+    ],
+    "actions": [
+      {"label":"Draft home plan","href":"/review?step=draft-home-plan"},
+      {"label":"Open patient copy","href":"/patient/assessment"},
+      {"label":"Amend report","href":"/review?step=amend-signed-report"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=review-and-sign"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"View signed assessment","href":"/reports?step=signed-report"},
+      {"label":"Open visits","href":"/reports"}
+    ]
+  },
+  "draft-home-plan": {
+    "key": "T05",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Draft home plan",
+    "subtitle": "The draft stays private until you review and approve it.",
+    "blocks": [
+      {"kind":"shapes","text":"●   ◆   ■"},
+      {"kind":"details","rows":[["Version 1","Draft"],["Morning","Sort 5 cards by shape"],["Check-in","Required before practice"]]}
+    ],
+    "actions": [
+      {"label":"Preview plan","href":"/review?step=approve-a-home-plan"},
+      {"label":"Review a referral","href":"/review?step=review-referral"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=released-report"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Open full plan editor","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]}
+    ]
+  },
+  "measurement-ledger": {
+    "key": "T06",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Measurement ledger",
+    "subtitle": "No raw muscle signal was recorded. The ledger lists only simulated outcomes.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee extension","2 simulated reps · Both sides"],["Step-down","Skipped · Count unavailable"],["Missing counts","Blank in CSV and null in JSON"]]}
+    ],
+    "actions": [
+      {"label":"Return to report","href":"/review"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "signature-failed": {
+    "key": "T07",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Signature failed",
+    "subtitle": "Review the patient copy again. The unsigned report is still private.",
+    "blocks": [
+      {"kind":"details","rows":[["Draft","Saved"],["Signature","Not recorded"],["Patient access","Locked"]]}
+    ],
+    "actions": [
+      {"label":"Review again","href":"/review?step=review-and-sign"},
+      {"label":"Return to draft","href":"/review"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=review-and-sign"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "amend-signed-report": {
+    "key": "T08",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Amend signed report",
+    "subtitle": "Give a reason for the change. The released copy remains available until the amendment is signed.",
+    "blocks": [
+      {"kind":"details","rows":[["Reason for change","Updated the next step"],["Available to the patient","Signed version 1"]]}
+    ],
+    "actions": [
+      {"label":"Review amendment","href":"/review?step=review-amendment"},
+      {"label":"Cancel","href":"/review?step=released-report"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=released-report"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "approve-a-home-plan": {
+    "key": "T09",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Approve a home plan",
+    "subtitle": "The report was released separately. Review this version before approval.",
+    "blocks": [
+      {"kind":"details","rows":[["Version 1","Patient preview"],["Morning","Sort 5 cards by shape"],["Symptom reported","Pause and check in"]]}
+    ],
+    "actions": [
+      {"label":"Approve demo plan","href":"/review?step=kit-handover"},
+      {"label":"Back to draft","href":"/review?step=draft-home-plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=draft-home-plan"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Confirm a kit loan","href":"/equipment?step=confirm-the-loan"}
+    ]
+  },
+  "review-referral": {
+    "key": "T10",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Review referral",
+    "subtitle": "The example doctor selected a second review at the clinic. No referral is sent.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic referral","Linked to report v1"]]}
+    ],
+    "actions": [
+      {"label":"Sign demo order","href":"/review?step=referral-reviewed"},
+      {"label":"Return to draft","href":"/review?step=draft-home-plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=draft-home-plan"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "kit-handover": {
+    "key": "T11",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Kit handover",
+    "subtitle": "Match both example bands to the approved plan.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Band A","Left"],["Band B","Right"],["Loan","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Hand over demo kit","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=approve-a-home-plan"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review the loan","href":"/equipment?step=confirm-the-loan"},
+      {"label":"Record kit return","href":"/equipment?step=return-the-kit"}
+    ]
+  },
+  "review-amendment": {
+    "key": "T15",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Review amendment",
+    "subtitle": "The new copy will replace version 1 after a separate review and signature.",
+    "blocks": [
+      {"kind":"details","rows":[["Reason recorded","Updated the next step"]]}
+    ],
+    "actions": [
+      {"label":"Sign and release amendment","href":"/review?step=updated-report-released"},
+      {"label":"Cancel","href":"/review?step=released-report"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=amend-signed-report"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "referral-reviewed": {
+    "key": "T16",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Referral reviewed",
+    "subtitle": "This example order stays in the visit. Nothing was sent to another clinic or to a patient.",
+    "blocks": [
+      {"kind":"notice","text":"Referral reviewed","note":"This example order stays in the visit. Nothing was sent to another clinic or to a patient."}
+    ],
+    "actions": [
+      {"label":"Return to home plan","href":"/review?step=draft-home-plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=review-referral"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review delivery","href":"/prescriptions?step=send-signed-order","effects":[{"set":"resendConsent","value":false},{"set":"signedRetry","value":true},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=send-signed-order"}]}
+    ]
+  },
+  "updated-report-released": {
+    "key": "T17",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Updated report released",
+    "subtitle": "The newly signed copy replaces the earlier report. Any plan changes still need review.",
+    "blocks": [
+      {"kind":"notice","text":"Updated report released","note":"The newly signed copy replaces the earlier report. Any plan changes still need review."}
+    ],
+    "actions": [
+      {"label":"Return to all journeys","href":"/journeys"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=review-amendment"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  }
+}

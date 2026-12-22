@@ -1,0 +1,310 @@
+{
+  "index": {
+    "key": "D140",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Prescriptions",
+    "subtitle": "Asha Menon · Orders and delivery",
+    "blocks": [
+      {"kind":"details","rows":[["Shoulder X-ray","Draft · Unsigned"],["Imaging order","Signed · 18 Dec"],["Patient access","Signed orders only"]]}
+    ],
+    "actions": [
+      {"label":"Edit and sign","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelConsent","value":false},{"set":"orderIdentity","value":false},{"set":"orderReviewed","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"set":"channelChoice","value":false},{"set":"resendConsent","value":false},{"go":"/prescriptions?step=write-a-prescription"}]},
+      {"label":"Delete draft","href":"/prescriptions?step=draft-deleted"},
+      {"label":"Print signed order","href":"/prescriptions?step=print-prescription"},
+      {"label":"Record result","href":"/prescriptions?step=record-test-result"},
+      {"label":"WhatsApp","href":"/prescriptions?step=send-signed-order","effects":[{"set":"signedRetry","value":true},{"set":"resendConsent","value":false},{"set":"channel","value":"WhatsApp"},{"set":"recipient","value":"Example WhatsApp recipient"},{"set":"issued","value":"Imaging order"},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=send-signed-order"}]}
+    ],
+    "more": [
+      {"label":"Email","href":"/prescriptions?step=send-signed-order","effects":[{"set":"signedRetry","value":true},{"set":"resendConsent","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"set":"issued","value":"Imaging order"},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=send-signed-order"}]},
+      {"label":"New prescription","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelConsent","value":false},{"set":"orderIdentity","value":false},{"set":"orderReviewed","value":false},{"set":"channelChoice","value":false},{"set":"resendConsent","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"go":"/prescriptions?step=write-a-prescription"}]},
+      {"label":"Back to body map","href":"/body-map"},
+      {"label":"Before assessment · return to check","href":"/visits?step=todays-check"},
+      {"label":"All"},
+      {"label":"Draft"},
+      {"label":"Signed"}
+    ]
+  },
+  "draft-deleted": {
+    "key": "D141",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Draft deleted",
+    "subtitle": "Prescriptions / Current visit",
+    "blocks": [
+      {"kind":"details","rows":[["Unsigned order removed","The signed orders in this record are unchanged."],["Remaining drafts","0"],["Asha Menon","PR-DEMO1"]]}
+    ],
+    "actions": [
+      {"label":"Prescriptions","href":"/prescriptions"}
+    ],
+    "more": []
+  },
+  "write-a-prescription": {
+    "key": "D142",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Write a prescription",
+    "subtitle": "Check consent for the selected channel before sending.",
+    "blocks": [
+      {"kind":"heading","text":"Asha Menon · PR-DEMO1"},
+      {"kind":"heading","text":"Delivery channel"},
+      {"kind":"choices","text":"Delivery channel","items":[{"label":"Email","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"}]},{"label":"WhatsApp","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"WhatsApp"},{"set":"recipient","value":"Example WhatsApp recipient"}]}]},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"Record consent","href":"/prescriptions?step=delivery-consent","effects":[{"set":"channelChoice","value":false},{"set":"resendConsent","value":false},{"set":"signedRetry","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channelConsent","value":false},{"go":"/prescriptions?step=delivery-consent"}]},{"label":"Withdraw consent","href":"/prescriptions?step=consent-withdrawn","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"signedRetry","value":false},{"go":"/prescriptions?step=consent-withdrawn"}]}]},
+      {"kind":"heading","text":"Before signing"},
+      {"kind":"choices","text":"Before signing","items":[{"label":"Review example order","effects":[{"set":"orderReviewed","value":true}]},{"label":"Verify demo identity","effects":[{"set":"orderIdentity","value":true}]}]},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"Signature","href":"/prescriptions?step=clinician-signature","effects":[{"set":"orderIdentity","value":false},{"set":"signedRetry","value":false},{"set":"orderReviewed","value":false},{"go":"/prescriptions?step=clinician-signature"}]},{"label":"Preview","href":"/prescriptions?step=review-the-order","effects":[{"set":"signedRetry","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=review-the-order"}]}]}
+    ],
+    "actions": [
+      {"label":"Sign prescription and send","href":"/prescriptions?step=prescription-signed","effects":[{"branches":[[["AND",["AND",["AND",["NOT",{"ref":"removedSignature"}],{"ref":"channelConsent"}],{"ref":"orderReviewed"}],{"ref":"orderIdentity"}],[{"set":"channelConsent","value":false},{"set":"orderIdentity","value":false},{"set":"orderReviewed","value":false},{"set":"issued","value":"Shoulder X-ray"},{"set":"signedRetry","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=prescription-signed"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm the destination and consent. Review the order, signature and demo identity."}]]]}]},
+      {"label":"Save draft","href":"/prescriptions","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]},
+      {"label":"Prescriptions","href":"/prescriptions","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]}
+    ],
+    "checks": [
+      ["channelConsent","Consent"],
+      ["orderReviewed","Review"],
+      ["orderIdentity","ID checked"]
+    ],
+    "more": [
+      {"label":"Signature or validation failed","href":"/prescriptions?step=review-the-order-2","effects":[{"set":"signedRetry","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"go":"/prescriptions?step=review-the-order-2"}],"alternate":true},
+      {"label":"Prescription","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"Referral","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"Add a test or referral","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"CBC","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"X-ray","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"MRI","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"Surgeon","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"Keep","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"Remove","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"On","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]},
+      {"label":"Off","effects":[{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false}]}
+    ]
+  },
+  "clinician-signature": {
+    "key": "D143",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Clinician signature",
+    "subtitle": "Verify the patient and the order before release.",
+    "blocks": [
+      {"kind":"details","rows":[["Order","Shoulder X-ray"],["Clinician","Dr Priya Shah"],["Signature","$signature"]]},
+      {"kind":"heading","text":"Signature tools"},
+      {"kind":"choices","text":"Signature tools","items":[{"label":"Draw","effects":[{"set":"removedSignature","value":true},{"set":"signature","value":"Awaiting confirmation"},{"set":"orderIdentity","value":false}]},{"label":"Clear","effects":[{"set":"removedSignature","value":true},{"set":"signature","value":"Removed"},{"set":"orderIdentity","value":false}]},{"label":"Replace","effects":[{"set":"removedSignature","value":true},{"set":"signature","value":"Awaiting confirmation"},{"set":"orderIdentity","value":false}]}]},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"Use this signature","effects":[{"set":"removedSignature","value":false},{"set":"signature","value":"Demo signature"},{"set":"orderIdentity","value":false}]},{"label":"Clear signature","effects":[{"set":"removedSignature","value":true},{"set":"signature","value":"Removed"},{"set":"orderIdentity","value":false}]}]}
+    ],
+    "actions": [
+      {"label":"Return to order","href":"/prescriptions?step=write-a-prescription"}
+    ],
+    "more": [
+      {"label":"Return to prescription","href":"/prescriptions?step=write-a-prescription"}
+    ]
+  },
+  "delivery-consent": {
+    "key": "D144",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Delivery consent",
+    "subtitle": "Record consent for a specific channel and destination.",
+    "blocks": [
+      {"kind":"heading","text":"Channel"},
+      {"kind":"choices","text":"Channel","items":[{"label":"Email","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"}]},{"label":"WhatsApp","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"WhatsApp"},{"set":"recipient","value":"Example WhatsApp recipient"}]}]},
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Scope","Prescription"],["Destination","Confirm with the patient."],["Recipient","$recipient"]]},
+      {"kind":"heading","text":"Permission for this delivery"},
+      {"kind":"choices","text":"Permission for this delivery","items":[{"label":"Yes","effects":[{"set":"channelChoice","value":true}]},{"label":"No","effects":[{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false}]}]}
+    ],
+    "actions": [
+      {"label":"Record consent","href":"/prescriptions?step=write-a-prescription","effects":[{"branches":[[["NOT",{"ref":"channelChoice"}],[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm permission for this channel and destination."}]],[true,[]]]},{"branches":[[["AND",{"ref":"channelChoice"},{"ref":"signedRetry"}],[{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"go":"/prescriptions?step=send-signed-order"}]],[true,[]]]},{"branches":[[["AND",{"ref":"channelChoice"},["NOT",{"ref":"signedRetry"}]],[{"set":"channelConsent","value":true},{"set":"channelChoice","value":false},{"go":"/prescriptions?step=write-a-prescription"}]],[true,[]]]}]}
+    ],
+    "checks": [
+      ["channelChoice","Permission confirmed"]
+    ],
+    "more": [
+      {"label":"Invalid destination","href":"/prescriptions?step=review-the-order-2","effects":[{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=review-the-order-2"}],"alternate":true},
+      {"label":"Review consent"},
+      {"label":"Withdraw consent","href":"/prescriptions?step=consent-withdrawn","effects":[{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=consent-withdrawn"}]},
+      {"label":"Return to signed delivery","href":"/prescriptions?step=send-signed-order","effects":[{"branches":[[{"ref":"signedRetry"},[{"set":"resendConsent","value":false},{"set":"signedRetry","value":true},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=send-signed-order"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"This draft is unsigned. Return to the order for review and signature."}]]]}]}
+    ]
+  },
+  "consent-withdrawn": {
+    "key": "D145",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Consent withdrawn",
+    "subtitle": "Prescription delivery / Channel removed",
+    "blocks": [
+      {"kind":"details","rows":[["Preference updated","Delivery through the selected channel is off."],["Channel","$channel"],["Consent","Withdrawn"],["Asha Menon","PR-DEMO1"]]}
+    ],
+    "actions": [
+      {"label":"Review order","href":"/reports?step=delivery-permission-withdrawn","effects":[{"branches":[[{"ref":"signedRetry"},[{"go":"/reports?step=delivery-permission-withdrawn"}]],[true,[{"set":"channelConsent","value":false},{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=write-a-prescription"}]]]}]}
+    ],
+    "more": [
+      {"label":"Return to signed order","href":"/reports?step=delivery-permission-withdrawn","effects":[{"branches":[[{"ref":"signedRetry"},[{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"signedRetry","value":true},{"go":"/reports?step=delivery-permission-withdrawn"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"This draft is unsigned. Return to the order for review and signature."}]]]}]}
+    ]
+  },
+  "review-the-order": {
+    "key": "D146",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Review the order",
+    "subtitle": "Draft · Not yet signed",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Order","Shoulder X-ray"],["Clinician","Dr Priya Shah"],["Clinic","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Close preview","href":"/prescriptions?step=write-a-prescription"}
+    ],
+    "more": [
+      {"label":"Popup blocked","href":"/prescriptions?step=review-the-order-2","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=review-the-order-2"}],"alternate":true}
+    ]
+  },
+  "review-the-order-2": {
+    "key": "D147",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Review the order",
+    "subtitle": "The prescription was not sent.",
+    "blocks": [
+      {"kind":"details","rows":[["Order","Draft"],["Before retrying","Confirm the address and consent."]]}
+    ],
+    "actions": [
+      {"label":"Return to draft","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=write-a-prescription"}]}
+    ],
+    "more": [
+      {"label":"Email","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"}]},
+      {"label":"WhatsApp","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"WhatsApp"},{"set":"recipient","value":"Example WhatsApp recipient"}]},
+      {"label":"Check the destination","href":"/prescriptions?step=send-signed-order","effects":[{"branches":[[{"ref":"signedRetry"},[{"set":"resendConsent","value":false},{"set":"signedRetry","value":true},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=send-signed-order"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"This draft is unsigned. Return to the order for review and signature."}]]]}]},
+      {"label":"Review consent","href":"/prescriptions?step=delivery-consent","effects":[{"set":"channelChoice","value":false},{"set":"resendConsent","value":false},{"go":"/prescriptions?step=delivery-consent"}]}
+    ]
+  },
+  "prescription-signed": {
+    "key": "D148",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Prescription signed",
+    "subtitle": "Asha Menon / Signed order",
+    "blocks": [
+      {"kind":"details","rows":[["Order released","The patient can view this order in the app."],["Test","Shoulder X-ray"],["Delivery channel","$channel"],["Delivery status","Sent"],["Signature","Demo signature"]]}
+    ],
+    "actions": [
+      {"label":"Back to prescriptions","href":"/prescriptions","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]},
+      {"label":"Delivery needs attention","href":"/prescriptions?step=delivery-incomplete","effects":[{"set":"signedRetry","value":true},{"go":"/prescriptions?step=delivery-incomplete"}]}
+    ],
+    "more": []
+  },
+  "delivery-incomplete": {
+    "key": "D149",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Delivery incomplete",
+    "subtitle": "The signed prescription remains available.",
+    "blocks": [
+      {"kind":"details","rows":[["Could not deliver","Check the destination and current consent before trying again."],["Order","Signed"],["Channel","$channel"],["Asha Menon","PR-DEMO1"],["Patient app","Available"]]}
+    ],
+    "actions": [
+      {"label":"Review signed delivery","href":"/reports?step=review-delivery-permission","effects":[{"set":"signedRetry","value":true},{"go":"/reports?step=review-delivery-permission"}]},
+      {"label":"Back to prescriptions","href":"/prescriptions","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]}
+    ],
+    "more": [
+      {"label":"Email","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"}]},
+      {"label":"WhatsApp","effects":[{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"WhatsApp"},{"set":"recipient","value":"Example WhatsApp recipient"}]},
+      {"label":"Check the destination","href":"/prescriptions?step=send-signed-order","effects":[{"set":"signedRetry","value":true},{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=send-signed-order"}]},
+      {"label":"Review consent","href":"/prescriptions?step=delivery-consent","effects":[{"set":"signedRetry","value":true},{"set":"channelChoice","value":false},{"set":"resendConsent","value":false},{"go":"/prescriptions?step=delivery-consent"}]},
+      {"label":"No delivery confirmation","href":"/reports?step=delivery-status-unknown","effects":[{"set":"signedRetry","value":true},{"go":"/reports?step=delivery-status-unknown"}],"alternate":true}
+    ]
+  },
+  "print-prescription": {
+    "key": "D150",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Print prescription",
+    "subtitle": "Print preview · Signed order",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Order","Imaging order"],["Prescriber","Dr Priya Shah"],["Print settings","A4 · 1 copy"]]}
+    ],
+    "actions": [
+      {"label":"Close print dialog","href":"/prescriptions"}
+    ],
+    "more": []
+  },
+  "send-signed-order": {
+    "key": "D151",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Send signed order",
+    "subtitle": "Check the destination and consent for this channel before sending.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Order","$issued"],["Channel","$channel"],["Destination","$recipient"]]},
+      {"kind":"heading","text":"Permission for this delivery"},
+      {"kind":"choices","text":"Permission for this delivery","items":[{"label":"Yes","effects":[{"set":"resendConsent","value":true}]},{"label":"No","effects":[{"set":"resendConsent","value":false}]}]}
+    ],
+    "actions": [
+      {"label":"Send by chosen channel","href":"/prescriptions","effects":[{"branches":[[{"ref":"resendConsent"},[{"set":"resendConsent","value":false},{"set":"resendConsent","value":false},{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm permission for this signed order and channel."}]]]}]},
+      {"label":"Withdraw consent","href":"/prescriptions","effects":[{"set":"resendConsent","value":false},{"set":"channelConsent","value":false},{"set":"channelChoice","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"signedRetry","value":false},{"go":"/prescriptions"}]},
+      {"label":"Cancel","href":"/prescriptions","effects":[{"set":"resendConsent","value":false},{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]}
+    ],
+    "checks": [
+      ["resendConsent","Permission confirmed"]
+    ],
+    "more": [
+      {"label":"Delivery failed","href":"/prescriptions?step=delivery-incomplete","effects":[{"set":"resendConsent","value":false},{"set":"signedRetry","value":true},{"go":"/prescriptions?step=delivery-incomplete"}],"alternate":true},
+      {"label":"Review consent","href":"/prescriptions?step=delivery-consent","effects":[{"set":"signedRetry","value":true},{"set":"channelChoice","value":false},{"set":"resendConsent","value":false},{"go":"/prescriptions?step=delivery-consent"}]},
+      {"label":"Withdraw consent","href":"/prescriptions?step=consent-withdrawn","effects":[{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"signedRetry","value":true},{"go":"/prescriptions?step=consent-withdrawn"}]},
+      {"label":"Delivery uncertain","href":"/reports?step=delivery-status-unknown","effects":[{"set":"resendConsent","value":false},{"set":"signedRetry","value":true},{"go":"/reports?step=delivery-status-unknown"}],"alternate":true},
+      {"label":"Review signed delivery","href":"/reports?step=review-delivery-permission","effects":[{"set":"resendConsent","value":false},{"set":"signedRetry","value":true},{"go":"/reports?step=review-delivery-permission"}]},
+      {"label":"Revoke this delivery","href":"/reports?step=delivery-permission-withdrawn","effects":[{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"signedRetry","value":true},{"go":"/reports?step=delivery-permission-withdrawn"}]}
+    ]
+  },
+  "record-test-result": {
+    "key": "D152",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Record test result",
+    "subtitle": "Link the result to the signed order.",
+    "blocks": [
+      {"kind":"details","rows":[["Shoulder X-ray","Review required"],["Prescription","Signed"],["Test date","18 December 2026"],["Report","Image or PDF"]]}
+    ],
+    "actions": [
+      {"label":"Save result","href":"/prescriptions"},
+      {"label":"Result incomplete","href":"/prescriptions?step=review-test-result"}
+    ],
+    "more": [
+      {"label":"Review required"},
+      {"label":"Result received"},
+      {"label":"JPEG"},
+      {"label":"PNG"},
+      {"label":"PDF"},
+      {"label":"Report"}
+    ]
+  },
+  "review-test-result": {
+    "key": "D153",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "PRESCRIPTIONS & ORDERS",
+    "title": "Review test result",
+    "subtitle": "Enter the test date and outcome before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Order","Shoulder X-ray"],["Date of test","Required"],["Result","Required"],["Status","Unsaved"]]}
+    ],
+    "actions": [
+      {"label":"Return to result","href":"/prescriptions?step=record-test-result"}
+    ],
+    "more": [
+      {"label":"JPEG"},
+      {"label":"PNG"},
+      {"label":"PDF"}
+    ]
+  }
+}

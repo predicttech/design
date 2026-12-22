@@ -1,0 +1,60 @@
+{
+  "index": {
+    "key": "D001",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "CLINIC SIGN-IN",
+    "title": "Welcome back",
+    "subtitle": "Sign in to your clinic account.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Predict Test Clinic"],["Account","Demo doctor"],["Password","••••••••"]]}
+    ],
+    "actions": [
+      {"label":"Sign in","href":"/clinic"},
+      {"label":"Create an account","href":"/sign-in?step=create-an-account"}
+    ],
+    "more": [
+      {"label":"Sign-in refused","href":"/sign-in?step=sign-in-unsuccessful","alternate":true},
+      {"label":"Hidden"},
+      {"label":"New to Predict? Create an account","href":"/sign-in?step=create-an-account"},
+      {"label":"All doctor sign-in options","href":"/patients?step=clinician-sign-in"}
+    ]
+  },
+  "create-an-account": {
+    "key": "D002",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "CLINIC SIGN-IN",
+    "title": "Create an account",
+    "subtitle": "Set up your clinician profile and clinic.",
+    "blocks": [
+      {"kind":"details","rows":[["Account type","Doctor"],["Default time zone","India"],["Joining a clinic?","Use its invitation code in Clinic settings after creating your account."]]}
+    ],
+    "actions": [
+      {"label":"Create account","href":"/clinic"},
+      {"label":"Sign in","href":"/sign-in"}
+    ],
+    "more": [
+      {"label":"Details rejected","href":"/sign-in?step=sign-in-unsuccessful","alternate":true}
+    ]
+  },
+  "sign-in-unsuccessful": {
+    "key": "D003",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "CLINIC SIGN-IN",
+    "title": "Sign-in unsuccessful",
+    "subtitle": "Check your credentials and try again.",
+    "blocks": [
+      {"kind":"details","rows":[["Need access?","Check which email address you used to register."],["Password","Hidden"]]}
+    ],
+    "actions": [
+      {"label":"Try signing in again","href":"/sign-in"},
+      {"label":"Create an account","href":"/sign-in?step=create-an-account"}
+    ],
+    "more": [
+      {"label":"Hidden"},
+      {"label":"New to Predict? Create an account","href":"/sign-in?step=create-an-account"}
+    ]
+  }
+}

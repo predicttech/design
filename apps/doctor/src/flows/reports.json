@@ -1,0 +1,509 @@
+{
+  "index": {
+    "key": "D116",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Visits and reports",
+    "subtitle": "Asha Menon · PR-DEMO1",
+    "blocks": [
+      {"kind":"details","rows":[["18 December","Knee assessment · Recorded"],["Current report","Draft"],["6 December","Knee assessment · Signed v1"]]}
+    ],
+    "actions": [
+      {"label":"Open assessment","href":"/reports?step=clinical-report"},
+      {"label":"Signed assessment","href":"/reports?step=signed-report"},
+      {"label":"Referral only","href":"/reports?step=referral"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Body map","href":"/body-map"}
+    ],
+    "more": [
+      {"label":"No sessions","href":"/reports?step=visits-and-reports","alternate":true},
+      {"label":"Open signed version","href":"/reports?step=signed-report"},
+      {"label":"Open referral","href":"/reports?step=referral"},
+      {"label":"Task Library","href":"/protocols"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"},
+      {"label":"Prescriptions","href":"/prescriptions"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Profile history","href":"/visits?step=profile-history"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"}
+    ]
+  },
+  "visits-and-reports": {
+    "key": "D117",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Visits and reports",
+    "subtitle": "Reports will appear after a completed session is saved.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Saved assessments","0"]]}
+    ],
+    "actions": [
+      {"label":"Body map","href":"/body-map"}
+    ],
+    "more": []
+  },
+  "clinical-report": {
+    "key": "D119",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Clinical report",
+    "subtitle": "Knee assessment · Unsigned draft",
+    "blocks": [
+      {"kind":"details","rows":[["Knee bend","138°"],["Reported pain","1 / 10"],["Balance","30 s"]]}
+    ],
+    "actions": [
+      {"label":"Review and sign","href":"/reports?step=review-and-sign"},
+      {"label":"Range of motion"},
+      {"label":"Strength and power"},
+      {"label":"All findings"},
+      {"label":"Clinical details"}
+    ],
+    "more": [
+      {"label":"Patient copy","href":"/reports?step=patient-report"},
+      {"label":"Print or save PDF","href":"/reports?step=print-preview"},
+      {"label":"Raw data","href":"/reports?step=raw-measurements"},
+      {"label":"Visits and reports","href":"/reports"},
+      {"label":"Review treatment plan","href":"/treatment"},
+      {"label":"Recommend examinations","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"go":"/prescriptions?step=write-a-prescription"}]},
+      {"label":"Generate plan","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Session","href":"/assessment?step=session-saved"},
+      {"label":"Recompute draft","href":"/reports?step=updating-report"},
+      {"label":"Report unavailable","href":"/reports?step=report-unavailable","alternate":true},
+      {"label":"Doctor"},
+      {"label":"Patient"},
+      {"label":"Single-leg hop"},
+      {"label":"Jump height"},
+      {"label":"View raw measurements","href":"/reports?step=raw-measurements"},
+      {"label":"Open treatment plan","href":"/treatment"},
+      {"label":"Back to summary"},
+      {"label":"Stale draft","href":"/reports?step=a-newer-draft-is-available","alternate":true}
+    ]
+  },
+  "report-unavailable": {
+    "key": "D120",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Report unavailable",
+    "subtitle": "Your saved assessment is still available.",
+    "blocks": [
+      {"kind":"details","rows":[["Session","Knee assessment"],["Report","Load failed"],["Next step","Reopen this session from the visit list."]]}
+    ],
+    "actions": [
+      {"label":"Visits and reports","href":"/reports"}
+    ],
+    "more": []
+  },
+  "updating-report": {
+    "key": "D121",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Updating report",
+    "subtitle": "Your saved session is kept while results are calculated.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee assessment","Draft"],["Completed","1 of 2 tasks"]]}
+    ],
+    "actions": [
+      {"label":"Draft ready","href":"/reports?step=clinical-report"}
+    ],
+    "more": [
+      {"label":"Recompute failed","href":"/reports?step=report-unavailable","alternate":true},
+      {"label":"Back to signed version","href":"/reports?step=signed-report"}
+    ]
+  },
+  "raw-measurements": {
+    "key": "D126",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Raw measurements",
+    "subtitle": "Knee assessment · Example data",
+    "blocks": [
+      {"kind":"details","rows":[["Band 01 · Channel A","Window 1 of 3"],["00.00","0.21"],["00.01","0.17"],["00.02","0.32"]]}
+    ],
+    "actions": [
+      {"label":"Previous or next rows","href":"/reports?step=raw-measurements-2"},
+      {"label":"Download raw CSV","href":"/reports?step=export-measurements"},
+      {"label":"Download JSON","href":"/reports?step=export-measurements"},
+      {"label":"Collapse","href":"/reports?step=clinical-report"}
+    ],
+    "more": [
+      {"label":"Left"},
+      {"label":"Right"},
+      {"label":"01 · Left thigh"},
+      {"label":"02 · Right thigh"},
+      {"label":"A"},
+      {"label":"B"},
+      {"label":"C"},
+      {"label":"D"},
+      {"label":"All tasks"},
+      {"label":"Knee range"},
+      {"label":"Quad set"},
+      {"label":"All muscles"},
+      {"label":"Quadriceps"},
+      {"label":"Previous samples"},
+      {"label":"Next samples","href":"/reports?step=raw-measurements-2"}
+    ]
+  },
+  "raw-measurements-2": {
+    "key": "D127",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Raw measurements",
+    "subtitle": "Knee assessment · Example data",
+    "blocks": [
+      {"kind":"details","rows":[["Band 02 · Channel B","Window 2 of 3"],["00.03","0.23"],["00.04","0.12"],["00.05","0.27"]]}
+    ],
+    "actions": [
+      {"label":"Change band or channel","href":"/reports?step=raw-measurements"},
+      {"label":"Collapse","href":"/reports?step=clinical-report"}
+    ],
+    "more": [
+      {"label":"01 · Left thigh"},
+      {"label":"02 · Right thigh"},
+      {"label":"A"},
+      {"label":"B"},
+      {"label":"C"},
+      {"label":"D"},
+      {"label":"All tasks"},
+      {"label":"Knee range"},
+      {"label":"Quad set"},
+      {"label":"All muscles"},
+      {"label":"Quadriceps"},
+      {"label":"Previous samples","href":"/reports?step=raw-measurements"},
+      {"label":"Next samples"}
+    ]
+  },
+  "export-measurements": {
+    "key": "D128",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Export measurements",
+    "subtitle": "Example data · Browser download",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Raw recording"],["Formats","CSV or JSON"]]}
+    ],
+    "actions": [
+      {"label":"Return to raw data","href":"/reports?step=raw-measurements"}
+    ],
+    "more": []
+  },
+  "print-preview": {
+    "key": "D129",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Print preview",
+    "subtitle": "Knee assessment · Unsigned clinician draft",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Knee bend","138°"],["Reported pain","1 / 10"],["Balance","30 s"]]}
+    ],
+    "actions": [
+      {"label":"Close print dialog","href":"/reports?step=clinical-report"}
+    ],
+    "more": []
+  },
+  "patient-report": {
+    "key": "D130",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Patient report",
+    "subtitle": "Draft / Patient view unavailable",
+    "blocks": [
+      {"kind":"details","rows":[["Awaiting signature","Sign and release the report before the patient can see it."],["Version","Draft"],["Asha Menon","PR-DEMO1"],["Released","No"]]}
+    ],
+    "actions": [
+      {"label":"Review and sign","href":"/reports?step=review-and-sign"},
+      {"label":"Doctor","href":"/reports?step=clinical-report"}
+    ],
+    "more": []
+  },
+  "review-and-sign": {
+    "key": "D131",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Review and sign",
+    "subtitle": "Signing releases this report to the patient. Confirm the results and patient copy first.",
+    "blocks": [
+      {"kind":"heading","text":"Asha Menon · PR-DEMO1"},
+      {"kind":"heading","text":"Results and patient copy reviewed"},
+      {"kind":"choices","text":"Results and patient copy reviewed","items":[{"label":"Confirmed","effects":[{"set":"reportReviewed","value":true},{"set":"reportIdentity","value":false}]},{"label":"Not confirmed","effects":[{"set":"reportReviewed","value":false},{"set":"reportIdentity","value":false}]}]},
+      {"kind":"heading","text":"Proposed finding"},
+      {"kind":"choices","text":"Proposed finding","items":[{"label":"Accept","effects":[{"set":"decision","value":true},{"set":"reason","value":true},{"set":"reportIdentity","value":false}]},{"label":"Reject","effects":[{"set":"decision","value":true},{"set":"reason","value":false},{"set":"reportIdentity","value":false}]},{"label":"Defer","effects":[{"set":"decision","value":true},{"set":"reason","value":false},{"set":"reportIdentity","value":false}]}]},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"Include a reason","effects":[{"set":"reason","value":true},{"set":"reportIdentity","value":false}]},{"label":"Verify demo identity","effects":[{"set":"reportIdentity","value":true}]}]},
+      {"kind":"heading","text":"Deferred findings stay visible to the patient. Rejected findings stay in the clinician’s record."}
+    ],
+    "actions": [
+      {"label":"Sign and release to the patient","href":"/reports?step=signed-report","effects":[{"branches":[[["AND",["AND",["AND",{"ref":"reportReviewed"},{"ref":"decision"}],{"ref":"reason"}],{"ref":"reportIdentity"}],[{"set":"reportReviewed","value":false},{"set":"decision","value":false},{"set":"reason","value":false},{"set":"reportIdentity","value":false},{"set":"reportReviewed","value":false},{"set":"reportIdentity","value":false},{"set":"reason","value":false},{"set":"decision","value":false},{"go":"/reports?step=signed-report"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Check the results, decision and demo identity. Rejection and deferral need a reason."}]]]}]},
+      {"label":"Cancel","href":"/reports?step=clinical-report","effects":[{"set":"reportReviewed","value":false},{"set":"reportIdentity","value":false},{"set":"reason","value":false},{"set":"decision","value":false},{"go":"/reports?step=clinical-report"}]},
+      {"label":"Open review items","href":"/reports?step=review-outstanding-items","effects":[{"set":"reportReviewed","value":false},{"set":"reportIdentity","value":false},{"set":"reason","value":false},{"set":"decision","value":false},{"go":"/reports?step=review-outstanding-items"}]}
+    ],
+    "checks": [
+      ["reportReviewed","Reviewed"],
+      ["decision","Decision made"],
+      ["reportIdentity","ID checked"]
+    ],
+    "more": [
+      {"label":"Password rejected","href":"/reports?step=signature-failed","effects":[{"set":"reportReviewed","value":false},{"set":"reportIdentity","value":false},{"set":"reason","value":false},{"set":"decision","value":false},{"go":"/reports?step=signature-failed"}],"alternate":true},
+      {"label":"Your diagnosis (optional)","effects":[{"set":"reportIdentity","value":false},{"set":"reportReviewed","value":false}]},
+      {"label":"On","effects":[{"set":"reportIdentity","value":false},{"set":"reportReviewed","value":false}]},
+      {"label":"Off","effects":[{"set":"reportIdentity","value":false},{"set":"reportReviewed","value":false}]},
+      {"label":"Reauthentication required","href":"/reports?step=confirm-your-identity","effects":[{"set":"reportReviewed","value":false},{"set":"reportIdentity","value":false},{"set":"reason","value":false},{"set":"decision","value":false},{"go":"/reports?step=confirm-your-identity"}],"alternate":true}
+    ]
+  },
+  "review-outstanding-items": {
+    "key": "D132",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Review outstanding items",
+    "subtitle": "Complete the review before signing.",
+    "blocks": [
+      {"kind":"details","rows":[["Measurements","Reviewed"],["Patient copy","Review required"],["Signature","Unavailable"],["Status","Unsigned"]]}
+    ],
+    "actions": [
+      {"label":"Finish review","href":"/reports?step=review-and-sign"},
+      {"label":"Cancel","href":"/reports?step=clinical-report"}
+    ],
+    "more": [
+      {"label":"Confirmed"},
+      {"label":"Not confirmed"},
+      {"label":"Accept"},
+      {"label":"Reject"},
+      {"label":"Defer"},
+      {"label":"On"},
+      {"label":"Off"}
+    ]
+  },
+  "signature-failed": {
+    "key": "D133",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Signature failed",
+    "subtitle": "No patient copy has been released.",
+    "blocks": [
+      {"kind":"details","rows":[["Check your password","Your draft is unchanged. Confirm your credentials before trying again."],["Release","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/reports?step=review-and-sign"},
+      {"label":"Cancel","href":"/reports?step=clinical-report"}
+    ],
+    "more": []
+  },
+  "signed-report": {
+    "key": "D134",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Signed report",
+    "subtitle": "Knee assessment · Released copy",
+    "blocks": [
+      {"kind":"details","rows":[["Knee bend","138°"],["Reported pain","1 / 10"],["Balance","30 s"]]}
+    ],
+    "actions": [
+      {"label":"Range of motion"},
+      {"label":"Strength and power"},
+      {"label":"All findings"},
+      {"label":"Clinical details"},
+      {"label":"Patient copy","href":"/reports?step=released-patient-copy"}
+    ],
+    "more": [
+      {"label":"Amend report","href":"/reports?step=amend-report"},
+      {"label":"Print or save PDF","href":"/reports?step=print-signed-report"},
+      {"label":"Visits and reports","href":"/reports"},
+      {"label":"Review treatment plan","href":"/treatment"},
+      {"label":"Recommend examinations","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"go":"/prescriptions?step=write-a-prescription"}]},
+      {"label":"Generate plan","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Doctor"},
+      {"label":"Patient"},
+      {"label":"Single-leg hop"},
+      {"label":"Jump height"},
+      {"label":"View raw measurements","href":"/reports?step=raw-measurements"},
+      {"label":"Open treatment plan","href":"/treatment"},
+      {"label":"Back to summary"},
+      {"label":"View released results","href":"/patient/reports"},
+      {"label":"Review home plan","href":"/review?step=draft-home-plan"}
+    ]
+  },
+  "print-signed-report": {
+    "key": "D136",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Print signed report",
+    "subtitle": "Clinician copy · Signed v1",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Knee bend","138°"],["Reported pain","1 / 10"],["Balance","30 s"],["Signed by","Dr Priya Shah"]]}
+    ],
+    "actions": [
+      {"label":"Close print dialog","href":"/reports?step=signed-report"}
+    ],
+    "more": []
+  },
+  "released-patient-copy": {
+    "key": "D137",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Released patient copy",
+    "subtitle": "Asha Menon · Signed v1",
+    "blocks": [
+      {"kind":"details","rows":[["Knee bend","138°"],["Reported pain","1 / 10"],["Balance","30 s"],["Signed by","Dr Priya Shah"]]}
+    ],
+    "actions": [
+      {"label":"Doctor","href":"/reports?step=signed-report"},
+      {"label":"Print / Save as PDF","href":"/reports?step=print-signed-report"}
+    ],
+    "more": [
+      {"label":"Strength"},
+      {"label":"Movement"},
+      {"label":"Pain"},
+      {"label":"Balance"}
+    ]
+  },
+  "amend-report": {
+    "key": "D138",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Amend report",
+    "subtitle": "Version 1 remains available until the amendment is signed.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Released version","Signed v1"],["Next version","Draft v2"]]}
+    ],
+    "actions": [
+      {"label":"Review and sign","href":"/reports?step=review-and-sign"},
+      {"label":"Back to signed version","href":"/reports?step=signed-report"}
+    ],
+    "more": [
+      {"label":"Back to signed v1","href":"/reports?step=signed-report"},
+      {"label":"Sign as v2","href":"/reports?step=review-and-sign"}
+    ]
+  },
+  "referral": {
+    "key": "D139",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Referral",
+    "subtitle": "Assessment stopped before testing.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Visit","18 December"],["Assessment","On hold"],["Referral","Draft · Review required"]]}
+    ],
+    "actions": [
+      {"label":"Review and sign","href":"/reports?step=review-and-sign"},
+      {"label":"Visits and reports","href":"/reports"}
+    ],
+    "more": []
+  },
+  "a-newer-draft-is-available": {
+    "key": "N29",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "A newer draft is available",
+    "subtitle": "Another reviewer saved changes. Read the latest version before signing.",
+    "blocks": [
+      {"kind":"details","rows":[["Your copy","Draft 1"],["Current copy","Draft 2 · unsigned"],["Patient copy","Still private"]]}
+    ],
+    "actions": [
+      {"label":"Review latest draft","href":"/review"},
+      {"label":"View changes","href":"/reports?step=what-changed"},
+      {"label":"Leave unsigned","href":"/reports"}
+    ],
+    "more": []
+  },
+  "what-changed": {
+    "key": "N30",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "What changed",
+    "subtitle": "The latest draft marks the final set as partial. Its count is unavailable.",
+    "blocks": [
+      {"kind":"details","rows":[["Earlier draft","Final set awaiting review"],["Latest draft","Partial · count withheld"]]}
+    ],
+    "actions": [
+      {"label":"Review latest draft","href":"/review"},
+      {"label":"Keep draft private","href":"/reports"}
+    ],
+    "more": []
+  },
+  "confirm-your-identity": {
+    "key": "N31",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Confirm your identity",
+    "subtitle": "Sign in again to return to this review. The draft stays private until it is signed.",
+    "blocks": [
+      {"kind":"details","rows":[["Action","Release report"],["Current status","Unsigned draft"]]}
+    ],
+    "actions": [
+      {"label":"Resume demo review","href":"/review?step=review-and-sign"},
+      {"label":"Cancel","href":"/review"}
+    ],
+    "more": [
+      {"label":"Verification failed","href":"/review?step=signature-failed","alternate":true}
+    ]
+  },
+  "delivery-status-unknown": {
+    "key": "N32",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Delivery status unknown",
+    "subtitle": "The signed order is safe. Check delivery before trying again.",
+    "blocks": [
+      {"kind":"details","rows":[["Document","Signed order"],["Delivery","No confirmation"],["Consent","Check before resending"]]}
+    ],
+    "actions": [
+      {"label":"Review delivery","href":"/prescriptions?step=delivery-incomplete","effects":[{"set":"signedRetry","value":true},{"go":"/prescriptions?step=delivery-incomplete"}]},
+      {"label":"Review consent","href":"/reports?step=review-delivery-permission","effects":[{"set":"signedRetry","value":true},{"go":"/reports?step=review-delivery-permission"}]},
+      {"label":"Return to orders","href":"/prescriptions","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]}
+    ],
+    "more": []
+  },
+  "review-delivery-permission": {
+    "key": "N67",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Review delivery permission",
+    "subtitle": "Check the destination and permission for this signed order. Changing the channel needs a fresh confirmation.",
+    "blocks": [
+      {"kind":"details","rows":[["Order","Signed"],["Selected channel","Check before sending"],["Consent","Confirm for this delivery only"]]}
+    ],
+    "actions": [
+      {"label":"Review signed order","href":"/prescriptions?step=send-signed-order","effects":[{"set":"resendConsent","value":false},{"set":"signedRetry","value":true},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions?step=send-signed-order"}]},
+      {"label":"Choose another channel","href":"/prescriptions?step=delivery-incomplete","effects":[{"set":"signedRetry","value":true},{"go":"/prescriptions?step=delivery-incomplete"}]},
+      {"label":"Withdraw permission","href":"/reports?step=delivery-permission-withdrawn","effects":[{"set":"resendConsent","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"signedRetry","value":true},{"go":"/reports?step=delivery-permission-withdrawn"}]},
+      {"label":"Cancel","href":"/prescriptions","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]}
+    ],
+    "more": []
+  },
+  "delivery-permission-withdrawn": {
+    "key": "N68",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "REPORTS & SIGN-OFF",
+    "title": "Delivery permission withdrawn",
+    "subtitle": "The order stays signed. A new delivery needs fresh permission.",
+    "blocks": [
+      {"kind":"details","rows":[["Order","Signed"],["Permission","Withdrawn"],["New delivery","Not sent"]]}
+    ],
+    "actions": [
+      {"label":"Return to orders","href":"/prescriptions","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"go":"/prescriptions"}]},
+      {"label":"Review permission","href":"/reports?step=review-delivery-permission","effects":[{"set":"signedRetry","value":true},{"go":"/reports?step=review-delivery-permission"}]}
+    ],
+    "more": []
+  }
+}

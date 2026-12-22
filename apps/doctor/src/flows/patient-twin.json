@@ -1,0 +1,1162 @@
+{
+  "index": {
+    "key": "S0099",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your Twin",
+    "subtitle": "Explore your results by body system.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Heart and vessels","1 above range"],["Vitamins and minerals","1 awaiting a unit"]]}
+    ],
+    "actions": [
+      {"label":"Open your systems","href":"/patient/twin?step=your-body-systems"},
+      {"label":"Heart and blood vessels 1 above","href":"/patient/twin?step=heart-and-blood-vessels"},
+      {"label":"Vitamins and minerals 1 waiting for a unit","href":"/patient/twin?step=all-markers"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log-4"},
+      {"label":"Add report","href":"/patient/twin?step=add-a-blood-report"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Twin Age","href":"/patient/twin?step=twin-age"},
+      {"label":"Reports","href":"/patient/twin?step=your-reports"},
+      {"label":"All markers","href":"/patient/twin?step=all-markers"},
+      {"label":"View systems","href":"/patient/twin?step=your-body-systems"},
+      {"label":"Twin"},
+      {"label":"No report yet","href":"/patient/twin?step=no-report-yet","alternate":true},
+      {"label":"Twin home","href":"/patient/twin?step=your-body-systems-3","alternate":true}
+    ]
+  },
+  "add-a-blood-report": {
+    "key": "S0100",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Add a blood report",
+    "subtitle": "Scan a page in good light or choose a file.",
+    "blocks": [
+      {"kind":"details","rows":[["Camera","Scan the report"],["Files","PDF, photo or sheet"]]}
+    ],
+    "actions": [
+      {"label":"Scan","href":"/patient/twin?step=reading-your-report"},
+      {"label":"Pick a file","href":"/patient/twin?step=whose-report-is-this"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=your-reports"}
+    ]
+  },
+  "review-your-report": {
+    "key": "S0101",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Review your report",
+    "subtitle": "Confirm the details before saving this report.",
+    "blocks": [
+      {"kind":"details","rows":[["Lab","Apollo Diagnostics"],["Report date","12 Nov 2026"],["Markers","23 clear out of 24"],["Ferritin","Check the unit"]]}
+    ],
+    "actions": [
+      {"label":"Ferritin, 88: which unit? The page does not show it clearly. Tap…","href":"/patient/twin?step=check-the-ferritin-unit"},
+      {"label":"Confirm","href":"/patient/twin?step=your-blood-report"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=your-reports"},
+      {"label":"Review extracted report","href":"/patient/twin?step=check-your-report","alternate":true},
+      {"label":"Report context","href":"/patient/twin?step=report-context","alternate":true}
+    ]
+  },
+  "your-blood-report": {
+    "key": "S0102",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your blood report",
+    "subtitle": "Apollo Diagnostics · 12 November 2026",
+    "blocks": [
+      {"kind":"details","rows":[["In the lab’s range","22 markers"],["Above range","1 marker"],["Awaiting a unit","1 marker"]]}
+    ],
+    "actions": [
+      {"label":"Ask Dr. Mehta about LDL, Thu 3 Dec","href":"/patient/twin?step=your-blood-report-2"},
+      {"label":"Open marker","href":"/patient/twin?step=vitamin-d"},
+      {"label":"All markers","href":"/patient/twin?step=all-markers"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=vitamin-d-in-your-report"},
+      {"label":"Back","href":"/patient/twin?step=your-reports"},
+      {"label":"Your report (summary)","href":"/patient/twin?step=your-report","alternate":true}
+    ]
+  },
+  "vitamin-d": {
+    "key": "S0103",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Vitamin D",
+    "subtitle": "Review this result against the range printed by your lab.",
+    "blocks": [
+      {"kind":"details","rows":[["November","31 ng/mL"],["June","18 ng/mL"],["Lab range","30 to 100 ng/mL"]]}
+    ],
+    "actions": [
+      {"label":"Compare with Jun 2026","href":"/patient/twin?step=compare-vitamin-d-results"},
+      {"label":"Remind me to retest in March","href":"/patient/twin?step=reminder-set"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=all-markers"},
+      {"label":"Flagged example","href":"/patient/twin?step=flagged-result","alternate":true},
+      {"label":"Vitamin D","href":"/patient/twin?step=vitamin-d-2","alternate":true},
+      {"label":"Result: Vitamin D","href":"/patient/twin?step=vitamin-d-3","alternate":true}
+    ]
+  },
+  "compare-vitamin-d-results": {
+    "key": "S0104",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Compare Vitamin D results",
+    "subtitle": "These tests use the same lab, method and unit.",
+    "blocks": [
+      {"kind":"details","rows":[["June 2026","18 ng/mL"],["November 2026","31 ng/mL"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/twin?step=vitamin-d"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Change in the other direction","href":"/patient/twin?step=compare-vitamin-d-results-2","alternate":true}
+    ]
+  },
+  "add-a-blood-report-2": {
+    "key": "S0105",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Add a blood report",
+    "subtitle": "Scan a page in good light or choose a file.",
+    "blocks": [
+      {"kind":"details","rows":[["Camera","Scan the report"],["Files","PDF, photo or sheet"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/twin?step=whose-report-is-this"},
+      {"label":"upload or drop here your pdf report"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/twin?step=no-report-yet"}
+    ]
+  },
+  "your-body-systems": {
+    "key": "S0106",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your body systems",
+    "subtitle": "Review the report from 12 November 2026.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Heart and vessels","1 above range"],["Vitamins and minerals","1 waiting"]]}
+    ],
+    "actions": [
+      {"label":"Heart and blood vessels 1 above","href":"/patient/twin?step=heart-and-blood-vessels"},
+      {"label":"Vitamins and minerals 1 waiting for a unit","href":"/patient/twin?step=all-markers"},
+      {"label":"Blood sugar In your lab’s range","href":"/patient/twin?step=all-markers"},
+      {"label":"Open reports","href":"/patient/twin?step=your-reports"},
+      {"label":"Open your systems"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Bones In your lab’s range"},
+      {"label":"Immune In your lab’s range"},
+      {"label":"Brain Not measured in this report"},
+      {"label":"Back","href":"/patient/twin"},
+      {"label":"All in range","href":"/patient/twin?step=your-body-systems-2","alternate":true},
+      {"label":"Body systems","href":"/patient/twin?step=your-body-systems-3","alternate":true},
+      {"label":"Body overview","href":"/patient/twin?step=body-systems","alternate":true}
+    ]
+  },
+  "reading-your-report": {
+    "key": "S0107",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Reading your report",
+    "subtitle": "You can close this page and check the report later.",
+    "blocks": [
+      {"kind":"details","rows":[["Pages read","3 of 4"],["Review location","Reports"]]}
+    ],
+    "actions": [
+      {"label":"Extraction ready","href":"/patient/twin?step=review-your-report","alternate":true},
+      {"label":"Back to Reports","href":"/patient/twin?step=your-reports"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=your-reports"},
+      {"label":"A page cannot be read","href":"/patient/twin?step=scan-page-2-again","alternate":true}
+    ]
+  },
+  "check-the-ferritin-unit": {
+    "key": "S0108",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Check the ferritin unit",
+    "subtitle": "Use the printed unit. If it is missing, leave this result unconfirmed.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Ferritin"],["Value on report","88"],["Unit","Unclear"]]}
+    ],
+    "actions": [
+      {"label":"ng/mL or µg/L","href":"/patient/consent?step=review-the-printed-unit","alternate":true},
+      {"label":"Confirm"},
+      {"label":"Save unit"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Ferritin, 88: which unit? The page does not show it clearly. Tap…"},
+      {"label":"Back","href":"/patient/twin?step=review-your-report"},
+      {"label":"pmol/L","href":"/patient/consent?step=review-the-printed-unit-2","alternate":true},
+      {"label":"Not printed","href":"/patient/consent?step=leave-the-unit-unconfirmed","alternate":true}
+    ]
+  },
+  "all-markers": {
+    "key": "S0109",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "All markers",
+    "subtitle": "Review the results that need attention first.",
+    "blocks": [
+      {"kind":"details","rows":[["LDL","Above range"],["Ferritin","Unit unclear"],["Vitamin D","31 ng/mL"],["HDL","54 mg/dL"]]}
+    ],
+    "actions": [
+      {"label":"Vitamin D 31 ng/mL","href":"/patient/twin?step=vitamin-d"},
+      {"label":"Ferritin 88, unit unclear","href":"/patient/twin?step=check-the-ferritin-unit"},
+      {"label":"Open all markers"},
+      {"label":"LDL 102, above"},
+      {"label":"HDL 54 mg/dL"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Triglycerides 118 mg/dL"},
+      {"label":"HbA1c 5.3 %"},
+      {"label":"TSH 2.1 mIU/L"},
+      {"label":"Creatinine 0.9 mg/dL"},
+      {"label":"Back","href":"/patient/twin?step=your-body-systems"},
+      {"label":"All markers","href":"/patient/twin?step=all-markers-2","alternate":true}
+    ]
+  },
+  "flagged-result": {
+    "key": "S0110",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Flagged result",
+    "subtitle": "This example shows how to discuss a result with your doctor.",
+    "blocks": [
+      {"kind":"details","rows":[["Lab range","Above range"],["Doctor","Dr. Mehta"]]}
+    ],
+    "actions": [
+      {"label":"Book this time with Dr. Mehta","href":"/patient/account?step=book-a-visit"},
+      {"label":"See other times","href":"/patient/account?step=book-a-visit"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=all-markers"}
+    ]
+  },
+  "compare-vitamin-d-results-2": {
+    "key": "S0111",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Compare Vitamin D results",
+    "subtitle": "Review the two reports and the dates they were taken.",
+    "blocks": [
+      {"kind":"details","rows":[["June 2026","31 ng/mL"],["November 2026","18 ng/mL"]]}
+    ],
+    "actions": [
+      {"label":"Ask Dr. Mehta about Vitamin D","href":"/patient/ask?step=allow-care-team-messages"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=vitamin-d"},
+      {"label":"Not comparable","href":"/patient/twin?step=keep-these-tests-separate","alternate":true}
+    ]
+  },
+  "heart-and-blood-vessels": {
+    "key": "S0112",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Heart and blood vessels",
+    "subtitle": "Review the three markers in this system.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["LDL","Above the lab’s range"],["HDL","In the lab’s range"],["Triglycerides","In the lab’s range"]]}
+    ],
+    "actions": [
+      {"label":"All markers","href":"/patient/twin?step=all-markers"},
+      {"label":"Immune"},
+      {"label":"Heart"},
+      {"label":"Bones"},
+      {"label":"Brain"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"LDL Above your lab’s range 102 mg/dL"},
+      {"label":"HDL In your lab’s range 54 mg/dL"},
+      {"label":"Triglycerides In your lab’s range 118 mg/dL"},
+      {"label":"Back","href":"/patient/twin?step=your-body-systems"},
+      {"label":"Heart and vessels","href":"/patient/twin?step=heart-and-vessels","alternate":true},
+      {"label":"Body area: Heart and vessels","href":"/patient/twin?step=heart-and-vessels-2","alternate":true}
+    ]
+  },
+  "scan-page-2-again": {
+    "key": "S0113",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Scan page 2 again",
+    "subtitle": "This page was too dark to read. Try again in better light.",
+    "blocks": [
+      {"kind":"details","rows":[["Page 2","Unreadable"],["Other pages","Readable"]]}
+    ],
+    "actions": [
+      {"label":"Scan page 2 again","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Pick a file","href":"/patient/twin?step=add-a-blood-report"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=add-a-blood-report"}
+    ]
+  },
+  "whose-report-is-this": {
+    "key": "S0114",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Whose report is this?",
+    "subtitle": "The name differs from the account holder’s name.",
+    "blocks": [
+      {"kind":"details","rows":[["Owner","Needs confirmation"],["Saved results","None"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/twin?step=reading-your-report"},
+      {"label":"Delete it Nothing from it is kept.","href":"/patient/twin?step=report-deleted"},
+      {"label":"It is mine The name is printed another way."},
+      {"label":"Close","href":"/patient/twin?step=add-a-blood-report"}
+    ],
+    "more": [
+      {"label":"Someone in my family It stays in your account, marked as theirs,…","href":"/patient/twin?step=a-relatives-report"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=add-a-blood-report"}
+    ]
+  },
+  "a-relatives-report": {
+    "key": "S0115",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "A relative’s report",
+    "subtitle": "The report stays separate from your own results while you wait.",
+    "blocks": [
+      {"kind":"details","rows":[["Owner","Family member"],["Your results","Unchanged"]]}
+    ],
+    "actions": [
+      {"label":"Send to family","href":"/patient/family?step=meeras-report"},
+      {"label":"Apollo Diagnostics 12 Nov 2026","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Add a report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Delete it","href":"/patient/twin?step=report-deleted"},
+      {"label":"Apollo Diagnostics Jun 2026"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Apollo Diagnostics Jan 2026"},
+      {"label":"Blood report Not yours"},
+      {"label":"Back","href":"/patient/twin?step=your-reports"}
+    ]
+  },
+  "your-blood-report-2": {
+    "key": "S0116",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your blood report",
+    "subtitle": "Apollo Diagnostics · 12 November 2026",
+    "blocks": [
+      {"kind":"details","rows":[["In the lab’s range","22 markers"],["Above range","1 marker"],["Awaiting a unit","1 marker"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Added to your visit, Thu 3 Dec"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Retest due","href":"/patient/twin?step=vitamin-d-reminder","alternate":true}
+    ]
+  },
+  "keep-these-tests-separate": {
+    "key": "S0117",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Keep these tests separate",
+    "subtitle": "Review the original reports before comparing the results.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Vitamin D"],["Reports","June and November 2026"]]}
+    ],
+    "actions": [
+      {"label":"Remind me to retest in March","href":"/patient/twin?step=reminder-set"},
+      {"label":"Review reports","href":"/patient/twin?step=your-reports"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=vitamin-d"}
+    ]
+  },
+  "report-deleted": {
+    "key": "S0118",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Report deleted",
+    "subtitle": "The recipient declined the report. It did not affect your results.",
+    "blocks": [
+      {"kind":"details","rows":[["Shared report","Removed"],["Your reports","3 saved"]]}
+    ],
+    "actions": [
+      {"label":"Add a report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Apollo Diagnostics 12 Nov 2026","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Apollo Diagnostics Jun 2026"},
+      {"label":"Apollo Diagnostics Jan 2026"},
+      {"label":"Close","href":"/patient/twin?step=your-reports"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin?step=your-reports"},
+      {"label":"Reports","href":"/patient/twin?step=your-reports"}
+    ]
+  },
+  "twin-age": {
+    "key": "S0119",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Twin Age",
+    "subtitle": "This is a model estimate based on your report.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Twin Age estimate","42"],["Calendar age","38"],["Report","12 November"]]}
+    ],
+    "actions": [
+      {"label":"Blood score","href":"/patient/twin?step=blood-score"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin"},
+      {"label":"Biological age","href":"/patient/twin?step=biological-age","alternate":true}
+    ]
+  },
+  "your-reports": {
+    "key": "S0120",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your reports",
+    "subtitle": "Apollo Diagnostics reports are listed newest first.",
+    "blocks": [
+      {"kind":"details","rows":[["Most recent","12 Nov 2026"],["Earlier","Jun 2026"],["Oldest","Jan 2026"]]}
+    ],
+    "actions": [
+      {"label":"Apollo Diagnostics 12 Nov 2026","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Add a report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Apollo Diagnostics Jun 2026"},
+      {"label":"Apollo Diagnostics Jan 2026"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin"},
+      {"label":"Lab reports","href":"/patient/twin?step=lab-reports","alternate":true}
+    ]
+  },
+  "vitamin-d-reminder": {
+    "key": "S0121",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Vitamin D reminder",
+    "subtitle": "Choose when to book your next test.",
+    "blocks": [
+      {"kind":"details","rows":[["Last test","12 Nov 2026"],["Reminder","March"]]}
+    ],
+    "actions": [
+      {"label":"Book a test","href":"/patient/account?step=book-a-blood-test"},
+      {"label":"Remind me","href":"/patient/twin?step=reminder-set"},
+      {"label":"Open your systems","href":"/patient/twin?step=your-body-systems"},
+      {"label":"Heart and blood vessels 1 above","href":"/patient/twin?step=heart-and-blood-vessels"},
+      {"label":"Vitamins and minerals 1 waiting for a unit","href":"/patient/twin?step=all-markers"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Retest reminder","href":"/patient/twin?step=time-for-a-retest","alternate":true}
+    ]
+  },
+  "reminder-set": {
+    "key": "S0122",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Reminder set",
+    "subtitle": "You can change or undo this reminder in Plans.",
+    "blocks": [
+      {"kind":"details","rows":[["Reminder","Retest Vitamin D"],["When","March"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/twin?step=vitamin-d-reminder"},
+      {"label":"Open your systems","href":"/patient/twin?step=your-body-systems"},
+      {"label":"Heart and blood vessels 1 above","href":"/patient/twin?step=heart-and-blood-vessels"},
+      {"label":"Vitamins and minerals 1 waiting for a unit","href":"/patient/twin?step=all-markers"},
+      {"label":"Change","href":"/patient/account?step=reminders-and-alerts"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "no-report-yet": {
+    "key": "S0123",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "No report yet",
+    "subtitle": "Add a blood report to see a Twin Age estimate.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Report","Not added"],["Twin Age","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Add a report","href":"/patient/twin?step=add-a-blood-report-2"},
+      {"label":"Book a test","href":"/patient/account?step=book-a-blood-test"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-body-systems-2": {
+    "key": "S0124",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your body systems",
+    "subtitle": "All markers in this example are within the lab’s range.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Within range","24 of 24 markers"]]}
+    ],
+    "actions": [
+      {"label":"Blood score","href":"/patient/twin?step=blood-score"},
+      {"label":"Open your systems","href":"/patient/twin?step=your-body-systems"},
+      {"label":"Vitamins and minerals In your lab’s range","href":"/patient/twin?step=all-markers"},
+      {"label":"Heart and blood vessels In your lab’s range","href":"/patient/twin?step=heart-and-blood-vessels"},
+      {"label":"Blood sugar In your lab’s range","href":"/patient/twin?step=all-markers"}
+    ],
+    "more": [
+      {"label":"Open next test","href":"/patient/twin?step=vitamin-d-reminder"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Bones In your lab’s range"},
+      {"label":"Immune In your lab’s range"},
+      {"label":"Brain Not measured in this report"},
+      {"label":"Back","href":"/patient/twin"},
+      {"label":"Body: all clear","href":"/patient/twin?step=body-systems-2","alternate":true}
+    ]
+  },
+  "blood-score": {
+    "key": "S0125",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Blood score",
+    "subtitle": "This wellness score is based on the parts shown in the report.",
+    "blocks": [
+      {"kind":"details","rows":[["Score","82 out of 100"],["Available parts","8 of 8"],["Framework","Life’s Essential 8"]]}
+    ],
+    "actions": [
+      {"label":"View reports","href":"/patient/twin?step=your-reports"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/twin"},
+      {"label":"Blood score","href":"/patient/twin?step=blood-score-2","alternate":true}
+    ]
+  },
+  "your-body-systems-3": {
+    "key": "S0420",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your body systems",
+    "subtitle": "Select a system to explore its report markers.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Areas","Heart, bones and brain"],["Also available","Immune system"]]}
+    ],
+    "actions": [
+      {"label":"Open heart and blood vessels","href":"/patient/twin?step=heart-and-vessels"},
+      {"label":"Blood sugar 1 result near the limit 18 ng/mL","href":"/patient/twin?step=all-markers-2"},
+      {"label":"Vitamins and minerals 1 result below range 3.4 mg/L","href":"/patient/twin?step=all-markers-2"},
+      {"label":"Body systems","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Biological age","href":"/patient/twin?step=biological-age"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Blood score","href":"/patient/twin?step=blood-score-2"},
+      {"label":"All markers","href":"/patient/twin?step=all-markers-2"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Time for a retest","href":"/patient/twin?step=time-for-a-retest"},
+      {"label":"Heart"},
+      {"label":"Immune"},
+      {"label":"Bones"},
+      {"label":"Brain"},
+      {"label":"Twin"},
+      {"label":"Twin home","href":"/patient/twin","alternate":true},
+      {"label":"Heart","href":"/patient/twin?step=heart-and-vessels"},
+      {"label":"Systems list","href":"/patient/twin?step=your-body-systems","alternate":true},
+      {"label":"Open Heart and blood vessels","href":"/patient/twin?step=heart-and-vessels"},
+      {"label":"Open heart","href":"/patient/twin?step=heart-and-vessels-3"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"},
+      {"label":"Body"},
+      {"label":"Body · 2"}
+    ]
+  },
+  "heart-and-vessels": {
+    "key": "S0422",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Heart and vessels",
+    "subtitle": "Review the markers shown for this system.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Vitamin D","31 ng/mL"],["Ferritin","88 ng/mL"],["HbA1c","5.3%"]]}
+    ],
+    "actions": [
+      {"label":"Vitamin D 31 ng/mL","href":"/patient/twin?step=vitamin-d-2"},
+      {"label":"All markers","href":"/patient/twin?step=all-markers-2"},
+      {"label":"Ferritin 88 ng/mL"},
+      {"label":"HbA1c 5.3 %"},
+      {"label":"TSH 2.1 mIU/L"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"HbA1c 5.3 % · 2"},
+      {"label":"Back","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"System: heart","href":"/patient/twin?step=heart-and-blood-vessels","alternate":true}
+    ]
+  },
+  "vitamin-d-2": {
+    "key": "S0423",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Vitamin D",
+    "subtitle": "Check the original report for the recorded value and unit.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Vitamin D"],["Lab status","Within range"]]}
+    ],
+    "actions": [
+      {"label":"Open Vitamin D","href":"/patient/twin?step=vitamin-d"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/twin?step=all-markers-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to All markers","href":"/patient/twin?step=all-markers-2"}
+    ]
+  },
+  "all-markers-2": {
+    "key": "S0424",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "All markers",
+    "subtitle": "Explore the results in this report.",
+    "blocks": [
+      {"kind":"details","rows":[["Vitamin D","31 ng/mL"],["Ferritin","88 ng/mL"],["TSH","2.1 mIU/L"]]}
+    ],
+    "actions": [
+      {"label":"Open all markers","href":"/patient/twin?step=all-markers"},
+      {"label":"Vitamin D 31 ng/mL","href":"/patient/twin?step=vitamin-d-2"},
+      {"label":"Vitamin D 31 ng/mL · 2","href":"/patient/twin?step=vitamin-d-2"},
+      {"label":"Ferritin 88 ng/mL"},
+      {"label":"HbA1c 5.3 %"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"TSH 2.1 mIU/L"},
+      {"label":"Creatinine 0.9 mg/dL"},
+      {"label":"Ferritin 88 ng/mL · 2"},
+      {"label":"HbA1c 5.3 % · 2"},
+      {"label":"TSH 2.1 mIU/L · 2"},
+      {"label":"Creatinine 0.9 mg/dL · 2"},
+      {"label":"Back","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "biological-age": {
+    "key": "S0428",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Biological age",
+    "subtitle": "Explore the estimate alongside your body systems.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Biological age","Model estimate"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/twin?step=your-body-systems-3"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Twin Age detail (clinician)","href":"/patient/twin?step=twin-age","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "blood-score-2": {
+    "key": "S0441",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Blood score",
+    "subtitle": "Review the score in the context of the original report.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Latest blood report"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/twin?step=your-body-systems-3"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Blood score","href":"/patient/twin?step=blood-score","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "time-for-a-retest": {
+    "key": "S0442",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Time for a retest?",
+    "subtitle": "Choose whether to schedule a test or set a reminder.",
+    "blocks": [
+      {"kind":"details","rows":[["Last blood test","6 months ago"]]}
+    ],
+    "actions": [
+      {"label":"Book a test","href":"/patient/account?step=book-a-blood-test-2"},
+      {"label":"Remind me","href":"/patient/twin?step=reminder-set"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Twin home, March retest","href":"/patient/twin?step=vitamin-d-reminder","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "lab-reports": {
+    "key": "S0443",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Lab reports",
+    "subtitle": "Select the report by its date.",
+    "blocks": [
+      {"kind":"details","rows":[["November 2026","24 markers"],["June 2026","22 markers"],["January 2026","20 markers"]]}
+    ],
+    "actions": [
+      {"label":"Report, Nov 2026 24 markers","href":"/patient/twin?step=check-your-report"},
+      {"label":"Report, Jun 2026 22 markers"},
+      {"label":"Report, Jan 2026 20 markers"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=your-reports","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Reports"}
+    ]
+  },
+  "check-your-report": {
+    "key": "S0444",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Check your report",
+    "subtitle": "Review the report before saving it.",
+    "blocks": [
+      {"kind":"details","rows":[["Name and date","Match your booking"],["Markers read","24"],["Ferritin","Unit unclear"]]}
+    ],
+    "actions": [
+      {"label":"Looks right","href":"/patient/twin?step=report-context"},
+      {"label":"Add context","href":"/patient/twin?step=report-context"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/twin?step=lab-reports"},
+      {"label":"Review and confirm","href":"/patient/twin?step=review-your-report","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "report-context": {
+    "key": "S0448",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Report context",
+    "subtitle": "Review details that go with the report.",
+    "blocks": [
+      {"kind":"details","rows":[["Fasting","12 hours"],["Recent illness","None"],["Supplement","Vitamin D"]]}
+    ],
+    "actions": [
+      {"label":"Save context","href":"/patient/twin?step=lab-reports"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/twin?step=check-your-report"},
+      {"label":"Review and confirm","href":"/patient/twin?step=review-your-report","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Review extracted report","href":"/patient/twin?step=check-your-report"}
+    ]
+  },
+  "your-report": {
+    "key": "S0473",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Your report",
+    "subtitle": "Review the November 2026 blood report.",
+    "blocks": [
+      {"kind":"details","rows":[["Markers","24"],["In range","21"],["To watch","3"]]}
+    ],
+    "actions": [
+      {"label":"See result","href":"/patient/twin?step=vitamin-d-3"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/today?step=welcome-back-2"},
+      {"label":"Your report: what changed","href":"/patient/twin?step=your-blood-report","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to White: First run / Home","href":"/patient/today?step=welcome-back-2"}
+    ]
+  },
+  "vitamin-d-3": {
+    "key": "S0474",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Vitamin D",
+    "subtitle": "Review the result with the printed lab range.",
+    "blocks": [
+      {"kind":"details","rows":[["Result","31 ng/mL"],["Lab status","Within range"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/twin?step=your-report"}
+    ],
+    "more": [
+      {"label":"Vitamin D result","href":"/patient/twin?step=vitamin-d","alternate":true},
+      {"label":"Back to White: First run / Report","href":"/patient/twin?step=your-report"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "body-systems": {
+    "key": "S0558",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Body systems",
+    "subtitle": "Select a system to review its markers.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Within range","5 of 6"],["To watch","1"]]}
+    ],
+    "actions": [
+      {"label":"Heart and vessels","href":"/patient/twin?step=heart-and-vessels-2"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Back to Home: welcome (score 76)","href":"/patient/today?step=welcome-back-2"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"All clear","href":"/patient/twin?step=body-systems-2","alternate":true},
+      {"label":"Systems list","href":"/patient/twin?step=your-body-systems","alternate":true},
+      {"label":"Back to White: First run / Home","href":"/patient/today?step=welcome-back-2"},
+      {"label":"Quick log","href":"/patient/log?step=your-log-today"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Today"},
+      {"label":"Family"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Today · 2"},
+      {"label":"Body · 2"},
+      {"label":"You · 2"}
+    ]
+  },
+  "heart-and-vessels-2": {
+    "key": "S0559",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Heart and vessels",
+    "subtitle": "Review the values in the selected body area.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["LDL","102 mg/dL"],["HDL","54 mg/dL"],["Triglycerides","118 mg/dL"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/twin?step=body-systems"},
+      {"label":"LDL 102 mg/dL"},
+      {"label":"HDL 54 mg/dL"},
+      {"label":"Triglycerides 118 mg/dL"}
+    ],
+    "more": [
+      {"label":"System: heart","href":"/patient/twin?step=heart-and-blood-vessels","alternate":true},
+      {"label":"Back to White: Body / Body overview","href":"/patient/twin?step=body-systems"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"}
+    ]
+  },
+  "body-systems-2": {
+    "key": "S0561",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Body systems",
+    "subtitle": "All the results in this example are shown within range.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Status","In range"]]}
+    ],
+    "actions": [
+      {"label":"Back to Body","href":"/patient/twin?step=body-systems"}
+    ],
+    "more": [
+      {"label":"Systems, all in range","href":"/patient/twin?step=your-body-systems-2","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "heart-and-vessels-3": {
+    "key": "S0879",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "TWIN AND BLOOD REPORTS",
+    "title": "Heart and vessels",
+    "subtitle": "Review your heart and vessel markers.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["LDL cholesterol","102 mg/dL"],["HDL cholesterol","54 mg/dL"],["Triglycerides","118 mg/dL"]]}
+    ],
+    "actions": [
+      {"label":"Vitamin D","href":"/patient/twin?step=vitamin-d-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"All markers","href":"/patient/twin?step=all-markers-2"},
+      {"label":"LDL cholesterol 102 mg/dL"},
+      {"label":"HDL cholesterol 54 mg/dL"},
+      {"label":"Triglycerides 118 mg/dL"},
+      {"label":"hs-CRP 0.8 mg/L"},
+      {"label":"System: heart","href":"/patient/twin?step=heart-and-blood-vessels","alternate":true}
+    ]
+  }
+}

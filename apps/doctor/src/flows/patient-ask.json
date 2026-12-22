@@ -1,0 +1,1272 @@
+{
+  "index": {
+    "key": "S0224",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Ask Predict",
+    "subtitle": "Choose a question about a recent change.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","7 h 40 m"],["HRV · SDNN","62 ms"],["Report","Vitamin D"]]}
+    ],
+    "actions": [
+      {"label":"Why was my sleep short? 7 h 40 m, 40 min under your usual","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"How is my recovery? HRV (SDNN) 62 ms, last night","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Log your food","href":"/patient/log?step=log-a-meal"}
+    ],
+    "more": [
+      {"label":"What changed in my report? Vitamin D 18 to 31 ng/mL, your 12 Nov…","href":"/patient/ask?step=vitamin-d-in-your-report"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Temporary chat"},
+      {"label":"Chat"},
+      {"label":"Ask PREDICT"},
+      {"label":"No connection","href":"/patient/ask?step=youre-offline","alternate":true},
+      {"label":"First question","href":"/patient/ask?step=ask-your-first-question","alternate":true},
+      {"label":"Predict AI home","href":"/patient/ask?step=ask-predict-3","alternate":true},
+      {"label":"AI home (Ask Predict chat)","href":"/patient/ask?step=ask-predict-2","alternate":true},
+      {"label":"Suggested questions (Ask card)","href":"/patient/ask?step=suggested-questions","alternate":true}
+    ]
+  },
+  "why-was-my-sleep-short": {
+    "key": "S0225",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Why was my sleep short?",
+    "subtitle": "These readings alone cannot explain what caused the change.",
+    "blocks": [
+      {"kind":"details","rows":[["Time asleep","7 h 40 m"],["Compared with usual","40 min shorter"],["HRV · SDNN","62 ms"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch, last night","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Ask Dr. Mehta about LDL, Thu 3 Dec","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Keep this question open","href":"/patient/ask?step=ask-predict"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Add a log","href":"/patient/ask?step=workout-logged-in-chat"},
+      {"label":"Thread options"},
+      {"label":"Remove"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"Question needs a clinician","href":"/patient/ask?step=a-question-for-your-doctor","alternate":true},
+      {"label":"No doctor yet","href":"/patient/ask?step=choose-a-doctor","alternate":true},
+      {"label":"Worrying answer","href":"/patient/ask?step=review-your-ldl-result","alternate":true},
+      {"label":"Urgent words","href":"/patient/ask?step=urgent-support","alternate":true},
+      {"label":"Open conversation","href":"/patient/ask?step=review-the-conversation","alternate":true}
+    ]
+  },
+  "sources-for-this-answer": {
+    "key": "S0226",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Sources for this answer",
+    "subtitle": "Review the watch data behind last night’s sleep summary.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Apple Watch via Apple Health"],["Overnight window","11:10 pm to 7:10 am"],["Coverage","21 of 28 nights"]]}
+    ],
+    "actions": [
+      {"label":"Sleep Apple Watch","href":"/patient/metrics"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"HRV (SDNN) Apple Watch","href":"/patient/metrics?step=heart-rate-variability"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Remove"},
+      {"label":"Apple Watch, last night"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Answer sources","href":"/patient/ask?step=answer-sources","alternate":true}
+    ]
+  },
+  "workout-logged-in-chat": {
+    "key": "S0227",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Workout logged in chat",
+    "subtitle": "This entry was added after the workout.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Activity","Strength"],["Duration","45 min"],["Date","Tue 24 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Edit","href":"/patient/log?step=log-a-meal"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Undo","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Apple Watch and your log"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"Quick log chat","href":"/patient/ask?step=lunch-in-quick-log","alternate":true},
+      {"label":"Chat confirm (run)","href":"/patient/ask?step=confirm-a-run","alternate":true},
+      {"label":"Quick log / Parsed entry","href":"/patient/ask?step=review-your-entry","alternate":true}
+    ]
+  },
+  "vitamin-d-in-your-report": {
+    "key": "S0228",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Vitamin D in your report",
+    "subtitle": "Review the result with the original lab report.",
+    "blocks": [
+      {"kind":"details","rows":[["Report","12 Nov"],["Vitamin D","31 ng/mL"]]}
+    ],
+    "actions": [
+      {"label":"Your 12 Nov report","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Ask Dr. Mehta about LDL, Thu 3 Dec","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Retest Vitamin D in March, remind me","href":"/patient/twin?step=reminder-set"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "your-resting-heart-rate": {
+    "key": "S0229",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Your resting heart rate",
+    "subtitle": "Review how the reading compares with your usual range.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Measure","Resting heart rate"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch, last night","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Remove"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "listening": {
+    "key": "S0230",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Listening",
+    "subtitle": "This is a voice preview. No audio is recorded.",
+    "blocks": [
+      {"kind":"details","rows":[["Input","Voice"],["Status","Listening"]]}
+    ],
+    "actions": [
+      {"label":"Answer ready","href":"/patient/ask?step=why-was-my-sleep-short-2","alternate":true},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"Show as text","href":"/patient/ask?step=why-was-my-sleep-short"}
+    ],
+    "more": [
+      {"label":"Stop","href":"/patient/ask"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Voice"},
+      {"label":"Temporary chat"},
+      {"label":"Mute voice"},
+      {"label":"No speech heard","href":"/patient/ask?step=no-speech-heard","alternate":true},
+      {"label":"Listening","href":"/patient/ask?step=listening-2","alternate":true},
+      {"label":"Voice listening","href":"/patient/ask?step=listening-3","alternate":true}
+    ]
+  },
+  "why-was-my-sleep-short-2": {
+    "key": "S0231",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Why was my sleep short?",
+    "subtitle": "These readings alone cannot explain what caused the change.",
+    "blocks": [
+      {"kind":"details","rows":[["Time asleep","7 h 40 m"],["Compared with usual","40 min shorter"],["HRV · SDNN","62 ms"]]}
+    ],
+    "actions": [
+      {"label":"Show as text","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Apple Watch, last night","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Stop","href":"/patient/ask"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Temporary chat"},
+      {"label":"Mute voice"}
+    ]
+  },
+  "no-speech-heard": {
+    "key": "S0232",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "No speech heard",
+    "subtitle": "Try speaking again or type your question.",
+    "blocks": [
+      {"kind":"details","rows":[["Voice input","No words detected"]]}
+    ],
+    "actions": [
+      {"label":"Speak","href":"/patient/ask?step=listening"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Temporary chat"},
+      {"label":"Language: English"},
+      {"label":"Mute voice"}
+    ]
+  },
+  "listening-2": {
+    "key": "S0233",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Listening",
+    "subtitle": "This is a voice preview. No audio is recorded.",
+    "blocks": [
+      {"kind":"details","rows":[["Input","Voice"],["Status","Listening"]]}
+    ],
+    "actions": [
+      {"label":"Stop","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Apple Watch, last night","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Speak"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"Cancel","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"No speech heard","href":"/patient/ask?step=no-speech-heard-2","alternate":true},
+      {"label":"Microphone blocked","href":"/patient/ask?step=microphone-access-is-off","alternate":true},
+      {"label":"Pause listening"},
+      {"label":"Chat","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Voice","href":"/patient/ask?step=listening-3"},
+      {"label":"End voice chat","href":"/patient/ask?step=ask-predict-3"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Temporary chat"},
+      {"label":"Voice page, listening","href":"/patient/ask?step=listening","alternate":true}
+    ]
+  },
+  "no-speech-heard-2": {
+    "key": "S0234",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "No speech heard",
+    "subtitle": "Try speaking again or type your question.",
+    "blocks": [
+      {"kind":"details","rows":[["Voice input","No words detected"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/ask?step=listening-2"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Apple Watch, last night","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Type","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "microphone-access-is-off": {
+    "key": "S0235",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Microphone access is off",
+    "subtitle": "Type your message or review microphone access in settings.",
+    "blocks": [
+      {"kind":"details","rows":[["Input available","Keyboard"]]}
+    ],
+    "actions": [
+      {"label":"Open settings","href":"/patient/ask?step=voice-preferences"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Apple Watch, last night","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Type","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "voice-preferences": {
+    "key": "S0236",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Voice preferences",
+    "subtitle": "Choose how Predict speaks.",
+    "blocks": [
+      {"kind":"details","rows":[["Voice","Calm"],["Speed","Normal"],["Language","English"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Voice Calm"},
+      {"label":"Speed Normal"},
+      {"label":"Language English"},
+      {"label":"Say \"Hi Predict\""}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Only on charger"},
+      {"label":"Back to You","href":"/patient/account?step=you"},
+      {"label":"Wake word settings","href":"/patient/ask?step=voice-activation","alternate":true}
+    ]
+  },
+  "a-question-for-your-doctor": {
+    "key": "S0237",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "A question for your doctor",
+    "subtitle": "Predict cannot recommend a dose. Ask your clinician about the medicine.",
+    "blocks": [
+      {"kind":"details","rows":[["Topic","Vitamin D"],["Contact","Dr. Mehta"]]}
+    ],
+    "actions": [
+      {"label":"Ask Dr. Mehta","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Explain what the test measures","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"AI refusal (dosing)","href":"/patient/ask?step=ask-your-doctor-about-dosing","alternate":true}
+    ]
+  },
+  "allow-care-team-messages": {
+    "key": "S0238",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Allow care team messages?",
+    "subtitle": "Your care team can read messages you choose to send.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Mehta Health"],["Permission","Waiting for your choice"],["Change later","You, then Consent"]]}
+    ],
+    "actions": [
+      {"label":"Let me message my care team","href":"/patient/consent","alternate":true},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Not now","href":"/patient/ask?step=a-question-for-your-doctor"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Continue"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask?step=a-question-for-your-doctor"}
+    ]
+  },
+  "review-your-message": {
+    "key": "S0239",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Review your message",
+    "subtitle": "Check the draft and recipient before sending.",
+    "blocks": [
+      {"kind":"details","rows":[["To","Dr. Mehta"],["Topic","Vitamin D follow-up"],["Message","Draft"]]}
+    ],
+    "actions": [
+      {"label":"Send","href":"/patient/ask?step=message-sent"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask?step=a-question-for-your-doctor"},
+      {"label":"Cancel","href":"/patient/ask?step=a-question-for-your-doctor"}
+    ]
+  },
+  "message-sent": {
+    "key": "S0240",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Message sent",
+    "subtitle": "You can check for a response in your messages.",
+    "blocks": [
+      {"kind":"details","rows":[["To","Dr. Mehta"],["Sent","10:42 am"],["Reply time","Not promised"]]}
+    ],
+    "actions": [
+      {"label":"Open messages","href":"/patient/account?step=message-your-doctor"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"Reply arrives","href":"/patient/ask?step=your-doctor-replied","alternate":true}
+    ]
+  },
+  "your-doctor-replied": {
+    "key": "S0241",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Your doctor replied",
+    "subtitle": "Open the conversation to read the doctor’s own words.",
+    "blocks": [
+      {"kind":"details","rows":[["From","Dr. Mehta"],["Topic","Vitamin D follow-up"]]}
+    ],
+    "actions": [
+      {"label":"Open the reply","href":"/patient/account?step=message-your-doctor"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "choose-a-doctor": {
+    "key": "S0242",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Choose a doctor",
+    "subtitle": "A clinician can review your question about Vitamin D.",
+    "blocks": [
+      {"kind":"details","rows":[["Care team","No doctor selected"],["Topic","Vitamin D"]]}
+    ],
+    "actions": [
+      {"label":"Choose a doctor","href":"/patient/account?step=choose-a-doctor"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Explain what the test measures"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "review-your-ldl-result": {
+    "key": "S0243",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Review your LDL result",
+    "subtitle": "Ask Dr. Mehta what this result means for you.",
+    "blocks": [
+      {"kind":"details","rows":[["Report date","12 Nov"],["LDL","102 mg/dL"]]}
+    ],
+    "actions": [
+      {"label":"Ask Dr. Mehta about LDL, Thu 3 Dec","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Your 12 Nov report","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "urgent-support": {
+    "key": "S0244",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Urgent support",
+    "subtitle": "This preview cannot place a call.",
+    "blocks": [
+      {"kind":"details","rows":[["Emergency number","112"],["In this example","No call is placed"]]}
+    ],
+    "actions": [
+      {"label":"Call 112"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Keep chatting","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "ask-your-first-question": {
+    "key": "S0245",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Ask your first question",
+    "subtitle": "Predict can explain the numbers in your record and show their sources.",
+    "blocks": [
+      {"kind":"details","rows":[["Available","Questions about your record"],["Limits","No diagnosis"]]}
+    ],
+    "actions": [
+      {"label":"Ask a first question","href":"/patient/ask?step=allow-access-to-your-record"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Past chats","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"}
+    ],
+    "more": [
+      {"label":"Log your food","href":"/patient/log?step=log-a-meal"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "allow-access-to-your-record": {
+    "key": "S0246",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Allow access to your record?",
+    "subtitle": "Your question stays here until you choose whether Predict AI can read your record.",
+    "blocks": [
+      {"kind":"details","rows":[["Question","Not sent"],["Record access","Awaiting permission"]]}
+    ],
+    "actions": [
+      {"label":"Predict AI can read my record","href":"/patient/consent?step=review-ai-access","alternate":true},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Not now","href":"/patient/ask?step=ask-your-first-question"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Continue"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask?step=ask-your-first-question"}
+    ]
+  },
+  "reading-your-record": {
+    "key": "S0247",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Reading your record",
+    "subtitle": "Your answer is being prepared. You can stop at any time.",
+    "blocks": [
+      {"kind":"details","rows":[["Sources","Sleep and HRV"],["Status","In progress"]]}
+    ],
+    "actions": [
+      {"label":"Answer ready","href":"/patient/ask?step=why-was-my-sleep-short","alternate":true},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Stop","href":"/patient/ask"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"Answer failed","href":"/patient/ask?step=the-answer-did-not-arrive","alternate":true}
+    ]
+  },
+  "the-answer-did-not-arrive": {
+    "key": "S0248",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "The answer did not arrive",
+    "subtitle": "Your question is saved here so you can try again.",
+    "blocks": [
+      {"kind":"details","rows":[["Topic","Last night’s sleep"],["Answer","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/ask?step=reading-your-record"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "youre-offline": {
+    "key": "S0249",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "You’re offline",
+    "subtitle": "Your question stays in the message field. You can still read earlier chats.",
+    "blocks": [
+      {"kind":"details","rows":[["Message","Not sent"],["Available","Past chats"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/ask?step=reading-your-record"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Past chats","href":"/patient/ask?step=past-conversations"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "past-conversations": {
+    "key": "S0250",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Past conversations",
+    "subtitle": "Open a question to review the earlier answer.",
+    "blocks": [
+      {"kind":"details","rows":[["Vitamin D follow-up","25 Nov"],["Sleep and HRV","24 Nov"],["Cholesterol panel","18 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Vitamin D follow-up 25 Nov","href":"/patient/ask?step=vitamin-d-in-your-report"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"New chat","href":"/patient/ask"}
+    ],
+    "more": [
+      {"label":"Sleep and HRV 24 Nov","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Cholesterol panel review 18 Nov","href":"/patient/ask?step=vitamin-d-in-your-report"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Conversations"},
+      {"label":"Search chats"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"Conversations","href":"/patient/ask?step=conversations","alternate":true}
+    ]
+  },
+  "ask-predict": {
+    "key": "S0251",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Ask Predict",
+    "subtitle": "Choose a question about a recent change.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","7 h 40 m"],["HRV · SDNN","62 ms"],["Report","Vitamin D"]]}
+    ],
+    "actions": [
+      {"label":"Why was my sleep short? 7 h 40 m, 40 min under your usual","href":"/patient/ask?step=an-update-on-your-sleep"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Past chats","href":"/patient/ask?step=past-conversations"},
+      {"label":"How is my recovery? HRV (SDNN) 62 ms, last night","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Chat","href":"/patient/ask"}
+    ],
+    "more": [
+      {"label":"What changed in my report? Vitamin D 18 to 31 ng/mL, your 12 Nov…","href":"/patient/ask?step=vitamin-d-in-your-report"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Log your food","href":"/patient/log?step=log-a-meal"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "an-update-on-your-sleep": {
+    "key": "S0252",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "An update on your sleep",
+    "subtitle": "More nights are available now. The cause of the shorter sleep is still unclear.",
+    "blocks": [
+      {"kind":"details","rows":[["Open question","25 Nov"],["Apple Watch","28 nights"],["Sleep","40 min under usual"]]}
+    ],
+    "actions": [
+      {"label":"Close this question","href":"/patient/ask"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Apple Watch, 28 nights","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Remove"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"},
+      {"label":"Alternate answer layout","href":"/patient/ask?step=an-update-on-your-sleep-2","alternate":true}
+    ]
+  },
+  "an-update-on-your-sleep-2": {
+    "key": "S0253",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "An update on your sleep",
+    "subtitle": "More nights are available now. The cause of the shorter sleep is still unclear.",
+    "blocks": [
+      {"kind":"details","rows":[["Open question","25 Nov"],["Apple Watch","28 nights"],["Sleep","40 min under usual"]]}
+    ],
+    "actions": [
+      {"label":"Close this question","href":"/patient/ask"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Apple Watch, 28 nights","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Thread options"},
+      {"label":"Remove"},
+      {"label":"Add"},
+      {"label":"Ask anything"},
+      {"label":"Back","href":"/patient/ask"}
+    ]
+  },
+  "lunch-in-quick-log": {
+    "key": "S0508",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Lunch in Quick log",
+    "subtitle": "Check the estimated values for your meal.",
+    "blocks": [
+      {"kind":"details","rows":[["Meal","Two rotis and dal"],["Energy","About 520 kcal"],["Protein","24 g"]]}
+    ],
+    "actions": [
+      {"label":"Entry ready","href":"/patient/ask?step=review-your-entry","alternate":true},
+      {"label":"Speak","href":"/patient/ask?step=listening-3"},
+      {"label":"Log anything"},
+      {"label":"Back to More ways to log","href":"/patient/log?step=choose-how-to-log"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Clarification needed","href":"/patient/log?step=which-tea-did-you-have","alternate":true},
+      {"label":"Run example","href":"/patient/ask?step=confirm-a-run","alternate":true},
+      {"label":"Log from the chat","href":"/patient/ask?step=workout-logged-in-chat","alternate":true},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Quick log","href":"/patient/log?step=your-log-today"},
+      {"label":"People","href":"/patient/family?step=family-2"},
+      {"label":"Ask Predict","href":"/patient/ask?step=ask-predict-2"}
+    ]
+  },
+  "review-your-entry": {
+    "key": "S0510",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Review your entry",
+    "subtitle": "Edit the meal or time before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Meal","Dal and roti"],["Time","1:20 pm"],["Energy","About 520 kcal"]]}
+    ],
+    "actions": [
+      {"label":"Save","href":"/patient/log?step=lunch-saved-2"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=type-an-entry"},
+      {"label":"Log from the chat","href":"/patient/ask?step=workout-logged-in-chat","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / Type","href":"/patient/log?step=type-an-entry"}
+    ]
+  },
+  "confirm-a-run": {
+    "key": "S0521",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Confirm a run",
+    "subtitle": "Review the distance and time before adding the run.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Distance","5 km"],["Duration","About 30 min"]]}
+    ],
+    "actions": [
+      {"label":"Confirm","href":"/patient/today?step=todays-log"},
+      {"label":"Speak","href":"/patient/ask?step=listening-3"},
+      {"label":"Confirm or edit"},
+      {"label":"Back to Quick log chat","href":"/patient/ask?step=lunch-in-quick-log"}
+    ],
+    "more": [
+      {"label":"Log from the chat","href":"/patient/ask?step=workout-logged-in-chat","alternate":true},
+      {"label":"Back to Quick log / Chat","href":"/patient/ask?step=lunch-in-quick-log"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "ask-predict-2": {
+    "key": "S0564",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Ask Predict",
+    "subtitle": "Review the question about last night’s sleep.",
+    "blocks": [
+      {"kind":"details","rows":[["Topic","Sleep and HRV"],["Sleep","40 min shorter than usual"]]}
+    ],
+    "actions": [
+      {"label":"Suggestions","href":"/patient/ask?step=suggested-questions"},
+      {"label":"Speak","href":"/patient/ask?step=listening-3"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Sources","href":"/patient/ask?step=answer-sources"},
+      {"label":"Ask anything"},
+      {"label":"Ask PREDICT"},
+      {"label":"Refusal","href":"/patient/ask?step=ask-your-doctor-about-dosing","alternate":true},
+      {"label":"Ask Predict","href":"/patient/ask","alternate":true},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Quick log","href":"/patient/log?step=your-log-today"},
+      {"label":"People","href":"/patient/family?step=family-2"},
+      {"label":"Ask Predict"}
+    ]
+  },
+  "suggested-questions": {
+    "key": "S0565",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Suggested questions",
+    "subtitle": "Choose a topic to start a conversation.",
+    "blocks": [
+      {"kind":"details","rows":[["Recovery","Sleep and HRV"],["Recent changes","This week"]]}
+    ],
+    "actions": [
+      {"label":"How is my recovery? From sleep and HRV.","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"What changed this week? Your trends.","href":"/patient/ask?step=why-was-my-sleep-short"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Ask Predict","href":"/patient/ask","alternate":true},
+      {"label":"How is my recovery?","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"What changed this week?","href":"/patient/ask?step=why-was-my-sleep-short"},
+      {"label":"Back to AI, voice, tablet / AI home","href":"/patient/ask?step=ask-predict-2"}
+    ]
+  },
+  "answer-sources": {
+    "key": "S0567",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Answer sources",
+    "subtitle": "Review which records were used for this answer.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","Last 14 nights"],["Source","Apple Watch"],["Report","Nov 2026"]]}
+    ],
+    "actions": [
+      {"label":"Sleep, last 14 nights Apple Watch","href":"/patient/devices?step=sleep"},
+      {"label":"Lab report Nov 2026","href":"/patient/twin?step=lab-reports"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Sources open","href":"/patient/ask?step=sources-for-this-answer","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to AI, voice, tablet / AI home","href":"/patient/ask?step=ask-predict-2"}
+    ]
+  },
+  "listening-3": {
+    "key": "S0568",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Listening",
+    "subtitle": "Describe what you ate or how you feel. Audio is simulated here.",
+    "blocks": [
+      {"kind":"details","rows":[["Input","Voice"]]}
+    ],
+    "actions": [
+      {"label":"Stop","href":"/patient/ask?step=ask-predict-2"}
+    ],
+    "more": [
+      {"label":"Voice page, listening","href":"/patient/ask?step=listening","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "ask-your-doctor-about-dosing": {
+    "key": "S0577",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Ask your doctor about dosing",
+    "subtitle": "Predict cannot recommend a medicine dose.",
+    "blocks": [
+      {"kind":"details","rows":[["Next step","Message your doctor"]]}
+    ],
+    "actions": [
+      {"label":"Message my doctor","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Back to AI home (Ask Predict chat)","href":"/patient/ask?step=ask-predict-2"}
+    ],
+    "more": [
+      {"label":"Refusal","href":"/patient/ask?step=a-question-for-your-doctor","alternate":true},
+      {"label":"Back to AI, voice, tablet / AI home","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "voice-activation": {
+    "key": "S0578",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Voice activation",
+    "subtitle": "Review when hands-free listening is allowed.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Hands-free or only on charger"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=voice-settings"},
+      {"label":"Hands-free"},
+      {"label":"Only on charger"}
+    ],
+    "more": [
+      {"label":"Voice in You, destination","href":"/patient/ask?step=voice-preferences","alternate":true},
+      {"label":"Back to AI, voice, tablet / Voice settings","href":"/patient/account?step=voice-settings"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "ask-predict-3": {
+    "key": "S0695",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Ask Predict",
+    "subtitle": "Choose how you want to start.",
+    "blocks": [
+      {"kind":"details","rows":[["Input","Chat or voice"],["Quick action","Log food"]]}
+    ],
+    "actions": [
+      {"label":"Conversations","href":"/patient/ask?step=conversations"},
+      {"label":"Chat","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Voice","href":"/patient/ask?step=listening-2"},
+      {"label":"Log your food","href":"/patient/log?step=log-a-meal"},
+      {"label":"Temporary chat"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Ask Predict","href":"/patient/ask","alternate":true}
+    ]
+  },
+  "conversations": {
+    "key": "S0697",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Conversations",
+    "subtitle": "Open a previous discussion.",
+    "blocks": [
+      {"kind":"details","rows":[["Topics","Vitamin D, sleep and cholesterol"]]}
+    ],
+    "actions": [
+      {"label":"New chat","href":"/patient/ask?step=ask-predict-3"},
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Voice","href":"/patient/ask?step=listening-3"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Vitamin D follow-up 7:30 pm","href":"/patient/ask?step=review-the-conversation"},
+      {"label":"Sleep & HRV check-in 7:30 pm","href":"/patient/ask?step=sources-for-this-answer"},
+      {"label":"Cholesterol panel review 7:30 pm","href":"/patient/ask?step=vitamin-d-in-your-report"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Search chats"},
+      {"label":"Back","href":"/patient/ask?step=ask-predict-3"}
+    ]
+  },
+  "review-the-conversation": {
+    "key": "S0698",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT AI",
+    "title": "Review the conversation",
+    "subtitle": "Read the message and the follow-up about your question.",
+    "blocks": [
+      {"kind":"details","rows":[["Topic","Blood sugar before breakfast"],["Follow-up","Check with the doctor"]]}
+    ],
+    "actions": [
+      {"label":"Conversations","href":"/patient/ask?step=past-conversations"},
+      {"label":"Chat","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Voice","href":"/patient/ask?step=listening-3"},
+      {"label":"Camera","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Speak","href":"/patient/ask?step=listening-3"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Thread options"},
+      {"label":"Message"},
+      {"label":"Back","href":"/patient/ask?step=conversations"},
+      {"label":"Answer","href":"/patient/ask?step=why-was-my-sleep-short","alternate":true}
+    ]
+  }
+}

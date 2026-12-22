@@ -1,0 +1,455 @@
+{
+  "index": {
+    "key": "S0364",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient overview",
+    "subtitle": "Review the shared visit page and pending report.",
+    "blocks": [
+      {"kind":"heading","text":"Patient overview"},
+      {"kind":"choices","text":"Patient overview","items":[{"label":"Plan","href":"/patients/plan"},{"label":"Data","href":"/patients/data"},{"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}]},
+      {"kind":"row","action":{"label":"Rohan K.","href":"/patients/overview?step=shared-visit-page"},"note":"Page shared for this visit","text":"RK"},
+      {"kind":"row","action":{"label":"Resting heart rate","href":"/patients/data?step=resting-heart-rate","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/data?step=resting-heart-rate"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},"note":"View an example reading","text":"Icon / pulse"},
+      {"kind":"details","rows":[["Patient","Rohan K."],["Lab","Apollo Diagnostics"],["Report","12 Nov · Waiting 13 days"]]}
+    ],
+    "actions": [
+      {"label":"Review the report","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Review movement visit","href":"/clinic"},
+      {"label":"After-visit note","href":"/patients/overview?step=after-visit-note"},
+      {"label":"More for Rohan K.","href":"/patients/overview?step=patient-options"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Overview"},
+      {"label":"Sleep 40 min under their usual 7 h 40 m","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Sleep 40 min under their usual 7 h 40 m"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"},
+      {"label":"Patient dashboard","href":"/patients/dashboard?step=patient-dashboard","alternate":true}
+    ]
+  },
+  "review-the-blood-report": {
+    "key": "S0365",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Review the blood report",
+    "subtitle": "Rohan K. · Apollo Diagnostics · 12 Nov 2026",
+    "blocks": [
+      {"kind":"details","rows":[["In the lab’s range","22 of 24 markers"],["LDL","102 mg/dL · Above range"],["Ferritin","Waiting for a unit"]]}
+    ],
+    "actions": [
+      {"label":"Scroll to review","href":"/patients/overview?step=review-the-blood-report-2","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report-2"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}],"alternate":true},
+      {"label":"Patient","href":"/patients"},
+      {"label":"LDL Above the lab’s range 102 mg/dL"},
+      {"label":"Ferritin Waiting, unit unclear 88"},
+      {"label":"All 24 markers HDL 54, triglycerides 118 and 19 more"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the…"},
+      {"label":"Original report PDF from the lab"},
+      {"label":"LDL Above the lab’s range 102 mg/dL · 2"},
+      {"label":"Ferritin Waiting, unit unclear 88 · 2"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the… · 2"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"}
+    ]
+  },
+  "review-the-blood-report-2": {
+    "key": "S0366",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Review the blood report",
+    "subtitle": "Rohan K. · Apollo Diagnostics · 12 Nov 2026",
+    "blocks": [
+      {"kind":"details","rows":[["In the lab’s range","22 of 24 markers"],["LDL","102 mg/dL · Above range"],["Ferritin","Waiting for a unit"]]}
+    ],
+    "actions": [
+      {"label":"Mark as reviewed","href":"/patients/overview?step=confirm-your-review","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=confirm-your-review"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Patient","href":"/patients"},
+      {"label":"LDL Above the lab’s range 102 mg/dL"},
+      {"label":"Ferritin Waiting, unit unclear 88"},
+      {"label":"All 24 markers HDL 54, triglycerides 118 and 19 more"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the…"},
+      {"label":"Original report PDF from the lab"},
+      {"label":"LDL Above the lab’s range 102 mg/dL · 2"},
+      {"label":"Ferritin Waiting, unit unclear 88 · 2"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the… · 2"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"}
+    ]
+  },
+  "report-reviewed": {
+    "key": "S0367",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Report reviewed",
+    "subtitle": "Check the note visible to Rohan and the outstanding exception.",
+    "blocks": [
+      {"kind":"details","rows":[["Reviewed","25 Nov"],["Report","12 Nov"],["Exception","Ferritin unit unclear"]]}
+    ],
+    "actions": [
+      {"label":"Next patient, Kabir M.","href":"/patients"},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ],
+    "more": [
+      {"label":"More for Rohan K.","href":"/patients/overview?step=patient-options"},
+      {"label":"12 Nov report Reviewed 25 Nov, except ferritin Edit note","href":"/patients/overview?step=after-visit-note"},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"}
+    ]
+  },
+  "after-visit-note": {
+    "key": "S0370",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "After-visit note",
+    "subtitle": "Review what Rohan will read before sending the note.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Video visit","3 Dec, 10:30 am"]]}
+    ],
+    "actions": [
+      {"label":"Send to Rohan","href":"/patients/overview?step=report-reviewed"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"What I want Rohan to read"},
+      {"label":"Retest Vitamin D in March"},
+      {"label":"None"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Save draft"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"}
+    ]
+  },
+  "no-clinic-role-yet": {
+    "key": "S0372",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "No clinic role yet",
+    "subtitle": "Ask your clinic administrator to add your work email, then sign in again.",
+    "blocks": [
+      {"kind":"details","rows":[["Sign-in","Complete"],["Clinic access","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Use another account","href":"/patients?step=clinician-sign-in"},
+      {"label":"I am a patient"}
+    ],
+    "more": []
+  },
+  "wearable-sharing-stopped": {
+    "key": "S0379",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Wearable sharing stopped",
+    "subtitle": "Past and new readings are hidden. Only the patient can restore access.",
+    "blocks": [
+      {"kind":"details","rows":[["Wearables","Hidden"],["Mood","Hidden"],["Still available","Visit pages, reviews and plans"]]}
+    ],
+    "actions": [
+      {"label":"Reports Newest 12 Nov","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Overview"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Data"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"}
+    ]
+  },
+  "review-not-saved": {
+    "key": "S0381",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Review not saved",
+    "subtitle": "The connection was lost. Retry when you are back online.",
+    "blocks": [
+      {"kind":"details","rows":[["Report","12 Nov 2026"],["Review","Kept here"],["Patient notification","Not sent"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patients/overview?step=report-reviewed"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"LDL Above the lab’s range 102 mg/dL"},
+      {"label":"Ferritin Waiting, unit unclear 88"},
+      {"label":"All 24 markers HDL 54, triglycerides 118 and 19 more"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the…"},
+      {"label":"Original report PDF from the lab"},
+      {"label":"LDL Above the lab’s range 102 mg/dL · 2"},
+      {"label":"Ferritin Waiting, unit unclear 88 · 2"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the… · 2"},
+      {"label":"Ask PREDICT"},
+      {"label":"Kept here until you send it"},
+      {"label":"Back","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Cancel","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  },
+  "confirm-your-review": {
+    "key": "S0383",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Confirm your review",
+    "subtitle": "Check the scope, exceptions and note before marking the report as read.",
+    "blocks": [
+      {"kind":"details","rows":[["Report","12 Nov 2026"],["Exception","Ferritin unit unclear"],["Note","Optional"]]}
+    ],
+    "actions": [
+      {"label":"Mark as reviewed","href":"/patients/overview?step=report-reviewed"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"LDL Above the lab’s range 102 mg/dL"},
+      {"label":"Ferritin Waiting, unit unclear 88"},
+      {"label":"All 24 markers HDL 54, triglycerides 118 and 19 more"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the…"},
+      {"label":"Original report PDF from the lab"},
+      {"label":"LDL Above the lab’s range 102 mg/dL · 2"},
+      {"label":"Ferritin Waiting, unit unclear 88 · 2"},
+      {"label":"Vitamin D 18 in Jun 2026. In the lab’s range 30 to 100, near the… · 2"},
+      {"label":"Review options already open"},
+      {"label":"Ask PREDICT"},
+      {"label":"All 24 markers"},
+      {"label":"Except ferritin"},
+      {"label":"Ask Dr. Mehta about LDL, Thu 3 Dec"},
+      {"label":"None"},
+      {"label":"Retest Vitamin D in March"},
+      {"label":"None · 2"},
+      {"label":"Note (optional)"},
+      {"label":"Back","href":"/patients/overview?step=review-the-blood-report-2","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report-2"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Cancel","href":"/patients/overview?step=review-the-blood-report-2","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report-2"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Review not saved","href":"/patients/overview?step=review-not-saved","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-not-saved"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}],"alternate":true}
+    ]
+  },
+  "patient-options": {
+    "key": "S0386",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient options",
+    "subtitle": "Review details, export a summary or manage clinic access.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Report","12 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Edit patient","href":"/patients/overview?step=edit-patient-details"},
+      {"label":"Resting heart rate Inside their usual so far 58 bpm","href":"/patients/data?step=resting-heart-rate","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/data?step=resting-heart-rate"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"}
+    ],
+    "more": [
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Share or export","href":"/patients/overview?step=share-or-export","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/overview?step=share-or-export"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Remove patient","href":"/patients/overview?step=remove-this-patient"},
+      {"label":"More for Rohan K."},
+      {"label":"Sleep 40 min under their usual 7 h 40 m","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Sleep 40 min under their usual 7 h 40 m"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"},
+      {"label":"Cancel","href":"/patients/overview"}
+    ]
+  },
+  "edit-patient-details": {
+    "key": "S0387",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Edit patient details",
+    "subtitle": "Clinic notes stay with your clinic. The patient controls their phone number.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Editable","Name and clinic notes"]]}
+    ],
+    "actions": [
+      {"label":"Save changes","href":"/patients/overview?step=patient-details-saved"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Name"},
+      {"label":"Notes"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview?step=patient-options"},
+      {"label":"Edit patient","href":"/patients/dashboard?step=edit-the-patient-record","alternate":true}
+    ]
+  },
+  "patient-details-saved": {
+    "key": "S0388",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient details saved",
+    "subtitle": "Review the updated patient profile.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Changes","Saved"]]}
+    ],
+    "actions": [
+      {"label":"Review the report","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"More for Rohan K.","href":"/patients/overview?step=patient-options"},
+      {"label":"Resting heart rate Inside their usual so far 58 bpm","href":"/patients/data?step=resting-heart-rate","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/data?step=resting-heart-rate"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"}
+    ],
+    "more": [
+      {"label":"Data","href":"/patients/data"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Sleep 40 min under their usual 7 h 40 m","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Sleep 40 min under their usual 7 h 40 m"},{"set":"Result","value":"Review this patient’s sleep record and its source."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"}
+    ]
+  },
+  "remove-this-patient": {
+    "key": "S0389",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Remove this patient?",
+    "subtitle": "Removing Rohan ends the clinic’s access immediately.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Existing plans","Kept with the clinician’s name"]]}
+    ],
+    "actions": [
+      {"label":"Cancel","href":"/patients/overview"},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ],
+    "more": [
+      {"label":"More","href":"/patients/overview?step=patient-options"},
+      {"label":"Resting heart rate Inside their usual so far 58 bpm","href":"/patients/data?step=resting-heart-rate","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/data?step=resting-heart-rate"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Review the report","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Remove","href":"/patients?step=patient-removed"},
+      {"label":"Sleep 40 min under their usual 7 h 40 m","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Sleep 40 min under their usual 7 h 40 m"},{"set":"Result","value":"Review this patient’s sleep record and its source."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview?step=patient-options"},
+      {"label":"Remove patient","href":"/patients/dashboard?step=remove-this-patient","alternate":true}
+    ]
+  },
+  "share-or-export": {
+    "key": "S0391",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Share or export",
+    "subtitle": "Choose a destination for this patient’s wearable summary.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Period","Last 14 days"],["Options","PDF, patient or records"]]}
+    ],
+    "actions": [
+      {"label":"Export PDF","href":"/patients/overview?step=export-results","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/overview?step=export-results"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ],
+    "more": [
+      {"label":"More","href":"/patients/overview?step=patient-options"},
+      {"label":"Page for your visit Shared by Rohan","href":"/patients/overview?step=shared-visit-page"},
+      {"label":"Resting heart rate Inside their usual so far 58 bpm","href":"/patients/data?step=resting-heart-rate","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/data?step=resting-heart-rate"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Review the report","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Share with patient","href":"/patients/overview?step=export-results","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/overview?step=export-results"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Send to records","href":"/patients/overview?step=export-results","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/overview?step=export-results"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Sleep 40 min under their usual 7 h 40 m","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Sleep 40 min under their usual 7 h 40 m"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview?step=patient-options"},
+      {"label":"Close","href":"/patients/overview?step=patient-options"},
+      {"label":"Share or export","href":"/patients/dashboard?step=share-or-export","alternate":true}
+    ]
+  },
+  "export-results": {
+    "key": "S0392",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Export results",
+    "subtitle": "These are separate example outcomes. Only the selected action applies to this walkthrough.",
+    "blocks": [
+      {"kind":"details","rows":[["If you chose PDF","Example saved"],["If you shared","Visible to Rohan"],["If you chose records","Not sent"]]}
+    ],
+    "actions": [
+      {"label":"Send to records Not sent, retry","href":"/patients/overview?step=share-or-export","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/overview?step=share-or-export"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ],
+    "more": [
+      {"label":"More","href":"/patients/overview?step=patient-options"},
+      {"label":"Page for your visit Shared by Rohan","href":"/patients/overview?step=shared-visit-page"},
+      {"label":"Resting heart rate Inside their usual so far 58 bpm","href":"/patients/data?step=resting-heart-rate","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/data?step=resting-heart-rate"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Review the report","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Sleep 40 min under their usual 7 h 40 m","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Sleep 40 min under their usual 7 h 40 m"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"},
+      {"label":"Close","href":"/patients/overview"}
+    ]
+  },
+  "shared-visit-page": {
+    "key": "S0394",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Shared visit page",
+    "subtitle": "Review the patient’s own summary before the appointment.",
+    "blocks": [
+      {"kind":"details","rows":[["Shared by","Rohan K."],["Visit","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Message Rohan","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Draft after-visit note","href":"/patients/overview?step=after-visit-note"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"}
+    ]
+  }
+}

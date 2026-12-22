@@ -1,0 +1,97 @@
+{
+  "index": {
+    "key": "S0375",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Invite a patient",
+    "subtitle": "Ask before sending an invitation by WhatsApp.",
+    "blocks": [
+      {"kind":"details","rows":[["Details","Name, phone and birth date"],["WhatsApp","Permission required"]]}
+    ],
+    "actions": [
+      {"label":"Make invite","href":"/patients/invite?step=invitation-ready"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Name"},
+      {"label":"Phone"},
+      {"label":"Birth date"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"They said yes to a WhatsApp message Ask first. Off means QR or c…"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"},
+      {"label":"Check the number","href":"/patients/invite?step=check-the-phone-number","alternate":true},
+      {"label":"Add patient","href":"/patients/dashboard?step=add-a-patient","alternate":true}
+    ]
+  },
+  "invitation-ready": {
+    "key": "S0376",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Invitation ready",
+    "subtitle": "The invitation was sent with permission. The patient chooses what to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Neha R."],["Date","25 Nov"],["WhatsApp","Sent"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patients/invite?step=waiting-for-agreement"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Send again"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"}
+    ]
+  },
+  "waiting-for-agreement": {
+    "key": "S0377",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Waiting for agreement",
+    "subtitle": "The patient has not granted access to their record.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Neha R."],["Invited","25 Nov"],["Shared information","None"]]}
+    ],
+    "actions": [
+      {"label":"Send invite again","href":"/patients/invite?step=invitation-ready"},
+      {"label":"Cancel invite","href":"/patients"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"}
+    ]
+  },
+  "check-the-phone-number": {
+    "key": "S0378",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Check the phone number",
+    "subtitle": "Review the patient’s contact details before making the invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Invitation","Not ready"],["Check","Phone number"]]}
+    ],
+    "actions": [
+      {"label":"Make invite","href":"/patients/invite?step=invitation-ready"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Name"},
+      {"label":"Phone"},
+      {"label":"Birth date"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/invite"}
+    ]
+  }
+}

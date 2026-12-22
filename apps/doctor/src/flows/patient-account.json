@@ -1,0 +1,1789 @@
+{
+  "index": {
+    "key": "S0254",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Your care team",
+    "subtitle": "Choose a doctor to message or review upcoming bookings.",
+    "blocks": [
+      {"kind":"details","rows":[["Dr. Mehta","Physician"],["Dr. Rao","Nutrition"],["Upcoming bookings","2"]]}
+    ],
+    "actions": [
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit"},
+      {"label":"Blood test Book","href":"/patient/account?step=book-a-blood-test"},
+      {"label":"My bookings 2 coming up","href":"/patient/account?step=my-bookings"},
+      {"label":"Message a doctor","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Movement visit","href":"/patient/sharing"}
+    ],
+    "more": [
+      {"label":"M Dr. Mehta Physician, Mehta Health Reg. no. 000000 Read your 12…","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"R Dr. Rao Nutrition, Mehta Health"},
+      {"label":"Back","href":"/patient/today?step=explore-predict"},
+      {"label":"No doctor yet","href":"/patient/account?step=choose-a-doctor","alternate":true},
+      {"label":"Care team","href":"/patient/account?step=care-team","alternate":true}
+    ]
+  },
+  "book-a-visit": {
+    "key": "S0255",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Book a visit",
+    "subtitle": "Review your clinician and the appointment time before payment.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Dr. Mehta"],["Clinic","Mehta Health"]]}
+    ],
+    "actions": [
+      {"label":"Pay Rs 000","href":"/patient/account?step=visit-payment"},
+      {"label":"Blood test Book","href":"/patient/account?step=book-a-blood-test"},
+      {"label":"My bookings 2 coming up","href":"/patient/account?step=my-bookings"},
+      {"label":"Change","href":"/patient/account"},
+      {"label":"R Dr. Rao Nutrition, Mehta Health"}
+    ],
+    "more": [
+      {"label":"M Dr. Mehta Physician, Mehta Health Reg. no. 000000 Read your 12…","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Book a visit"},
+      {"label":"What the visit is about"},
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Close","href":"/patient/account"},
+      {"label":"No free times","href":"/patient/account?step=no-times-available","alternate":true},
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit-2","alternate":true}
+    ]
+  },
+  "visit-payment": {
+    "key": "S0256",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Visit payment",
+    "subtitle": "Choose a payment method. This preview does not take a payment.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","Dr. Mehta"],["Payments","Razorpay"],["Options","UPI or card"]]}
+    ],
+    "actions": [
+      {"label":"Pay Rs 000","href":"/patient/account?step=checking-your-payment"},
+      {"label":"UPI Choose"},
+      {"label":"Card Choose"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=book-a-visit"}
+    ]
+  },
+  "your-visit-is-booked": {
+    "key": "S0257",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Your visit is booked",
+    "subtitle": "Prepare your questions or add the visit to your calendar.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Dr. Mehta"],["Date","Thu 3 Dec"],["Time","10:30 am"],["Format","Video"]]}
+    ],
+    "actions": [
+      {"label":"Prepare for the visit","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Move this visit","href":"/patient/account?step=move-your-visit"},
+      {"label":"Cancel visit","href":"/patient/account?step=cancel-the-video-visit"},
+      {"label":"Add to calendar"},
+      {"label":"Join on the day Not yet"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Done","href":"/patient/account?step=my-bookings"},
+      {"label":"Booking confirmed","href":"/patient/account?step=your-booking-is-confirmed","alternate":true}
+    ]
+  },
+  "prepare-for-your-visit": {
+    "key": "S0258",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Prepare for your visit",
+    "subtitle": "Review your report, questions and medicines before sharing.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Dr. Mehta"],["Visit","Thu 3 Dec"],["Report","12 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Share with Dr. Mehta","href":"/patient/account?step=visit-page-shared"},
+      {"label":"Edit what changed"},
+      {"label":"Edit next step"},
+      {"label":"Edit questions"},
+      {"label":"Add"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=your-visit-is-booked"}
+    ]
+  },
+  "visit-page-shared": {
+    "key": "S0259",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Visit page shared",
+    "subtitle": "You can check when your doctor opens the page.",
+    "blocks": [
+      {"kind":"details","rows":[["Shared with","Dr. Mehta"],["Visit","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/account?step=my-bookings"},
+      {"label":"Stop sharing","href":"/patient/account?step=prepare-for-your-visit"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=my-bookings"}
+    ]
+  },
+  "after-your-visit": {
+    "key": "S0260",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "After your visit",
+    "subtitle": "Review your doctor’s note or send a follow-up question.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Dr. Mehta"],["Visit","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Book with Dr. Mehta","href":"/patient/account?step=book-a-visit"},
+      {"label":"Message Dr. Mehta","href":"/patient/ask?step=allow-care-team-messages"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"}
+    ]
+  },
+  "choose-a-doctor": {
+    "key": "S0261",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Choose a doctor",
+    "subtitle": "Your care team is empty. Choose a doctor or enter a clinic code.",
+    "blocks": [
+      {"kind":"details","rows":[["Dr. Mehta","Physician"],["Dr. Rao","Nutrition"]]}
+    ],
+    "actions": [
+      {"label":"Type a clinic code","href":"/patient/account?step=your-clinic-invitation"},
+      {"label":"M Dr. Mehta Physician, Mehta Health Reg. no. 000000","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"R Dr. Rao Nutrition, Mehta Health"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"}
+    ]
+  },
+  "youre-offline": {
+    "key": "S0262",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "You’re offline",
+    "subtitle": "Your question stays in the message field. You can still read earlier chats.",
+    "blocks": [
+      {"kind":"details","rows":[["Message","Not sent"],["Available","Past chats"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/account?step=message-your-doctor"},
+      {"label":"Past chats","href":"/patient/ask?step=past-conversations"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Thread options"},
+      {"label":"Add"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Ask anything"},
+      {"label":"Back to Care team","href":"/patient/account"}
+    ]
+  },
+  "message-your-doctor": {
+    "key": "S0263",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Message your doctor",
+    "subtitle": "Read your conversation or prepare a follow-up.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Dr. Mehta"],["Conversation","Visit scheduling"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Message not sent","href":"/patient/account?step=message-not-sent","alternate":true},
+      {"label":"Offline conversation","href":"/patient/account?step=youre-offline","alternate":true}
+    ]
+  },
+  "message-not-sent": {
+    "key": "S0264",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Message not sent",
+    "subtitle": "Retry after your connection returns.",
+    "blocks": [
+      {"kind":"details","rows":[["To","Dr. Mehta"],["Connection","Offline"],["Delivery","Not sent"]]}
+    ],
+    "actions": [
+      {"label":"Not sent. No connection. Tap to try again.","href":"/patient/account?step=message-your-doctor"},
+      {"label":"Speak","href":"/patient/ask?step=listening-2"},
+      {"label":"Thread options"},
+      {"label":"Add"},
+      {"label":"Ask anything"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=message-your-doctor"}
+    ]
+  },
+  "no-times-available": {
+    "key": "S0265",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "No times available",
+    "subtitle": "Choose the next available time or check another day.",
+    "blocks": [
+      {"kind":"details","rows":[["Requested","Sun 6 Dec"],["Next opening","Mon 7 Dec, 10:30 am"]]}
+    ],
+    "actions": [
+      {"label":"Use Mon, 7 Dec","href":"/patient/account?step=book-a-visit"},
+      {"label":"Blood test Book","href":"/patient/account?step=book-a-blood-test"},
+      {"label":"My bookings 2 coming up","href":"/patient/account?step=my-bookings"},
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit"},
+      {"label":"Pick another day","href":"/patient/account?step=book-a-visit"}
+    ],
+    "more": [
+      {"label":"M Dr. Mehta Physician, Mehta Health Reg. no. 000000 Read your 12…","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"R Dr. Rao Nutrition, Mehta Health"},
+      {"label":"Doctor"},
+      {"label":"Day: Sun, 6 Dec"},
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Close","href":"/patient/account"}
+    ]
+  },
+  "checking-your-payment": {
+    "key": "S0266",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Checking your payment",
+    "subtitle": "Return from Razorpay to check the status of this payment.",
+    "blocks": [
+      {"kind":"details","rows":[["Payment","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Check again","href":"/patient/account?step=payment-status-pending"},
+      {"label":"Back to payment","href":"/patient/account?step=visit-payment"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Booking confirmed","href":"/patient/account?step=your-visit-is-booked","alternate":true},
+      {"label":"Payment failed","href":"/patient/account?step=payment-failed","alternate":true}
+    ]
+  },
+  "payment-failed": {
+    "key": "S0267",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Payment failed",
+    "subtitle": "No payment was recorded. Check availability before trying again.",
+    "blocks": [
+      {"kind":"details","rows":[["Payment","Unpaid"],["Offered time","Not held"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/account?step=visit-payment"},
+      {"label":"Choose another time","href":"/patient/account?step=book-a-visit"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"}
+    ]
+  },
+  "payment-status-pending": {
+    "key": "S0268",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Payment status pending",
+    "subtitle": "If you already paid, check again shortly.",
+    "blocks": [
+      {"kind":"details","rows":[["Recorded payment","None yet"]]}
+    ],
+    "actions": [
+      {"label":"Back to the visit","href":"/patient/account?step=book-a-visit"},
+      {"label":"Check again","href":"/patient/account?step=checking-your-payment"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"}
+    ]
+  },
+  "sharing-with-your-clinic": {
+    "key": "S0269",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Sharing with your clinic",
+    "subtitle": "Choose the categories of information the clinic can see.",
+    "blocks": [
+      {"kind":"heading","text":"Mehta Health"},
+      {"kind":"heading","text":"Switch each category on or off. Pages shared for visits and completed reviews stay available."},
+      {"kind":"permission","action":{"label":"Blood reports","effects":[{"set":"show_reports","value":["NOT",{"ref":"show_reports"}]},{"set":"hide_reports","value":["NOT",{"ref":"hide_reports"}]}]},"text":"Shared"},
+      {"kind":"permission","action":{"label":"Wearable data","effects":[{"set":"show_wearables","value":["NOT",{"ref":"show_wearables"}]},{"set":"hide_wearables","value":["NOT",{"ref":"hide_wearables"}]}]},"text":"Shared"},
+      {"kind":"permission","action":{"label":"Medicines","effects":[{"set":"show_medicines","value":["NOT",{"ref":"show_medicines"}]},{"set":"hide_medicines","value":["NOT",{"ref":"hide_medicines"}]}]},"text":"Shared"},
+      {"kind":"permission","action":{"label":"Food","effects":[{"set":"show_food","value":["NOT",{"ref":"show_food"}]},{"set":"hide_food","value":["NOT",{"ref":"hide_food"}]}]},"text":"Shared"},
+      {"kind":"permission","action":{"label":"Exercise","effects":[{"set":"show_exercise","value":["NOT",{"ref":"show_exercise"}]},{"set":"hide_exercise","value":["NOT",{"ref":"hide_exercise"}]}]},"text":"Shared"},
+      {"kind":"permission","action":{"label":"Mood","effects":[{"set":"show_mood","value":["NOT",{"ref":"show_mood"}]},{"set":"hide_mood","value":["NOT",{"ref":"hide_mood"}]}]},"text":"Private"},
+      {"kind":"permission","action":{"label":"Messages","effects":[{"set":"show_messages","value":["NOT",{"ref":"show_messages"}]},{"set":"hide_messages","value":["NOT",{"ref":"hide_messages"}]}]},"text":"Shared"}
+    ],
+    "actions": [
+      {"label":"Care team","href":"/patient/account"},
+      {"label":"Back","href":"/patient/account?step=your-consent"},
+      {"label":"Disconnect from this clinic","href":"/patient/account?step=choose-a-doctor","effects":[{"set":"show_reports","value":false},{"set":"hide_reports","value":true},{"set":"show_wearables","value":false},{"set":"hide_wearables","value":true},{"set":"show_medicines","value":false},{"set":"hide_medicines","value":true},{"set":"show_food","value":false},{"set":"hide_food","value":true},{"set":"show_exercise","value":false},{"set":"hide_exercise","value":true},{"set":"show_mood","value":false},{"set":"hide_mood","value":true},{"set":"show_messages","value":false},{"set":"hide_messages","value":true},{"go":"/patient/account?step=choose-a-doctor"}]}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-clinic-invitation": {
+    "key": "S0270",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Your clinic invitation",
+    "subtitle": "Scan the invitation or enter the clinic code, then choose what to share.",
+    "blocks": [
+      {"kind":"details","rows":[["From","Mehta Health"],["Invitation","QR or clinic code"]]}
+    ],
+    "actions": [
+      {"label":"Connect","href":"/patient/account?step=sharing-with-your-clinic"},
+      {"label":"Type a movement clinic code","href":"/patient/sharing"},
+      {"label":"Invite code: 000 000"},
+      {"label":"Blood reports"},
+      {"label":"Wearable data"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Medicines"},
+      {"label":"Food"},
+      {"label":"Exercise"},
+      {"label":"Mood"},
+      {"label":"Messages"},
+      {"label":"Back","href":"/patient/account?step=choose-a-doctor"}
+    ]
+  },
+  "book-a-blood-test": {
+    "key": "S0271",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Book a blood test",
+    "subtitle": "Choose where the sample should be collected.",
+    "blocks": [
+      {"kind":"details","rows":[["Blood panel","24 markers"],["Price","Rs 2,499"],["Service","Home collection"]]}
+    ],
+    "actions": [
+      {"label":"Choose an address","href":"/patient/account?step=collection-address"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Book a blood test","href":"/patient/account?step=book-a-blood-test-2","alternate":true}
+    ]
+  },
+  "collection-address": {
+    "key": "S0272",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Collection address",
+    "subtitle": "Your care team can see the address you provide.",
+    "blocks": [
+      {"kind":"details","rows":[["Building","House or flat"],["Location","Area or locality"]]}
+    ],
+    "actions": [
+      {"label":"Choose a time","href":"/patient/account?step=home-collection"},
+      {"label":"House or flat, and building"},
+      {"label":"Area or locality"},
+      {"label":"City"},
+      {"label":"PIN code"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=book-a-blood-test"}
+    ]
+  },
+  "home-collection": {
+    "key": "S0273",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Home collection",
+    "subtitle": "The clinic needs to confirm the collection time.",
+    "blocks": [
+      {"kind":"details","rows":[["Requested day","Thu 26 Nov"],["Window","7:00 to 9:00 am"],["Status","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Pay Rs 2,499","href":"/patient/account?step=home-collection-2"},
+      {"label":"Day: Thu, 26 Nov"},
+      {"label":"Time: 7:00 to 9:00 am"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=collection-address"},
+      {"label":"Pay for a blood test","href":"/patient/account?step=review-payment","alternate":true}
+    ]
+  },
+  "home-collection-2": {
+    "key": "S0274",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Home collection",
+    "subtitle": "The clinic needs to confirm the collection time.",
+    "blocks": [
+      {"kind":"details","rows":[["Requested day","Thu 26 Nov"],["Window","7:00 to 9:00 am"],["Status","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"My bookings","href":"/patient/account?step=my-bookings"},
+      {"label":"Change time or address","href":"/patient/account?step=collection-address"},
+      {"label":"Cancel order"},
+      {"label":"Done","href":"/patient/account"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Notification: blood draw tomorrow","href":"/patient/account?step=blood-draw-tomorrow","alternate":true}
+    ]
+  },
+  "my-bookings": {
+    "key": "S0275",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "My bookings",
+    "subtitle": "Your home collection and video visit have separate booking details.",
+    "blocks": [
+      {"kind":"details","rows":[["Home collection","26 Nov · Awaiting confirmation"],["Video visit","3 Dec · Booked"]]}
+    ],
+    "actions": [
+      {"label":"Prepare visit","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Move collection","href":"/patient/account?step=home-collection"},
+      {"label":"Prepare collection","href":"/patient/account?step=home-collection-2"},
+      {"label":"Move visit","href":"/patient/account?step=move-your-visit"},
+      {"label":"Cancel visit","href":"/patient/account?step=cancel-the-video-visit"}
+    ],
+    "more": [
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Movement appointment","href":"/patient/sharing"},
+      {"label":"Cancel collection"},
+      {"label":"Back","href":"/patient/account"},
+      {"label":"Visit completed","href":"/patient/account?step=after-your-visit","alternate":true}
+    ]
+  },
+  "move-your-visit": {
+    "key": "S0276",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Move your visit",
+    "subtitle": "Your clinician and visit type stay the same.",
+    "blocks": [
+      {"kind":"details","rows":[["New date","Fri 4 Dec"],["Morning","10:30 or 11:00 am"],["Afternoon","4:15 pm"]]}
+    ],
+    "actions": [
+      {"label":"Move to Fri, 4 Dec","href":"/patient/account?step=my-bookings"},
+      {"label":"Move collection","href":"/patient/account?step=home-collection"},
+      {"label":"Prepare collection","href":"/patient/account?step=home-collection-2"},
+      {"label":"Prepare visit","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Cancel visit","href":"/patient/account?step=cancel-the-video-visit"}
+    ],
+    "more": [
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Cancel collection"},
+      {"label":"Move visit"},
+      {"label":"Day: Fri, 4 Dec"},
+      {"label":"10:30 am"},
+      {"label":"11:00 am"},
+      {"label":"4:15 pm"},
+      {"label":"Back","href":"/patient/account?step=my-bookings"},
+      {"label":"Close","href":"/patient/account?step=my-bookings"}
+    ]
+  },
+  "cancel-the-video-visit": {
+    "key": "S0277",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Cancel the video visit?",
+    "subtitle": "You can move your appointment to another time.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","Dr. Mehta"],["Date","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Move to another time","href":"/patient/account?step=move-your-visit"},
+      {"label":"Move collection","href":"/patient/account?step=home-collection"},
+      {"label":"Prepare collection","href":"/patient/account?step=home-collection-2"},
+      {"label":"Move visit","href":"/patient/account?step=move-your-visit"},
+      {"label":"Prepare visit","href":"/patient/account?step=prepare-for-your-visit"}
+    ],
+    "more": [
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit"},
+      {"label":"Cancel, move it later","href":"/patient/account?step=visit-cancelled"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Cancel collection"},
+      {"label":"Cancel visit"},
+      {"label":"Back","href":"/patient/account?step=my-bookings"},
+      {"label":"Close","href":"/patient/account?step=my-bookings"}
+    ]
+  },
+  "visit-cancelled": {
+    "key": "S0278",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Visit cancelled",
+    "subtitle": "You can move the appointment to a new time.",
+    "blocks": [
+      {"kind":"details","rows":[["Video visit","Cancelled"],["Home collection","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Move it","href":"/patient/account?step=move-your-visit"},
+      {"label":"Move collection","href":"/patient/account?step=home-collection"},
+      {"label":"Prepare collection","href":"/patient/account?step=home-collection-2"},
+      {"label":"Move visit","href":"/patient/account?step=move-your-visit"},
+      {"label":"Cancel collection"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account"}
+    ]
+  },
+  "what-stays-on-file": {
+    "key": "S0279",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "What stays on file",
+    "subtitle": "Review what the app erases and what the clinic retains.",
+    "blocks": [
+      {"kind":"details","rows":[["App records","Erased after 30 days"],["Clinic records","Retained"],["Consent history","Retained"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=delete-your-account"},
+      {"label":"Back · 2","href":"/patient/account?step=delete-your-account"},
+      {"label":"Back to account deletion","href":"/patient/account?step=delete-your-account"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "parent-or-guardian": {
+    "key": "S0280",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Parent or guardian",
+    "subtitle": "An adult with their own Predict account needs to agree.",
+    "blocks": [
+      {"kind":"details","rows":[["Agreement","Not received"]]}
+    ],
+    "actions": [
+      {"label":"Ask an adult in Family","href":"/patient/family?step=guardian-request"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Family / Proxy","href":"/patient/account?step=acting-for-mum","alternate":true}
+    ]
+  },
+  "who-receives-your-data": {
+    "key": "S0281",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Who receives your data",
+    "subtitle": "Review the information needed for a blood test.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Lab to be confirmed"],["Included","Test order and sample"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=who-receives-your-data-2"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "you": {
+    "key": "S0282",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "You",
+    "subtitle": "Manage sharing, devices, reminders and your personal data.",
+    "blocks": [
+      {"kind":"details","rows":[["Devices","3 connected"],["Access history","Last 7 days"],["Data","Consent and download"]]}
+    ],
+    "actions": [
+      {"label":"Consent","href":"/patient/account?step=your-consent"},
+      {"label":"Choose an address","href":"/patient/account?step=collection-address"},
+      {"label":"M Dr. Mehta, Mehta Health Opened your 12 Nov report, 25 Nov","href":"/patient/account?step=recent-access"},
+      {"label":"Last 7 days 2 opened","href":"/patient/account?step=recent-access"},
+      {"label":"Family sharing","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Download your data","href":"/patient/account?step=download-your-data"},
+      {"label":"Delete account","href":"/patient/account?step=delete-your-account"},
+      {"label":"Devices 3 connected","href":"/patient/account?step=connected-devices"},
+      {"label":"Reminders and alerts","href":"/patient/account?step=reminders-and-alerts"},
+      {"label":"Voice","href":"/patient/ask?step=voice-preferences"},
+      {"label":"Help","href":"/patient/account?step=help"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Who receives your data","href":"/patient/account?step=who-receives-your-data-2"},
+      {"label":"Parent or guardian","href":"/patient/account?step=parent-or-guardian"},
+      {"label":"Back","href":"/patient/today"},
+      {"label":"Alternate voice settings","href":"/patient/account?step=voice-preferences","alternate":true},
+      {"label":"You","href":"/patient/account?step=you-2","alternate":true}
+    ]
+  },
+  "delete-your-account": {
+    "key": "S0283",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Delete your account?",
+    "subtitle": "Download a copy first if you want to keep your information.",
+    "blocks": [
+      {"kind":"details","rows":[["Sign-out","Every device"],["App data","Deleted after 30 days"],["Clinic records","Retained"]]}
+    ],
+    "actions": [
+      {"label":"What is erased and kept","href":"/patient/account?step=what-stays-on-file"},
+      {"label":"Delete account","href":"/patient/account?step=deletion-scheduled"},
+      {"label":"Keep my account","href":"/patient/account?step=you"},
+      {"label":"Type delete my account to confirm"},
+      {"label":"Your password, if you have one"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Delete now instead"},
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Confirmation did not match","href":"/patient/account?step=check-your-confirmation","alternate":true},
+      {"label":"No answer","href":"/patient/account?step=deletion-status-unknown","alternate":true},
+      {"label":"Open bookings","href":"/patient/account?step=two-bookings-are-still-open","alternate":true},
+      {"label":"Delete account","href":"/patient/account?step=delete-your-account-2","alternate":true}
+    ]
+  },
+  "deletion-scheduled": {
+    "key": "S0284",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Deletion scheduled",
+    "subtitle": "You are signed out on all devices.",
+    "blocks": [
+      {"kind":"details","rows":[["Deletion date","25 Dec"],["Sharing","Stopped"],["Device sync","Stopped"]]}
+    ],
+    "actions": [
+      {"label":"Sign in","href":"/patient/access"},
+      {"label":"Done","href":"/patient/access"},
+      {"label":"Back to You","href":"/patient/account?step=you"}
+    ],
+    "more": []
+  },
+  "keep-your-account": {
+    "key": "S0285",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Keep your account?",
+    "subtitle": "Sign in before the deletion date to keep your account.",
+    "blocks": [
+      {"kind":"details","rows":[["Scheduled deletion","25 Dec"],["If you keep it","Sharing and sync resume"]]}
+    ],
+    "actions": [
+      {"label":"Keep my account","href":"/patient/account?step=account-kept"},
+      {"label":"Let it delete","href":"/patient/account?step=deletion-scheduled"},
+      {"label":"Delete now instead","href":"/patient/account?step=delete-your-account"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": []
+  },
+  "account-kept": {
+    "key": "S0286",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Account kept",
+    "subtitle": "Account deletion was cancelled.",
+    "blocks": [
+      {"kind":"details","rows":[["Sharing","Resumed"],["Device sync","Resumed"]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Blood test Book","href":"/patient/account?step=book-a-blood-test"},
+      {"label":"My bookings 2 coming up","href":"/patient/account?step=my-bookings"},
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit"},
+      {"label":"R Dr. Rao Nutrition, Mehta Health"}
+    ],
+    "more": [
+      {"label":"M Dr. Mehta Physician, Mehta Health Reg. no. 000000 Read your 12…","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"}
+    ]
+  },
+  "check-your-confirmation": {
+    "key": "S0287",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Check your confirmation",
+    "subtitle": "Review the confirmation text before requesting deletion.",
+    "blocks": [
+      {"kind":"details","rows":[["Deletion","Not confirmed"],["Account","Still available"]]}
+    ],
+    "actions": [
+      {"label":"Keep my account","href":"/patient/account?step=you"},
+      {"label":"Delete account","href":"/patient/account?step=delete-your-account"},
+      {"label":"Type delete my account to confirm"},
+      {"label":"Your password, if you have one"},
+      {"label":"Delete now instead"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"}
+    ]
+  },
+  "deletion-status-unknown": {
+    "key": "S0288",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Deletion status unknown",
+    "subtitle": "The server did not return an answer to your request.",
+    "blocks": [
+      {"kind":"details","rows":[["Request","No response"],["Status","Unconfirmed"]]}
+    ],
+    "actions": [
+      {"label":"Sign in","href":"/patient/access"},
+      {"label":"Remove data from this phone","href":"/patient/account?step=remove-data-from-this-phone"},
+      {"label":"Back to You","href":"/patient/account?step=you"}
+    ],
+    "more": []
+  },
+  "remove-data-from-this-phone": {
+    "key": "S0289",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Remove data from this phone?",
+    "subtitle": "Unsynced entries would be lost. This action only clears this phone.",
+    "blocks": [
+      {"kind":"details","rows":[["Local copies","Photos, readings and voice notes"],["Account","Unchanged by this action"]]}
+    ],
+    "actions": [
+      {"label":"Keep it","href":"/patient/account?step=deletion-status-unknown"},
+      {"label":"Remove data","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=deletion-status-unknown"}
+    ]
+  },
+  "two-bookings-are-still-open": {
+    "key": "S0290",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Two bookings are still open",
+    "subtitle": "Deleting the account would cancel both bookings.",
+    "blocks": [
+      {"kind":"details","rows":[["Collection","Thu 26 Nov"],["Visit","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Keep my account","href":"/patient/account?step=you"},
+      {"label":"Delete and cancel both","href":"/patient/account?step=deletion-scheduled"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=delete-your-account"}
+    ]
+  },
+  "who-receives-your-data-2": {
+    "key": "S0291",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Who receives your data",
+    "subtitle": "Review what each company receives and why.",
+    "blocks": [
+      {"kind":"details","rows":[["Information","Data shared"],["Purpose","How it is used"],["Location","Where it is processed"]]}
+    ],
+    "actions": [
+      {"label":"Scroll","href":"/patient/account?step=who-receives-your-data-3","alternate":true}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=your-consent"}
+    ]
+  },
+  "who-receives-your-data-3": {
+    "key": "S0292",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Who receives your data",
+    "subtitle": "Review what each company receives and why.",
+    "blocks": [
+      {"kind":"details","rows":[["Information","Data shared"],["Purpose","How it is used"],["Location","Where it is processed"]]}
+    ],
+    "actions": [
+      {"label":"End of list","href":"/patient/account?step=who-receives-your-data","alternate":true}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=who-receives-your-data-2"}
+    ]
+  },
+  "connected-devices": {
+    "key": "S0293",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Connected devices",
+    "subtitle": "Check each device’s most recent sync.",
+    "blocks": [
+      {"kind":"details","rows":[["Apple Watch","Synced today"],["Garmin Forerunner","Synced today"],["Home scale","No update since Monday"]]}
+    ],
+    "actions": [
+      {"label":"Home scale Nothing since Monday","href":"/patient/account?step=check-your-home-scale"},
+      {"label":"Add a device","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Apple Watch Synced today"},
+      {"label":"Garmin Forerunner Synced today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Connected sources","href":"/patient/account?step=connected-sources","alternate":true},
+      {"label":"Devices","href":"/patient/account?step=devices","alternate":true}
+    ]
+  },
+  "check-your-home-scale": {
+    "key": "S0294",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Check your home scale",
+    "subtitle": "Open Predict near your scale before trying to sync.",
+    "blocks": [
+      {"kind":"details","rows":[["Last update","Monday"],["New readings","None"]]}
+    ],
+    "actions": [
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Add a device","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"See what it measures","href":"/patient/metrics?step=home-scale"},
+      {"label":"Disconnect","href":"/patient/account?step=connected-devices"},
+      {"label":"Apple Watch Synced today"}
+    ],
+    "more": [
+      {"label":"Garmin Forerunner Synced today"},
+      {"label":"Home scale Nothing since Monday"},
+      {"label":"Back","href":"/patient/account?step=connected-devices"},
+      {"label":"Close","href":"/patient/account?step=connected-devices"}
+    ]
+  },
+  "reminders-and-alerts": {
+    "key": "S0295",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Reminders and alerts",
+    "subtitle": "Choose when you want to be reminded.",
+    "blocks": [
+      {"kind":"details","rows":[["Daily brief","8:00 am"],["Log a meal","1:00 pm"],["Evening reminder","9:30 pm"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Daily brief 8:00 am"},
+      {"label":"Log a meal 1:00 pm"},
+      {"label":"Evening reminder 9:30 pm"},
+      {"label":"Week in review Sun, 9:00 am"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Report ready"},
+      {"label":"Visits and tests"},
+      {"label":"Offers"},
+      {"label":"Quiet hours 10 pm to 7 am"},
+      {"label":"Let urgent alerts through"},
+      {"label":"Phone blocks alerts","href":"/patient/account?step=phone-notifications-are-off","alternate":true},
+      {"label":"Reminders","href":"/patient/account?step=reminders","alternate":true},
+      {"label":"Notifications","href":"/patient/account?step=notifications","alternate":true}
+    ]
+  },
+  "phone-notifications-are-off": {
+    "key": "S0296",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Phone notifications are off",
+    "subtitle": "Your choices are saved and will start when you allow notifications.",
+    "blocks": [
+      {"kind":"details","rows":[["Reminders","Blocked by phone"],["Preferences","Saved"]]}
+    ],
+    "actions": [
+      {"label":"Open phone settings"},
+      {"label":"Daily brief 8:00 am"},
+      {"label":"Log a meal 1:00 pm"},
+      {"label":"Evening reminder 9:30 pm"},
+      {"label":"Week in review Sun, 9:00 am"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=reminders-and-alerts"},
+      {"label":"Return to reminders","href":"/patient/account?step=reminders-and-alerts"}
+    ]
+  },
+  "your-consent": {
+    "key": "S0297",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Your consent",
+    "subtitle": "Review what each choice allows. You can change your mind later.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Sharing preferences"],["Wearables","Device access"],["Predict AI","Record access"]]}
+    ],
+    "actions": [
+      {"label":"What each one means","href":"/patient/account?step=your-consent-2"},
+      {"label":"Sharing with your clinic Mehta Health. You choose each kind.","href":"/patient/account?step=sharing-with-your-clinic"},
+      {"label":"Who receives your data","href":"/patient/account?step=who-receives-your-data-2"},
+      {"label":"Wearable data Readings from devices you connect."},
+      {"label":"Predict AI Reads your record to answer you."}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"WhatsApp reminders Visits and tests. No results in messages."},
+      {"label":"Research use Your record, name removed, in studies."},
+      {"label":"Come-back messages If you stop opening Predict, we may message y…"},
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Consent","href":"/patient/account?step=consent","alternate":true}
+    ]
+  },
+  "your-consent-2": {
+    "key": "S0298",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Your consent",
+    "subtitle": "Review what each choice allows. You can change your mind later.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Sharing preferences"],["Wearables","Device access"],["Predict AI","Record access"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=your-consent"},
+      {"label":"Consent","href":"/patient/account?step=your-consent"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "recent-access": {
+    "key": "S0299",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Recent access",
+    "subtitle": "Review who opened your data in the past seven days.",
+    "blocks": [
+      {"kind":"details","rows":[["Dr. Mehta","12 Nov report"],["Dr. Rao","Nutrition plan"]]}
+    ],
+    "actions": [
+      {"label":"I do not recognise this","href":"/patient/account?step=help"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Access log","href":"/patient/account?step=access-log","alternate":true}
+    ]
+  },
+  "download-your-data": {
+    "key": "S0300",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Download your data",
+    "subtitle": "Review what is included before choosing a private place for the file.",
+    "blocks": [
+      {"kind":"details","rows":[["Profile","Contact details and addresses"],["Data","Your Predict records"]]}
+    ],
+    "actions": [
+      {"label":"Download my data","href":"/patient/account?step=your-file-is-saved"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Data export","href":"/patient/account?step=export-your-data","alternate":true}
+    ]
+  },
+  "your-file-is-saved": {
+    "key": "S0301",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Your file is saved",
+    "subtitle": "Keep the file private because it contains health information.",
+    "blocks": [
+      {"kind":"details","rows":[["Location","Where you chose"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/account?step=you"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"}
+    ]
+  },
+  "voice-preferences": {
+    "key": "S0302",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Voice preferences",
+    "subtitle": "Choose how Predict speaks.",
+    "blocks": [
+      {"kind":"details","rows":[["Voice","Calm"],["Speed","Normal"],["Language","English"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=you"},
+      {"label":"Voice Calm"},
+      {"label":"Speed Normal"},
+      {"label":"Language English"},
+      {"label":"Say \"Hi Predict\" Hands-free is off until you turn it on."}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back to You","href":"/patient/account?step=you"},
+      {"label":"Voice settings","href":"/patient/account?step=voice-settings","alternate":true}
+    ]
+  },
+  "help": {
+    "key": "S0303",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Help",
+    "subtitle": "Contact your care team or review the privacy notice.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Dr. Mehta"],["Privacy","Notice and contact"]]}
+    ],
+    "actions": [
+      {"label":"Message Dr. Mehta","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Privacy notice","href":"/patient/account?step=privacy-notice"},
+      {"label":"Grievance contact Founder, Predict name@example.com"},
+      {"label":"About Predict"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/account?step=you"}
+    ]
+  },
+  "privacy-notice": {
+    "key": "S0304",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Privacy notice",
+    "subtitle": "Review which information Predict collects and how it is used.",
+    "blocks": [
+      {"kind":"details","rows":[["Document","Draft for approval"],["Your information","Profile, reports and readings"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=help"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "connected-sources": {
+    "key": "S0432",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Connected sources",
+    "subtitle": "Review where each part of your record comes from.",
+    "blocks": [
+      {"kind":"details","rows":[["Apple Watch","Sleep, HRV and heart rate"],["Lab report","Blood markers"]]}
+    ],
+    "actions": [
+      {"label":"Add a source","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Lab report","href":"/patient/twin?step=lab-reports"},
+      {"label":"Apple Watch","href":"/patient/account?step=devices"},
+      {"label":"Home scale","href":"/patient/metrics?step=home-scale"},
+      {"label":"Back to Today and readiness","href":"/patient/today?step=today-3"}
+    ],
+    "more": [
+      {"label":"Devices","href":"/patient/account?step=connected-devices","alternate":true},
+      {"label":"Add a source","href":"/patient/devices?step=connect-a-wearable-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Apple Watch Sleep, HRV, heart rate","href":"/patient/account?step=devices"},
+      {"label":"Lab report Blood markers","href":"/patient/twin?step=lab-reports"},
+      {"label":"Home scale Weight, body fat","href":"/patient/metrics?step=home-scale"}
+    ]
+  },
+  "blood-draw-tomorrow": {
+    "key": "S0550",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Blood draw tomorrow",
+    "subtitle": "Open your booking to review collection details.",
+    "blocks": [
+      {"kind":"details","rows":[["Reminder","Upcoming blood draw"]]}
+    ],
+    "actions": [
+      {"label":"Open","href":"/patient/account?step=my-bookings"},
+      {"label":"Dismiss","href":"/patient/account?step=my-bookings"}
+    ],
+    "more": [
+      {"label":"Blood test: requested","href":"/patient/account?step=home-collection-2","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "voice-settings": {
+    "key": "S0579",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Voice settings",
+    "subtitle": "Choose how Predict speaks.",
+    "blocks": [
+      {"kind":"details","rows":[["Voice","Calm"],["Speed","Normal"],["Language","English"]]}
+    ],
+    "actions": [
+      {"label":"Wake word","href":"/patient/ask?step=voice-activation"},
+      {"label":"Voice Calm"},
+      {"label":"Speed Normal"},
+      {"label":"Language English"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=you-2"},
+      {"label":"Voice","href":"/patient/account?step=voice-preferences","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "reminders": {
+    "key": "S0589",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Reminders",
+    "subtitle": "Choose which reminders you want to receive.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"details","rows":[["Daily","Morning brief and evening wind-down"],["Other","Meal log and weekly report"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Morning brief"},
+      {"label":"Log a meal"},
+      {"label":"Evening wind-down"},
+      {"label":"Weekly report"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Reminders and alerts","href":"/patient/account?step=reminders-and-alerts","alternate":true},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "care-team": {
+    "key": "S0621",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Care team",
+    "subtitle": "Choose a doctor or book a visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Dr. Mehta","Physician"],["Dr. Rao","Nutrition"]]}
+    ],
+    "actions": [
+      {"label":"Dr. Mehta Physician","href":"/patient/account?step=book-a-visit-2"},
+      {"label":"Book a visit","href":"/patient/account?step=book-a-visit-2"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Book a blood test","href":"/patient/account?step=book-a-blood-test-2"},
+      {"label":"Movement visit","href":"/patient/sharing"},
+      {"label":"Dr. Rao Nutrition"},
+      {"label":"Care team","href":"/patient/account","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Quick log","href":"/patient/log?step=your-log-today"},
+      {"label":"People","href":"/patient/family?step=family-2"},
+      {"label":"Ask Predict","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Care"}
+    ]
+  },
+  "book-a-visit-2": {
+    "key": "S0622",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Book a visit",
+    "subtitle": "Choose a doctor and an available appointment.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinician","Choose a doctor"],["Appointment","Choose a date and time"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/account?step=visit-payment"},
+      {"label":"Doctor"},
+      {"label":"Date"},
+      {"label":"Time"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=care-team"},
+      {"label":"Choose a visit time","href":"/patient/account?step=book-a-visit","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "review-payment": {
+    "key": "S0623",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Review payment",
+    "subtitle": "Check the blood panel total before paying.",
+    "blocks": [
+      {"kind":"details","rows":[["Blood panel","24 markers"],["Collection","Rs 0"],["Total","Rs 2,499"]]}
+    ],
+    "actions": [
+      {"label":"Pay now","href":"/patient/account?step=home-collection-2"},
+      {"label":"Panel Rs 2,499"},
+      {"label":"Collection Rs 0"},
+      {"label":"Total Rs 2,499"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=book-a-blood-test-2"},
+      {"label":"Blood test: time and pay","href":"/patient/account?step=home-collection","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Book a blood test","href":"/patient/account?step=book-a-blood-test-2"}
+    ]
+  },
+  "your-booking-is-confirmed": {
+    "key": "S0624",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Your booking is confirmed",
+    "subtitle": "You can add the visit to your calendar.",
+    "blocks": [
+      {"kind":"details","rows":[["Date","28 Nov"],["Time","10:30 am"]]}
+    ],
+    "actions": [
+      {"label":"Add to calendar"},
+      {"label":"Done","href":"/patient/account?step=my-bookings"},
+      {"label":"Back to Care team","href":"/patient/account?step=care-team"}
+    ],
+    "more": [
+      {"label":"Booked","href":"/patient/account?step=your-visit-is-booked","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/account?step=care-team"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "book-a-blood-test-2": {
+    "key": "S0632",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Book a blood test",
+    "subtitle": "Choose where you want to have your sample collected.",
+    "blocks": [
+      {"kind":"details","rows":[["Home collection","From Rs 999"],["Lab visit","Walk in any day"]]}
+    ],
+    "actions": [
+      {"label":"Choose","href":"/patient/account?step=collection-address"},
+      {"label":"Home collection","href":"/patient/account?step=collection-address"},
+      {"label":"Lab visit","href":"/patient/account?step=review-payment"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=care-team"},
+      {"label":"Blood test: choose","href":"/patient/account?step=book-a-blood-test","alternate":true},
+      {"label":"Home collection From Rs 999, in 24 hours.","href":"/patient/account?step=collection-address"},
+      {"label":"Lab visit Walk in any day.","href":"/patient/account?step=review-payment"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "you-2": {
+    "key": "S0633",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "You",
+    "subtitle": "Manage your devices, access choices and data.",
+    "blocks": [
+      {"kind":"details","rows":[["Devices","2 connected"],["Notifications","On"]]}
+    ],
+    "actions": [
+      {"label":"Devices 2 connected","href":"/patient/account?step=devices"},
+      {"label":"Notifications On","href":"/patient/account?step=notifications"},
+      {"label":"Consent Review","href":"/patient/account?step=consent"},
+      {"label":"Access log View","href":"/patient/account?step=access-log"},
+      {"label":"Home","href":"/patient/today?step=today-3"}
+    ],
+    "more": [
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Export data","href":"/patient/account?step=export-your-data"},
+      {"label":"Delete account","href":"/patient/account?step=delete-your-account-2"},
+      {"label":"Voice","href":"/patient/account?step=voice-settings"},
+      {"label":"You"},
+      {"label":"You","href":"/patient/account?step=you","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Log","href":"/patient/log?step=your-log-today"},
+      {"label":"You · 2"}
+    ]
+  },
+  "export-your-data": {
+    "key": "S0634",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Export your data",
+    "subtitle": "Request a file for your records.",
+    "blocks": [
+      {"kind":"details","rows":[["Delivery","Email"],["Expected","Within a day"]]}
+    ],
+    "actions": [
+      {"label":"Request export","href":"/patient/account?step=download-your-data"},
+      {"label":"Back to You","href":"/patient/account?step=you-2"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/account?step=you-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "delete-your-account-2": {
+    "key": "S0635",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Delete your account?",
+    "subtitle": "Review the data removal request before deciding.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Delete or keep your account"]]}
+    ],
+    "actions": [
+      {"label":"Keep it","href":"/patient/account?step=you-2"},
+      {"label":"Delete account","href":"/patient/account?step=delete-your-account"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/account?step=you-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "devices": {
+    "key": "S0636",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Devices",
+    "subtitle": "Review your connected sources.",
+    "blocks": [
+      {"kind":"details","rows":[["Apple Watch","Synced"],["Home scale","Synced"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch Synced","href":"/patient/account?step=connected-devices"},
+      {"label":"Home scale Synced","href":"/patient/metrics?step=home-scale"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=you-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Today"},
+      {"label":"Family"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Back to You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "notifications": {
+    "key": "S0637",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Notifications",
+    "subtitle": "Choose what you want to hear about.",
+    "blocks": [
+      {"kind":"details","rows":[["Examples","Daily brief and family alerts"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=you-2"},
+      {"label":"Report ready"},
+      {"label":"Daily brief"},
+      {"label":"Family alerts"},
+      {"label":"Offers"}
+    ],
+    "more": [
+      {"label":"Reminders and alerts","href":"/patient/account?step=reminders-and-alerts","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back to You","href":"/patient/account?step=you-2"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"}
+    ]
+  },
+  "consent": {
+    "key": "S0638",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Consent",
+    "subtitle": "Review the types of sharing you allow.",
+    "blocks": [
+      {"kind":"details","rows":[["Choices","Doctor access, wearable data and research"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/account?step=you-2"},
+      {"label":"Share with doctor"},
+      {"label":"Research use"},
+      {"label":"Wearable data"}
+    ],
+    "more": [
+      {"label":"Consent","href":"/patient/account?step=your-consent","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back to You","href":"/patient/account?step=you-2"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"}
+    ]
+  },
+  "access-log": {
+    "key": "S0639",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Access log",
+    "subtitle": "Check who viewed your information.",
+    "blocks": [
+      {"kind":"details","rows":[["Dr. Mehta","Today"],["Dr. Rao","Monday"]]}
+    ],
+    "actions": [
+      {"label":"Dr. Mehta Today","href":"/patient/account?step=recent-access"},
+      {"label":"Dr. Rao Mon","href":"/patient/account?step=recent-access"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=you-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Today"},
+      {"label":"Family"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Back to You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "acting-for-mum": {
+    "key": "S0937",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "CARE AND ACCOUNT",
+    "title": "Acting for Mum",
+    "subtitle": "You are viewing this account with her permission.",
+    "blocks": [
+      {"kind":"details","rows":[["Access","On her behalf"],["Exit","Stop acting"]]}
+    ],
+    "actions": [
+      {"label":"Stop acting","href":"/patient/family?step=family-2"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"}
+    ],
+    "more": [
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Parent or guardian","href":"/patient/account?step=parent-or-guardian","alternate":true}
+    ]
+  }
+}

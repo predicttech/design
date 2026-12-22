@@ -1,0 +1,104 @@
+{
+  "index": {
+    "key": "N11",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "SHARING & PRIVACY",
+    "title": "Stop sharing this visit?",
+    "subtitle": "The clinic will lose access to the shared visit. Your saved practice entries stay in your account.",
+    "blocks": [
+      {"kind":"details","rows":[["Shared with","Assigned doctor"],["Includes","Visit answers and home updates"],["After you stop","New access needs your permission"]]}
+    ],
+    "actions": [
+      {"label":"Stop sharing","href":"/patient/follow-up?step=sharing-is-off"},
+      {"label":"Keep sharing","href":"/patient/follow-up?step=review-sharing"},
+      {"label":"Show closed workspace","href":"/appointments?step=visit-access-closed"}
+    ],
+    "more": []
+  },
+  "review-visit-access": {
+    "key": "N14",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "SHARING & PRIVACY",
+    "title": "Review visit access",
+    "subtitle": "Read what the doctor can see. Booking and arrival work without sharing your answers.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit answers","Goal, body area and check-in"],["Movement visit","Assessment and practice updates"],["Not included","Family information and other clinics"]]}
+    ],
+    "actions": [
+      {"label":"Return to sharing choice","href":"/patient/sharing?step=review-sharing"},
+      {"label":"Keep private","href":"/patient/sharing?step=sharing-is-off"}
+    ],
+    "more": []
+  },
+  "continue-on-this-device": {
+    "key": "N47",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "SHARING & PRIVACY",
+    "title": "Continue on this device",
+    "subtitle": "Review the saved step before continuing. Sharing choices are never copied to a new visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Last saved","Visit profile"],["New device","Demo tablet"],["Sharing","Off"]]}
+    ],
+    "actions": [
+      {"label":"Resume booking","href":"/patient/sharing?step=book-a-visit"},
+      {"label":"Edit profile","href":"/patient/sharing?step=your-visit-profile"},
+      {"label":"Start again","href":"/patient/sharing"}
+    ],
+    "more": []
+  },
+  "share-before-your-visit": {
+    "key": "N62",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "SHARING & PRIVACY",
+    "title": "Share before your visit?",
+    "subtitle": "The assigned doctor can see your profile, this visit and the practice updates you choose to share. Your booking is safe either way.",
+    "blocks": [
+      {"kind":"details","rows":[["Assigned doctor","$visitDoctor"],["Clinic","$visitClinic"],["Arrival","Not yet recorded"],["Your choice","Stop sharing at any time."]]}
+    ],
+    "actions": [
+      {"label":"Share and check in at reception","href":"/front-desk?step=confirm-arrival"},
+      {"label":"Keep my answers private","href":"/patient/privacy?step=your-answers-are-private"},
+      {"label":"Return to Care","href":"/patient/account"}
+    ],
+    "notes": [
+      "Next view · Front desk"
+    ],
+    "more": []
+  },
+  "your-answers-are-private": {
+    "key": "N63",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "SHARING & PRIVACY",
+    "title": "Your answers are private",
+    "subtitle": "Your appointment stays booked. You can review sharing again before check-in.",
+    "blocks": [
+      {"kind":"details","rows":[["Appointment","Confirmed"],["Sharing","Off"],["Arrival","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Review sharing","href":"/patient/privacy?step=share-before-your-visit"},
+      {"label":"Return to Care","href":"/patient/account"}
+    ],
+    "more": []
+  },
+  "review-sharing-for-this-visit": {
+    "key": "N66",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "SHARING & PRIVACY",
+    "title": "Review sharing for this visit",
+    "subtitle": "Your assigned doctor can see your shared profile and visit updates. You can stop sharing before the assessment.",
+    "blocks": [
+      {"kind":"details","rows":[["Sharing","On for this visit"],["Assessment","Not started"],["Practice plan","Not yet issued"]]}
+    ],
+    "actions": [
+      {"label":"Keep sharing","href":"/patient/sharing?step=how-are-you-today"},
+      {"label":"Stop sharing","href":"/patient/follow-up?step=sharing-is-off"}
+    ],
+    "more": []
+  }
+}

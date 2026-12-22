@@ -1,0 +1,1877 @@
+{
+  "index": {
+    "key": "S0055",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Good morning, Rohan",
+    "subtitle": "Review your daily brief and log an update.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"twin","items":[{"label":"Twin Age · 42  ·  est.","href":"/patient/twin?step=twin-age"},{"label":"Muscle Age · 34  ·  est.","href":"/patient/today?step=muscle-age"}]},
+      {"kind":"row","action":{"label":"Magnesium trial","href":"/patient/today?step=your-daily-brief"},"note":"Day 12 of 28 · Mark taken","text":"Icon / today"}
+    ],
+    "actions": [
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Open Runner","href":"/predict-x"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"View past days","href":"/patient/today?step=today-2"},
+      {"label":"You","href":"/patient/account?step=you"},
+      {"label":"Today"},
+      {"label":"Data is a day old","href":"/patient/today?step=your-readings-are-delayed","alternate":true},
+      {"label":"Loading","href":"/patient/today?step=loading-your-readings","alternate":true},
+      {"label":"At the lab","href":"/patient/today?step=your-sample-is-at-the-lab","alternate":true},
+      {"label":"No data","href":"/patient/today?step=add-your-first-data","alternate":true},
+      {"label":"Returning after a break","href":"/patient/today?step=welcome-back","alternate":true},
+      {"label":"Weekly summary","href":"/patient/today?step=your-week-in-review","alternate":true},
+      {"label":"Today with metrics","href":"/patient/metrics?step=last-night","alternate":true},
+      {"label":"Family notification","href":"/patient/family?step=meera-needs-you","alternate":true},
+      {"label":"First-run experience","href":"/patient/access?step=your-sample-is-at-the-lab","alternate":true},
+      {"label":"Today and readiness","href":"/patient/today?step=today-3","alternate":true},
+      {"label":"Home: welcome (score 76)","href":"/patient/today?step=welcome-back-2","alternate":true}
+    ]
+  },
+  "daily-brief": {
+    "key": "S0056",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Daily brief",
+    "subtitle": "Review what is due and what comes next.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Magnesium trial","Day 12 of 28"],["Visit","Thu 3 Dec, 10:30 am"],["Question","Ask Dr. Mehta about LDL"]]}
+    ],
+    "actions": [
+      {"label":"Turn on Ease","href":"/patient/today?step=ease-is-on"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Close","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Daily brief","href":"/patient/today?step=daily-brief-2","alternate":true}
+    ]
+  },
+  "ease-is-on": {
+    "key": "S0057",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Ease is on",
+    "subtitle": "Lighter targets and calmer reminders stay on until you end this mode.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Mode","Ease"],["Duration","Until you end it"]]}
+    ],
+    "actions": [
+      {"label":"Scroll to what is due","href":"/patient/today?step=due-today","alternate":true},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Undo","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Steady night","href":"/patient/today?step=ease-is-on-2","alternate":true}
+    ]
+  },
+  "due-today": {
+    "key": "S0058",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Due today",
+    "subtitle": "Review your daily score and the items due now.",
+    "blocks": [
+      {"kind":"details","rows":[["Magnesium trial","Day 12"],["Lunch","Now"],["Daily score","80"]]}
+    ],
+    "actions": [
+      {"label":"What moved it","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"See all","href":"/patient/plans"},
+      {"label":"Magnesium trial Day 12","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"Lunch Now","href":"/patient/log?step=log-a-meal"},
+      {"label":"Ask Dr. Mehta about LDL Thu, 3 Dec, video visit 10:30 am","href":"/patient/account?step=prepare-for-your-visit"}
+    ],
+    "more": [
+      {"label":"Magnesium trial Day 12 · 2","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"Lunch Now · 2","href":"/patient/log?step=log-a-meal"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Exercise is due","href":"/patient/today?step=due-today-2","alternate":true},
+      {"label":"Health trends and appointments","href":"/patient/today?step=health-trends","alternate":true}
+    ]
+  },
+  "your-recent-readings": {
+    "key": "S0059",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your recent readings",
+    "subtitle": "See last night’s sleep alongside your other readings.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","7 h 40 m"],["Steps yesterday","8,420"],["Blood pressure","120/80 mmHg"]]}
+    ],
+    "actions": [
+      {"label":"Week in review","href":"/patient/today?step=your-week-in-review"},
+      {"label":"Streak","href":"/patient/today?step=your-streak"},
+      {"label":"Family","href":"/patient/family"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Family and reminders","href":"/patient/today?step=health-trends","alternate":true}
+    ]
+  },
+  "no-readings-are-arriving": {
+    "key": "S0060",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "No readings are arriving",
+    "subtitle": "Check device access and whether your watch has recorded anything.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Readings","Unavailable"],["Access","Check phone settings"]]}
+    ],
+    "actions": [
+      {"label":"Connect a device","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Open Settings","href":"/patient/devices?step=no-readings-yet"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"}
+    ],
+    "more": [
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Home scale","href":"/patient/today?step=check-your-home-scale"}
+    ]
+  },
+  "check-your-home-scale": {
+    "key": "S0061",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Check your home scale",
+    "subtitle": "Open Predict near your scale before trying to sync.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Last update","Monday"],["New readings","None"]]}
+    ],
+    "actions": [
+      {"label":"Add a reading","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"}
+    ],
+    "more": [
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "due-today-2": {
+    "key": "S0062",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Due today",
+    "subtitle": "Review your plan and the items due now.",
+    "blocks": [
+      {"kind":"details","rows":[["Magnesium trial","Day 12"],["Lunch","Now"],["Last night","7 h 40 m asleep"]]}
+    ],
+    "actions": [
+      {"label":"See all","href":"/patient/plans"},
+      {"label":"Magnesium trial Day 12","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"Lunch Now","href":"/patient/log?step=log-a-meal"},
+      {"label":"Ask Dr. Mehta about LDL Thu, 3 Dec, video visit 10:30 am","href":"/patient/account?step=prepare-for-your-visit"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "explore-predict": {
+    "key": "S0063",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Explore Predict",
+    "subtitle": "Choose the part of your account you want to open.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Health","Plans and metrics"],["People","Family and care"],["Questions","Predict AI"]]}
+    ],
+    "actions": [
+      {"label":"Care","href":"/patient/account"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Family","href":"/patient/family"},
+      {"label":"Plans","href":"/patient/plans"}
+    ],
+    "more": [
+      {"label":"AI","href":"/patient/ask"},
+      {"label":"Metrics","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"You","href":"/patient/account?step=you"},
+      {"label":"Everything"}
+    ]
+  },
+  "ease-is-on-2": {
+    "key": "S0064",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Ease is on",
+    "subtitle": "Lighter targets and calmer reminders stay on until you end this mode.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Mode","Ease"],["Duration","Until you end it"]]}
+    ],
+    "actions": [
+      {"label":"End it","href":"/patient/today"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Keep it on","href":"/patient/today?step=ease-is-on"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "what-moved-your-score": {
+    "key": "S0065",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "What moved your score?",
+    "subtitle": "This example compares last night with your recent readings.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Daily score","80 out of 100"],["Sleep","7 h 40 m"],["Coverage","21 of 28 nights"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"View metric","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Close","href":"/patient/today?step=due-today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Score card","href":"/patient/today?step=your-score","alternate":true},
+      {"label":"Your score","href":"/patient/today?step=your-score","alternate":true},
+      {"label":"Variant A: Form line","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Variant B: Form dots","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Variant C: Form banner","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Variant D: Form bento","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Variant E: Form ranked","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Variant F: Form alignment","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Variant G: Form vessels","href":"/patient/today?step=your-form-score","alternate":true}
+    ]
+  },
+  "your-streak": {
+    "key": "S0066",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your streak",
+    "subtitle": "A log or a night your watch synced keeps a day.",
+    "blocks": [
+      {"kind":"details","rows":[["Current streak","12 days"],["History","12 to 25 November"]]}
+    ],
+    "actions": [
+      {"label":"Show my streak","href":"/patient/today?step=streak-days"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Close","href":"/patient/today?step=your-recent-readings"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Streak card","href":"/patient/today?step=your-streak-2","alternate":true}
+    ]
+  },
+  "your-week-in-review": {
+    "key": "S0067",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your week in review",
+    "subtitle": "Review what changed and choose whether to keep these updates.",
+    "blocks": [
+      {"kind":"details","rows":[["Review","Then and now"],["Follow-up","Next step"]]}
+    ],
+    "actions": [
+      {"label":"Read it","href":"/patient/today?step=your-weekly-review"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Stop these","href":"/patient/account?step=reminders-and-alerts"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-daily-brief": {
+    "key": "S0068",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your daily brief",
+    "subtitle": "Review the trial you started and today’s entry.",
+    "blocks": [
+      {"kind":"details","rows":[["Trial","Magnesium"],["Progress","Day 12 of 28"],["Main result","Sleep"]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Mark taken"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-sample-is-at-the-lab": {
+    "key": "S0069",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your sample is at the lab",
+    "subtitle": "You can ask to be notified when the report is ready.",
+    "blocks": [
+      {"kind":"details","rows":[["Lab","Apollo Diagnostics"],["Collected","Tue 10 Nov"],["Expected","Thu 12 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Results ready","href":"/patient/today?step=your-results-are-ready","alternate":true},
+      {"label":"Tell me when it’s ready","href":"/patient/access?step=report-reminder-set"},
+      {"label":"Add an older report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Not my test","href":"/patient/access?step=find-your-test"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Home: still at the lab","href":"/patient/today?step=still-at-the-lab","alternate":true}
+    ]
+  },
+  "your-readings-are-delayed": {
+    "key": "S0070",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your readings are delayed",
+    "subtitle": "Keep your watch near your phone and try syncing.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Apple Watch"],["Last update","Sun 22 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Open sources","href":"/patient/account?step=connected-devices"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Stale data","href":"/patient/today?step=your-data-is-a-day-old","alternate":true},
+      {"label":"Home: not synced","href":"/patient/today?step=watch-sync-delayed","alternate":true}
+    ]
+  },
+  "syncing-your-watch": {
+    "key": "S0071",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Syncing your watch",
+    "subtitle": "You can keep using Today while the sync runs.",
+    "blocks": [
+      {"kind":"details","rows":[["Watch sync","In progress"]]}
+    ],
+    "actions": [
+      {"label":"Sync completes","href":"/patient/today?step=last-night-is-in","alternate":true},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Sync did not finish","href":"/patient/today?step=sync-did-not-finish","alternate":true},
+      {"label":"First sync (60 percent)","href":"/patient/today?step=first-sync","alternate":true}
+    ]
+  },
+  "last-night-is-in": {
+    "key": "S0072",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Last night is in",
+    "subtitle": "Your latest readings are available.",
+    "blocks": [
+      {"kind":"details","rows":[["Daily brief","Up to date"],["Daily score","Up to date"]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "sync-did-not-finish": {
+    "key": "S0073",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Sync did not finish",
+    "subtitle": "Try again or wait for Predict to retry.",
+    "blocks": [
+      {"kind":"details","rows":[["Readings","Still in Apple Health"],["Sync","Incomplete"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "welcome-back": {
+    "key": "S0074",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Welcome back",
+    "subtitle": "Your previous entries are still here. Add a meal when you’re ready.",
+    "blocks": [
+      {"kind":"details","rows":[["History","Available"],["Watch","Synced"]]}
+    ],
+    "actions": [
+      {"label":"Log a meal","href":"/patient/log?step=log-a-meal"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Not now","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Welcome back","href":"/patient/today?step=welcome-back-3","alternate":true}
+    ]
+  },
+  "your-weekly-review": {
+    "key": "S0075",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your weekly review",
+    "subtitle": "Look back at recent readings and logged days.",
+    "blocks": [
+      {"kind":"details","rows":[["Days kept","7 of 7"],["Counted","A log or synced night"]]}
+    ],
+    "actions": [
+      {"label":"See the report","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Close","href":"/patient/today?step=your-week-in-review"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-usual-range-is-ready": {
+    "key": "S0076",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your usual range is ready",
+    "subtitle": "Review the latest reading alongside your range so far.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Usual range","55 to 62 bpm"]]}
+    ],
+    "actions": [
+      {"label":"See your usual","href":"/patient/devices?step=your-usual-range-so-far"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-early-score": {
+    "key": "S0077",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your early score",
+    "subtitle": "This can still change as more nights are recorded.",
+    "blocks": [
+      {"kind":"details","rows":[["Early score","80 out of 100"],["Nights recorded","6"]]}
+    ],
+    "actions": [
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Close","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Usual becomes available","href":"/patient/today?step=your-usual-range-is-ready","alternate":true}
+    ]
+  },
+  "add-your-first-data": {
+    "key": "S0078",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Add your first data",
+    "subtitle": "Choose a report or a device to get started.",
+    "blocks": [
+      {"kind":"details","rows":[["Reports","Add a report"],["Device","Connect a watch or ring"]]}
+    ],
+    "actions": [
+      {"label":"Connect a device","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Add a report","href":"/patient/twin?step=add-a-blood-report"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Learning starts","href":"/patient/today?step=still-learning","alternate":true}
+    ]
+  },
+  "still-learning": {
+    "key": "S0079",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Still learning",
+    "subtitle": "More recorded nights will help establish your usual range.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Apple Watch"],["Nights","6 of 14"],["Last night","7 h 40 m asleep"]]}
+    ],
+    "actions": [
+      {"label":"See the early score","href":"/patient/today?step=your-early-score"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Ask Dr. Mehta about LDL Thu, 3 Dec, video visit 10:30 am","href":"/patient/account?step=prepare-for-your-visit"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Early score available","href":"/patient/today?step=your-early-score","alternate":true},
+      {"label":"Learning your normal (night 6 of 14)","href":"/patient/today?step=learning-your-usual-range","alternate":true},
+      {"label":"Home: learning (night 6 of 14)","href":"/patient/today?step=learning-your-usual-range","alternate":true}
+    ]
+  },
+  "loading-your-readings": {
+    "key": "S0080",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Loading your readings",
+    "subtitle": "Predict is reading last night’s data from your watch.",
+    "blocks": [
+      {"kind":"details","rows":[["Watch data","Loading"]]}
+    ],
+    "actions": [
+      {"label":"Loaded","href":"/patient/today","alternate":true}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Offline","href":"/patient/today?step=youre-offline","alternate":true},
+      {"label":"Server error","href":"/patient/today?step=today-could-not-load","alternate":true},
+      {"label":"Loading","href":"/patient/today?step=loading-your-home-page","alternate":true}
+    ]
+  },
+  "youre-offline": {
+    "key": "S0081",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "You’re offline",
+    "subtitle": "New logs will stay on your phone until it reconnects.",
+    "blocks": [
+      {"kind":"details","rows":[["Saved copy","7:10 am"],["New logs","Stored on this phone"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/today?step=loading-your-readings"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "today-could-not-load": {
+    "key": "S0082",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Today could not load",
+    "subtitle": "Try again when the server responds.",
+    "blocks": [
+      {"kind":"details","rows":[["New logs","Stored on this phone"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/today?step=loading-your-readings"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-results-are-ready": {
+    "key": "S0083",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your results are ready",
+    "subtitle": "Open the report to review your results.",
+    "blocks": [
+      {"kind":"details","rows":[["Lab","Apollo Diagnostics"],["Report date","12 Nov 2026"]]}
+    ],
+    "actions": [
+      {"label":"See the report","href":"/patient/twin?step=your-blood-report"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Doctor review arrives","href":"/patient/today?step=your-doctor-read-the-report","alternate":true},
+      {"label":"Blood report card","href":"/patient/today?step=blood-report","alternate":true},
+      {"label":"Home: report ready","href":"/patient/today?step=your-report-is-ready","alternate":true}
+    ]
+  },
+  "today": {
+    "key": "S0084",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Today",
+    "subtitle": "Review your usual lunch or record something different.",
+    "blocks": [
+      {"kind":"details","rows":[["Lunch","Dal, rice and curd"],["Protein","About 24 g"]]}
+    ],
+    "actions": [
+      {"label":"Parent or guardian","href":"/patient/account?step=parent-or-guardian"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Log my usual lunch","href":"/patient/plans?step=lunch-saved-2"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-doctor-read-the-report": {
+    "key": "S0085",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your doctor read the report",
+    "subtitle": "A review records that your doctor read the report.",
+    "blocks": [
+      {"kind":"details","rows":[["Reviewed by","Dr. Mehta"],["Review date","25 Nov"],["Ferritin","Unit unclear"]]}
+    ],
+    "actions": [
+      {"label":"See the report","href":"/patient/twin?step=your-blood-report"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "no-entries-for-this-day": {
+    "key": "S0086",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "No entries for this day",
+    "subtitle": "There was no watch reading for this night.",
+    "blocks": [
+      {"kind":"details","rows":[["Date","Fri 13 Nov"],["Log","Empty"]]}
+    ],
+    "actions": [
+      {"label":"Back to calendar","href":"/patient/today?step=november"},
+      {"label":"Today · 2","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "tuesday-24-november": {
+    "key": "S0087",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Tuesday, 24 November",
+    "subtitle": "Review the entries for this day.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected date","24 November"],["View","Daily history"]]}
+    ],
+    "actions": [
+      {"label":"Open calendar","href":"/patient/today?step=november"},
+      {"label":"Lunch Dal, rice, curd. About 24 g protein","href":"/patient/today?step=lunch-on-24-november"},
+      {"label":"Earlier week","href":"/patient/today?step=tuesday-17-november"},
+      {"label":"Previous day"},
+      {"label":"Next day"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Add something"},
+      {"label":"Mood Okay. Added later"},
+      {"label":"Back to Today","href":"/patient/today"}
+    ]
+  },
+  "today-2": {
+    "key": "S0088",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Today",
+    "subtitle": "Review your daily brief and log an update.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Magnesium trial","Day 12 of 28"],["Last night","7 h 40 m asleep"],["Next visit","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Turn to another day","href":"/patient/today?step=tuesday-24-november-2","alternate":true},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"T · 2","href":"/patient/today?step=november"},
+      {"label":"F","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Reduce motion","href":"/patient/today?step=tuesday-24-november","alternate":true}
+    ]
+  },
+  "tuesday-24-november-2": {
+    "key": "S0089",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Tuesday, 24 November",
+    "subtitle": "Review the entries for this day.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected date","24 November"],["View","Daily history"]]}
+    ],
+    "actions": [
+      {"label":"Open day","href":"/patient/today?step=tuesday-24-november-3"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"W","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "tuesday-24-november-3": {
+    "key": "S0090",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Tuesday, 24 November",
+    "subtitle": "Review the entries for this day.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected date","24 November"],["View","Daily history"]]}
+    ],
+    "actions": [
+      {"label":"Lunch Dal, rice, curd. About 24 g protein","href":"/patient/today?step=lunch-on-24-november"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"W","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"8 h 20 m asleep Your usual. Apple Watch","href":"/patient/metrics"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Earlier days","href":"/patient/today?step=tuesday-17-november"},
+      {"label":"Choose a date","href":"/patient/today?step=november"},
+      {"label":"Add something"},
+      {"label":"Mood Okay. Added later"},
+      {"label":"Exercise Strength, 45 min, medium effort"},
+      {"label":"Choose a day","href":"/patient/today?step=browse-daily-history","alternate":true},
+      {"label":"Today&#39;s log (chat day)","href":"/patient/today?step=todays-log","alternate":true}
+    ]
+  },
+  "lunch-on-24-november": {
+    "key": "S0091",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Lunch on 24 November",
+    "subtitle": "Review this entry before editing or removing it.",
+    "blocks": [
+      {"kind":"details","rows":[["Food","Dal, rice and curd"],["Protein","About 24 g"]]}
+    ],
+    "actions": [
+      {"label":"Edit","href":"/patient/log?step=edit-lunch"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Delete","href":"/patient/today?step=lunch-deleted"},
+      {"label":"Close","href":"/patient/today?step=tuesday-24-november-3"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"T · 2","href":"/patient/today?step=november"},
+      {"label":"F","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "lunch-deleted": {
+    "key": "S0092",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Lunch deleted",
+    "subtitle": "You can undo the deletion.",
+    "blocks": [
+      {"kind":"details","rows":[["Original date","Tue 24 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/today?step=lunch-on-24-november"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"W","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"8 h 20 m asleep Your usual. Apple Watch","href":"/patient/metrics"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Add something"},
+      {"label":"Mood Okay. Added later"},
+      {"label":"Exercise Strength, 45 min, medium effort"}
+    ]
+  },
+  "tuesday-17-november": {
+    "key": "S0093",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Tuesday, 17 November",
+    "subtitle": "Review readings and entries from this date.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","8 h 20 m"],["View","Daily history"]]}
+    ],
+    "actions": [
+      {"label":"End of four weeks","href":"/patient/today?step=four-weeks-back","alternate":true},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"T · 2","href":"/patient/today?step=november"},
+      {"label":"F","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"8 h 20 m asleep Apple Watch","href":"/patient/metrics"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Lunch Dal, rice, curd. About 24 g protein"}
+    ]
+  },
+  "four-weeks-back": {
+    "key": "S0094",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Four weeks back",
+    "subtitle": "Use the calendar to find older entries.",
+    "blocks": [
+      {"kind":"details","rows":[["More history","Open calendar"]]}
+    ],
+    "actions": [
+      {"label":"Open calendar","href":"/patient/today?step=november"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"T · 2","href":"/patient/today?step=november"},
+      {"label":"F","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "november": {
+    "key": "S0095",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "November",
+    "subtitle": "Select a date to open your daily record.",
+    "blocks": [
+      {"kind":"details","rows":[["Calendar","November"],["View","Day by day"]]}
+    ],
+    "actions": [
+      {"label":"20 November","href":"/patient/log?step=add-to-a-past-day"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"4 November","href":"/patient/today?step=your-first-day"},
+      {"label":"9 November","href":"/patient/today?step=before-your-usual-range"},
+      {"label":"13 November","href":"/patient/today?step=no-entries-for-this-day"},
+      {"label":"15 November","href":"/patient/today?step=your-watch-did-not-sync"},
+      {"label":"17 November","href":"/patient/today?step=tuesday-17-november"},
+      {"label":"24 November","href":"/patient/today?step=tuesday-24-november-3"},
+      {"label":"25 November","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"S"},
+      {"label":"M"},
+      {"label":"T"},
+      {"label":"T · 2"},
+      {"label":"F"},
+      {"label":"S · 2"},
+      {"label":"1 November"},
+      {"label":"2 November"},
+      {"label":"3 November"},
+      {"label":"5 November"},
+      {"label":"6 November"},
+      {"label":"7 November"},
+      {"label":"8 November"},
+      {"label":"10 November"},
+      {"label":"11 November"},
+      {"label":"12 November"},
+      {"label":"14 November"},
+      {"label":"16 November"},
+      {"label":"18 November"},
+      {"label":"19 November"},
+      {"label":"21 November"},
+      {"label":"22 November"},
+      {"label":"23 November"},
+      {"label":"26 November"},
+      {"label":"27 November"},
+      {"label":"28 November"},
+      {"label":"29 November"},
+      {"label":"30 November"},
+      {"label":"First day","href":"/patient/today?step=your-first-day","alternate":true}
+    ]
+  },
+  "your-first-day": {
+    "key": "S0096",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your first day",
+    "subtitle": "This is the beginning of the available history.",
+    "blocks": [
+      {"kind":"details","rows":[["Date","Wed 4 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Before your usual","href":"/patient/today?step=before-your-usual-range","alternate":true},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"T · 2","href":"/patient/today?step=november"},
+      {"label":"F","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"58 bpm last night Night 1. One night is one night."}
+    ]
+  },
+  "before-your-usual-range": {
+    "key": "S0097",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Before your usual range",
+    "subtitle": "There are too few nights to establish a usual range.",
+    "blocks": [
+      {"kind":"details","rows":[["Date","Mon 9 Nov"]]}
+    ],
+    "actions": [
+      {"label":"No sync that day","href":"/patient/today?step=your-watch-did-not-sync","alternate":true},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"W","href":"/patient/today?step=november"},
+      {"label":"S · 4","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"7 h 40 m asleep Still learning: 6 of 14 nights, at least 8 night…","href":"/patient/metrics"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Lunch Dal, rice, curd. About 24 g protein"}
+    ]
+  },
+  "your-watch-did-not-sync": {
+    "key": "S0098",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your watch did not sync",
+    "subtitle": "Your existing log is available for this date.",
+    "blocks": [
+      {"kind":"details","rows":[["Date","Sun 15 Nov"],["Daily score","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Check devices","href":"/patient/account?step=connected-devices"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"F","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"M","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Lunch Dal, rice, curd. About 24 g protein"},
+      {"label":"Mood Okay"}
+    ]
+  },
+  "loading-your-home-page": {
+    "key": "S0431",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Loading your home page",
+    "subtitle": "Your daily overview is opening.",
+    "blocks": [
+      {"kind":"details","rows":[["Next","Today"]]}
+    ],
+    "actions": [
+      {"label":"Home loaded","href":"/patient/today?step=today-3","alternate":true}
+    ],
+    "more": [
+      {"label":"Loading","href":"/patient/today?step=loading-your-readings","alternate":true}
+    ]
+  },
+  "learning-your-usual-range": {
+    "key": "S0454",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Learning your usual range",
+    "subtitle": "More nights are needed to establish a pattern.",
+    "blocks": [
+      {"kind":"details","rows":[["Nights recorded","6 of 14"]]}
+    ],
+    "actions": [
+      {"label":"Baseline available","href":"/patient/today?step=today-3","alternate":true}
+    ],
+    "more": [
+      {"label":"Still learning","href":"/patient/today?step=still-learning","alternate":true},
+      {"label":"Wearable ready","href":"/patient/devices?step=wearable-connected","alternate":true},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Health","href":"/patient/twin?step=body-systems"},
+      {"label":"Log","href":"/patient/log?step=your-log-today"},
+      {"label":"Ask","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Home: report ready","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Back to Predict White / Home: report ready","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Baseline available","href":"/patient/today?step=today-4","alternate":true},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "first-sync": {
+    "key": "S0471",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "First sync",
+    "subtitle": "Your wearable data is loading.",
+    "blocks": [
+      {"kind":"details","rows":[["Progress","60%"]]}
+    ],
+    "actions": [
+      {"label":"First sync completed","href":"/patient/today?step=welcome-back-2","alternate":true}
+    ],
+    "more": [
+      {"label":"Sync interrupted","href":"/patient/devices?step=sync-did-not-finish","alternate":true},
+      {"label":"Syncing","href":"/patient/today?step=syncing-your-watch","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "welcome-back-2": {
+    "key": "S0472",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Welcome back",
+    "subtitle": "Review your current Form score and open your report.",
+    "blocks": [
+      {"kind":"details","rows":[["Form","76"],["Status","Steady"]]}
+    ],
+    "actions": [
+      {"label":"View score","href":"/patient/today?step=your-score"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Health","href":"/patient/twin?step=body-systems"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Report","href":"/patient/twin?step=your-report"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today","href":"/patient/today","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "your-report-is-ready": {
+    "key": "S0485",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your report is ready",
+    "subtitle": "Open the report or check your connected devices.",
+    "blocks": [
+      {"kind":"details","rows":[["Report","Available"]]}
+    ],
+    "actions": [
+      {"label":"View report","href":"/patient/twin?step=your-report"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Health","href":"/patient/twin?step=body-systems"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Connect wearable","href":"/patient/devices?step=connect-a-wearable-2"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Results ready","href":"/patient/today?step=your-results-are-ready","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "still-at-the-lab": {
+    "key": "S0494",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Still at the lab",
+    "subtitle": "Your sample is being analysed.",
+    "blocks": [
+      {"kind":"details","rows":[["Report","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Results arrived","href":"/patient/today?step=your-report-is-ready","alternate":true},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Health","href":"/patient/twin?step=body-systems"},
+      {"label":"Log","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Report at the lab","href":"/patient/today?step=your-sample-is-at-the-lab","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "watch-sync-delayed": {
+    "key": "S0496",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Watch sync delayed",
+    "subtitle": "Check your connection and try syncing again.",
+    "blocks": [
+      {"kind":"details","rows":[["Last watch data","Yesterday"]]}
+    ],
+    "actions": [
+      {"label":"Sync now","href":"/patient/today?step=first-sync"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Health","href":"/patient/twin?step=body-systems"},
+      {"label":"Log","href":"/patient/log?step=your-log-today"},
+      {"label":"Back to Home: report ready","href":"/patient/today?step=your-report-is-ready"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Data is a day old","href":"/patient/today?step=your-readings-are-delayed","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Back to Predict White / Home: report ready","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "your-form-score": {
+    "key": "S0497",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your Form score",
+    "subtitle": "Review the score for this example.",
+    "blocks": [
+      {"kind":"details","rows":[["Form","76"],["Status","Steady"],["Layout","Variant A"]]}
+    ],
+    "actions": [
+      {"label":"Back to Your score","href":"/patient/today?step=your-score"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Health","href":"/patient/twin?step=body-systems"},
+      {"label":"Log","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"What moved my score","href":"/patient/today?step=what-moved-your-score","alternate":true},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Back to Predict White / Score","href":"/patient/today?step=your-score"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "your-score": {
+    "key": "S0531",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your score",
+    "subtitle": "Review the current score for this example.",
+    "blocks": [
+      {"kind":"details","rows":[["Score","76 out of 100"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/today?step=welcome-back-2"}
+    ],
+    "more": [
+      {"label":"Line","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Dots","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Banner","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Bento","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Ranked","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Alignment","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"Vessels","href":"/patient/today?step=your-form-score","alternate":true},
+      {"label":"What moved my score","href":"/patient/today?step=what-moved-your-score","alternate":true},
+      {"label":"Score details","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"S","href":"/patient/today?step=browse-daily-history"},
+      {"label":"M","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"F","href":"/patient/today?step=browse-daily-history"},
+      {"label":"S · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today, Wednesday"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to White: First run / Home","href":"/patient/today?step=welcome-back-2"}
+    ]
+  },
+  "todays-log": {
+    "key": "S0545",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Today’s log",
+    "subtitle": "Review the four entries for today.",
+    "blocks": [
+      {"kind":"details","rows":[["Breakfast","8:10"],["Lunch","13:20"],["Run","18:00"],["Water","6 glasses"]]}
+    ],
+    "actions": [
+      {"label":"Lunch 13:20","href":"/patient/today?step=lunch-on-24-november"},
+      {"label":"Breakfast 8:10"},
+      {"label":"Run 18:00"},
+      {"label":"Water 6 glasses"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=your-log-today"},
+      {"label":"Tuesday, 24 November","href":"/patient/today?step=tuesday-24-november-3","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / Quick log: Today","href":"/patient/log?step=your-log-today"}
+    ]
+  },
+  "today-3": {
+    "key": "S0569",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Today",
+    "subtitle": "Review your sleep and the next entry in your log.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Time asleep","7 h 40 m"],["Next up","Log weight"]]}
+    ],
+    "actions": [
+      {"label":"Your score","href":"/patient/today?step=your-score"},
+      {"label":"Muscle Age 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age 56","href":"/patient/twin?step=biological-age"},
+      {"label":"Open readiness","href":"/patient/today?step=daily-brief-2"},
+      {"label":"Open next up","href":"/patient/devices?step=add-a-measurement"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Daily brief","href":"/patient/today?step=daily-brief-2"},
+      {"label":"Choose day","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Health trends","href":"/patient/today?step=health-trends"},
+      {"label":"Your streak","href":"/patient/today?step=your-streak-2"},
+      {"label":"View report","href":"/patient/today?step=blood-report"},
+      {"label":"Quick actions","href":"/patient/log?step=health-trends"},
+      {"label":"Reminders","href":"/patient/account?step=reminders"},
+      {"label":"Today"},
+      {"label":"Back to Today","href":"/patient/today"},
+      {"label":"Mode suggestion","href":"/patient/plans?step=try-recovery-mode","alternate":true},
+      {"label":"Welcome back","href":"/patient/today?step=welcome-back-3","alternate":true},
+      {"label":"Stale device data","href":"/patient/today?step=your-data-is-a-day-old","alternate":true},
+      {"label":"Open Readiness","href":"/patient/today?step=daily-brief-2"},
+      {"label":"Open Next up","href":"/patient/devices?step=add-a-measurement"}
+    ]
+  },
+  "browse-daily-history": {
+    "key": "S0570",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Browse daily history",
+    "subtitle": "Choose a day to review your entries.",
+    "blocks": [
+      {"kind":"details","rows":[["View","Daily log"]]}
+    ],
+    "actions": [
+      {"label":"Muscle Age 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age 56","href":"/patient/twin?step=biological-age"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"S"},
+      {"label":"M"},
+      {"label":"T"},
+      {"label":"T · 2"},
+      {"label":"F"},
+      {"label":"S · 2"},
+      {"label":"Tuesday, 24 November","href":"/patient/today?step=tuesday-24-november-3","alternate":true},
+      {"label":"Today, Wednesday"}
+    ]
+  },
+  "muscle-age": {
+    "key": "S0571",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Muscle age",
+    "subtitle": "Review the estimate alongside the body systems it uses.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Systems included","7 of 7"]]}
+    ],
+    "actions": [
+      {"label":"Open muscle age","href":"/patient/twin?step=body-systems"},
+      {"label":"RFF Renal Filtration Factor 2.96"},
+      {"label":"CF Cardiometabolic Function 2.72"},
+      {"label":"MHF Musculoskeletal Health Factotor 5.78"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=browse-daily-history"},
+      {"label":"M","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"F","href":"/patient/today?step=browse-daily-history"},
+      {"label":"S · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today, Wednesday"},
+      {"label":"Today","href":"/patient/today","alternate":true},
+      {"label":"Open Muscle age","href":"/patient/twin?step=body-systems"}
+    ]
+  },
+  "blood-report": {
+    "key": "S0580",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Blood report",
+    "subtitle": "Apollo Diagnostics · 12 November",
+    "blocks": [
+      {"kind":"details","rows":[["Within range","58 of 61"],["Vitamin D","18 ng/mL"]]}
+    ],
+    "actions": [
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Open blood report"},
+      {"label":"Vitamin D Below range, 30 to 100 18 ng/mL"},
+      {"label":"hs-CRP Above range, under 3 3.4 mg/L"},
+      {"label":"HbA1c Above range, under 5.7 5.9%"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=browse-daily-history"},
+      {"label":"M","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"F","href":"/patient/today?step=browse-daily-history"},
+      {"label":"S · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today, Wednesday"},
+      {"label":"Results ready","href":"/patient/today?step=your-results-are-ready","alternate":true},
+      {"label":"Open the blood report"}
+    ]
+  },
+  "your-streak-2": {
+    "key": "S0582",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your streak",
+    "subtitle": "Review consecutive days with a synced night.",
+    "blocks": [
+      {"kind":"details","rows":[["Current streak","12 days"]]}
+    ],
+    "actions": [
+      {"label":"Streak days","href":"/patient/today?step=streak-days"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=browse-daily-history"},
+      {"label":"M","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"F","href":"/patient/today?step=browse-daily-history"},
+      {"label":"S · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today, Wednesday"},
+      {"label":"Streak","href":"/patient/today?step=your-streak","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "daily-brief-2": {
+    "key": "S0583",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Daily brief",
+    "subtitle": "Review the latest change in your sleep.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","40 min shorter"],["Comparison","14 nights"]]}
+    ],
+    "actions": [
+      {"label":"Open daily brief","href":"/patient/today?step=daily-brief"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=browse-daily-history"},
+      {"label":"M","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"F","href":"/patient/today?step=browse-daily-history"},
+      {"label":"S · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today, Wednesday"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "health-trends": {
+    "key": "S0584",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Health trends",
+    "subtitle": "Compare your latest readings with the last two weeks.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"details","rows":[["Sleep last night","7 h 40 m"],["Comparison","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Open appointment","href":"/patient/account?step=my-bookings"},
+      {"label":"Muscle Age 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age 56","href":"/patient/twin?step=biological-age"},
+      {"label":"View family","href":"/patient/today?step=health-trends"},
+      {"label":"Resting heart rate","href":"/patient/metrics?step=resting-heart-rate-4"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Score and tasks due","href":"/patient/today?step=due-today","alternate":true},
+      {"label":"Appointment reminder on","href":"/patient/account?step=reminders"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Trends, family and streaks","href":"/patient/today?step=your-recent-readings","alternate":true}
+    ]
+  },
+  "welcome-back-3": {
+    "key": "S0587",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Welcome back",
+    "subtitle": "Your earlier history is still available.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"details","rows":[["Time away","9 days"]]}
+    ],
+    "actions": [
+      {"label":"See today","href":"/patient/today?step=today-3"},
+      {"label":"Remind me later","href":"/patient/account?step=reminders"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Welcome back","href":"/patient/today?step=welcome-back","alternate":true},
+      {"label":"See today","href":"/patient/today?step=today-4"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "your-data-is-a-day-old": {
+    "key": "S0588",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Your data is a day old",
+    "subtitle": "Check your watch connection and retry the sync.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"details","rows":[["Watch","Last synced yesterday"]]}
+    ],
+    "actions": [
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Open sources","href":"/patient/account?step=connected-sources"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Data is a day old","href":"/patient/today?step=your-readings-are-delayed","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "streak-days": {
+    "key": "S0597",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Streak days",
+    "subtitle": "Review days with a sync and days without one.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"details","rows":[["Period","Last 14 days"]]}
+    ],
+    "actions": [
+      {"label":"Open streak days","href":"/patient/today?step=today-2"},
+      {"label":"Mon Synced","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Tue Synced","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Wed Synced","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Thu Synced","href":"/patient/today?step=browse-daily-history"}
+    ],
+    "more": [
+      {"label":"Fri Missed","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Sat Synced","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back to Streak card","href":"/patient/today?step=your-streak-2"},
+      {"label":"Streak","href":"/patient/today?step=your-streak","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "today-4": {
+    "key": "S0869",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "TODAY",
+    "title": "Today",
+    "subtitle": "Review your sleep and heart rate variability.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Form score","76"],["Status","Steady"]]}
+    ],
+    "actions": [
+      {"label":"Your score","href":"/patient/today?step=your-score"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Open readiness","href":"/patient/today?step=daily-brief-2"},
+      {"label":"Open next up","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Daily brief","href":"/patient/today?step=daily-brief-2"},
+      {"label":"Choose day","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Health trends","href":"/patient/today?step=health-trends"},
+      {"label":"Muscle Age","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age","href":"/patient/twin?step=biological-age"},
+      {"label":"Your streak","href":"/patient/today?step=your-streak-2"},
+      {"label":"View report","href":"/patient/today?step=blood-report"},
+      {"label":"Quick actions","href":"/patient/log?step=health-trends"},
+      {"label":"Reminders","href":"/patient/account?step=reminders"},
+      {"label":"Today"},
+      {"label":"Today · 2"},
+      {"label":"Back to Today","href":"/patient/today"},
+      {"label":"Mode suggestion","href":"/patient/plans?step=try-recovery-mode","alternate":true},
+      {"label":"Welcome back","href":"/patient/today?step=welcome-back-3","alternate":true},
+      {"label":"Stale device data","href":"/patient/today?step=your-data-is-a-day-old","alternate":true}
+    ]
+  }
+}

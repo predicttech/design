@@ -1,0 +1,99 @@
+{
+  "index": {
+    "key": "B05",
+    "role": "FRONT DESK",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Record arrival",
+    "subtitle": "Confirm the appointment. Reception sees the booking status only.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Confirmed day","$visitDay"],["Time · IST","$visitTime"],["Arrival","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Record arrival","href":"/patient/sharing?step=review-sharing"}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Back","href":"/assignments"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Appointment mismatch","href":"/front-desk?step=check-the-appointment","alternate":true}
+    ]
+  },
+  "record-arrival": {
+    "key": "B18",
+    "role": "FRONT DESK",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Record arrival",
+    "subtitle": "Check the booking before confirming arrival.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Confirmed day","$visitDay"],["Time · IST","$visitTime"],["Arrival","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Record arrival","href":"/patient/sharing?step=how-are-you-today"}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=check-in-at-reception"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Appointment mismatch","href":"/front-desk?step=check-the-original-appointment","alternate":true}
+    ]
+  },
+  "check-the-appointment": {
+    "key": "N13",
+    "role": "FRONT DESK",
+    "icon": "pulse",
+    "section": "ARRIVAL",
+    "title": "Check the appointment",
+    "subtitle": "This visit is assigned to a different time. Confirm the booking before marking arrival.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Day","$visitDay"],["Time · IST","$visitTime"],["Doctor","$visitDoctor"],["Arrival","Not recorded"],["Visible to reception","Booking status only"]]}
+    ],
+    "actions": [
+      {"label":"Look up appointment","href":"/front-desk"},
+      {"label":"Ask clinic to review","href":"/requests","effects":[{"set":"requestDay","value":{"ref":"visitDay"}},{"set":"requestTime","value":{"ref":"visitTime"}},{"set":"requestClinic","value":{"ref":"visitClinic"}},{"set":"requestDoctor","value":{"ref":"visitDoctor"}},{"set":"requestOwner","value":{"ref":"visitDoctor"}},{"set":"requestStatus","value":"Awaiting review"},{"set":"requestReason","value":"Required"},{"go":"/requests"}]}
+    ],
+    "more": []
+  },
+  "confirm-arrival": {
+    "key": "N64",
+    "role": "FRONT DESK",
+    "icon": "pulse",
+    "section": "ARRIVAL",
+    "title": "Confirm arrival",
+    "subtitle": "Match the patient to the current appointment with the assigned doctor before recording arrival. Only the booking is visible here.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Doctor","$visitDoctor"],["Confirmed day","$visitDay"],["Time · IST","$visitTime"],["Arrival","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Record arrival","href":"/patient/sharing?step=how-are-you-today"},
+      {"label":"Return to sharing choice","href":"/patient/privacy?step=share-before-your-visit"}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Details do not match","href":"/front-desk?step=check-the-appointment","alternate":true}
+    ]
+  },
+  "check-the-original-appointment": {
+    "key": "N65",
+    "role": "FRONT DESK",
+    "icon": "pulse",
+    "section": "ARRIVAL",
+    "title": "Check the original appointment",
+    "subtitle": "The booking could not be matched. Keep the original doctor until the clinic confirms a change.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Dr A. Sen"],["Clinic","$visitClinic"],["Day","$visitDay"],["Time · IST","$visitTime"],["Arrival","Not recorded"],["Visible to reception","Booking status only"]]}
+    ],
+    "actions": [
+      {"label":"Look up the original booking","href":"/front-desk?step=record-arrival"},
+      {"label":"Ask the clinic to review","href":"/requests","effects":[{"set":"requestDay","value":{"ref":"visitDay"}},{"set":"requestTime","value":{"ref":"visitTime"}},{"set":"requestClinic","value":{"ref":"visitClinic"}},{"set":"requestDoctor","value":"Dr A. Sen"},{"set":"requestOwner","value":"Dr A. Sen"},{"set":"requestStatus","value":"Awaiting review"},{"set":"requestReason","value":"Required"},{"go":"/requests"}]}
+    ],
+    "more": []
+  }
+}

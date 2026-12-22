@@ -1,0 +1,347 @@
+{
+  "index": {
+    "key": "D030",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "New patient",
+    "subtitle": "Review all seven sections with the patient before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Study ID","PR-DEMO1"],["Before linking","Confirm consent, identity and appointment."]]}
+    ],
+    "actions": [
+      {"label":"Review profile"},
+      {"label":"Consent"},
+      {"label":"Patient details"},
+      {"label":"Body measures"},
+      {"label":"The problem"}
+    ],
+    "more": [
+      {"label":"Joints and nerves"},
+      {"label":"Health and medicines"},
+      {"label":"Exercise preferences"},
+      {"label":"Dashboard","href":"/clinic"},
+      {"label":"Save and link to visit","href":"/visits?step=whats-next-for-asha"},
+      {"label":"Start over"},
+      {"label":"Missing answer"},
+      {"label":"Right"},
+      {"label":"Left"},
+      {"label":"Both"},
+      {"label":"Yes"},
+      {"label":"No"},
+      {"label":"None"},
+      {"label":"Cane"},
+      {"label":"Crutches"}
+    ]
+  },
+  "edit-profile": {
+    "key": "D037",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Edit profile",
+    "subtitle": "Changes are saved as a new version. Earlier answers stay in profile history.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Review","All seven sections"],["After saving","Today’s check"]]}
+    ],
+    "actions": [
+      {"label":"Review changes"},
+      {"label":"Consent"},
+      {"label":"Patient details"},
+      {"label":"Body measures"},
+      {"label":"The problem"}
+    ],
+    "more": [
+      {"label":"Joints and nerves"},
+      {"label":"Health and medicines"},
+      {"label":"Exercise preferences"},
+      {"label":"Return to cleared visit","href":"/body-map"},
+      {"label":"Save new version","href":"/visits?step=todays-check"},
+      {"label":"Cancel edit","href":"/visits?step=todays-check"},
+      {"label":"Missing answer"},
+      {"label":"Right"},
+      {"label":"Left"},
+      {"label":"Both"},
+      {"label":"Yes"},
+      {"label":"No"},
+      {"label":"None"},
+      {"label":"Cane"},
+      {"label":"Crutches"}
+    ]
+  },
+  "whats-next-for-asha": {
+    "key": "D044",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "What’s next for Asha?",
+    "subtitle": "Profile saved / New visit",
+    "blocks": [
+      {"kind":"details","rows":[["Choose the next step","Start an assessment or prepare an order or plan for this visit."],["Asha Menon","PR-DEMO1"],["Profile linked","Your answers are saved as version 1."],["Appointment","18 December"]]}
+    ],
+    "actions": [
+      {"label":"Start the assessment","href":"/visits?step=todays-check"},
+      {"label":"Open the e-prescription","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"go":"/prescriptions?step=write-a-prescription"}]},
+      {"label":"Write your own plan","href":"/visits?step=todays-check-2"}
+    ],
+    "more": []
+  },
+  "todays-check": {
+    "key": "D045",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Today’s check",
+    "subtitle": "Review the current visit before opening the body map.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1 · Returning patient"],["Visit profile","Current version"],["Falls and symptoms","Review with the patient"]]}
+    ],
+    "actions": [
+      {"label":"Check and open the body map","href":"/body-map"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"},
+      {"label":"Review required","href":"/visits?step=review-todays-limits"},
+      {"label":"Testing stopped","href":"/visits?step=testing-on-hold"}
+    ],
+    "more": [
+      {"label":"Shoulder X-ray needed","href":"/visits?step=shoulder-x-ray"},
+      {"label":"Profile incomplete","href":"/visits?step=complete-the-profile"},
+      {"label":"Existing hold","href":"/visits?step=review-open-flags","alternate":true},
+      {"label":"Password rejected","href":"/visits?step=review-open-flags","alternate":true},
+      {"label":"Yes"},
+      {"label":"No"},
+      {"label":"At rest"},
+      {"label":"With activity"}
+    ]
+  },
+  "todays-check-2": {
+    "key": "D046",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Today’s check",
+    "subtitle": "Complete the visit review before writing a plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Pain today","2 of 10"],["New symptoms","No"],["Next step","Manual plan"]]}
+    ],
+    "actions": [
+      {"label":"Complete check · passed","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Update profile","href":"/visits?step=edit-profile"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Testing stopped","href":"/visits?step=testing-on-hold"}
+    ],
+    "more": [
+      {"label":"Pain · 0"},
+      {"label":"Pain · 1"},
+      {"label":"Pain · 2"},
+      {"label":"Pain · 3"},
+      {"label":"Pain · 4"},
+      {"label":"Pain · 5"},
+      {"label":"Pain · 6"},
+      {"label":"Pain · 7"},
+      {"label":"Pain · 8"},
+      {"label":"Pain · 9"},
+      {"label":"Pain · 10"},
+      {"label":"No new symptoms"},
+      {"label":"New symptoms"},
+      {"label":"Yes"},
+      {"label":"No"},
+      {"label":"At rest"},
+      {"label":"With activity"}
+    ]
+  },
+  "complete-the-profile": {
+    "key": "D047",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Complete the profile",
+    "subtitle": "Review unanswered required items in the highlighted section.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Profile version","1"],["Status","Incomplete"]]}
+    ],
+    "actions": [
+      {"label":"Update profile","href":"/visits?step=edit-profile"},
+      {"label":"Patients","href":"/clinic"}
+    ],
+    "more": []
+  },
+  "review-todays-limits": {
+    "key": "D048",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Review today’s limits",
+    "subtitle": "Check the restrictions recorded in the visit answers before continuing.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Assessment","Knee"],["Safety checks","Recorded"],["Visit","18 Dec 2026"]]}
+    ],
+    "actions": [
+      {"label":"Continue to the body map","href":"/body-map"},
+      {"label":"Back to the answers","href":"/visits?step=todays-check"}
+    ],
+    "more": [
+      {"label":"Review open holds","href":"/updates?step=review-a-hold"}
+    ]
+  },
+  "review-open-flags": {
+    "key": "D049",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Review open flags",
+    "subtitle": "The hold stays active until the next check passes.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Check","Pending"],["Clearance","Record a reason for each flag."]]}
+    ],
+    "actions": [
+      {"label":"Review answers","href":"/visits?step=todays-check"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Hold remains","href":"/visits?step=testing-on-hold"}
+    ],
+    "more": [
+      {"label":"Back to the answers","href":"/visits?step=todays-check"},
+      {"label":"Review open holds","href":"/updates?step=review-a-hold"}
+    ]
+  },
+  "testing-on-hold": {
+    "key": "D050",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Testing on hold",
+    "subtitle": "The visit result is recorded.",
+    "blocks": [
+      {"kind":"details","rows":[["Cannot start an assessment","Review the visit answers and any outstanding flags."],["Testing access","Locked"],["Asha Menon","PR-DEMO1"],["Visit date","18 December"],["Review status","Required"]]}
+    ],
+    "actions": [
+      {"label":"Back to the answers","href":"/visits?step=todays-check"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Prescription needed","href":"/visits?step=shoulder-x-ray"}
+    ],
+    "more": [
+      {"label":"Review open holds","href":"/updates?step=review-a-hold"}
+    ]
+  },
+  "shoulder-x-ray": {
+    "key": "D051",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Shoulder X-ray",
+    "subtitle": "The shoulder protocol stays on hold until the result is reviewed.",
+    "blocks": [
+      {"kind":"details","rows":[["Order type","Imaging"],["Test","Shoulder X-ray"],["Status","Awaiting result"]]}
+    ],
+    "actions": [
+      {"label":"Record the result","href":"/visits?step=record-the-imaging-result"},
+      {"label":"Prescribe X-ray","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"go":"/prescriptions?step=write-a-prescription"}]},
+      {"label":"Open the referral","href":"/prescriptions"}
+    ],
+    "more": [
+      {"label":"JPEG"},
+      {"label":"PNG"},
+      {"label":"PDF"},
+      {"label":"Open prescription","href":"/prescriptions"},
+      {"label":"Back to visit check","href":"/visits?step=todays-check"}
+    ]
+  },
+  "record-the-imaging-result": {
+    "key": "D052",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Record the imaging result",
+    "subtitle": "Shoulder X-ray · Result entry",
+    "blocks": [
+      {"kind":"details","rows":[["Reported by","Clinic"],["Date of test","18 December"],["Result","$imagingResult"],["Attachment format","JPEG"]]},
+      {"kind":"heading","text":"Imaging result"},
+      {"kind":"choices","text":"Imaging result","items":[{"label":"No fracture recorded","effects":[{"set":"resultRecorded","value":true},{"set":"referralRecorded","value":false},{"set":"imagingResult","value":"No fracture recorded"}]},{"label":"Referral needed","effects":[{"set":"resultRecorded","value":false},{"set":"referralRecorded","value":true},{"set":"imagingResult","value":"Referral needed"}]}]}
+    ],
+    "actions": [
+      {"label":"Referral required","href":"/visits?step=referral-required","effects":[{"branches":[[["AND",{"ref":"referralRecorded"},["NOT",{"ref":"resultRecorded"}]],[{"set":"resultRecorded","value":false},{"set":"referralRecorded","value":false},{"set":"imagingResult","value":"Choose a result"},{"go":"/visits?step=referral-required"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Review the result first. This route is for an example that needs a referral."}]]]}]},
+      {"label":"Record the result · cleared","href":"/visits?step=imaging-reviewed","effects":[{"branches":[[["AND",{"ref":"resultRecorded"},["NOT",{"ref":"referralRecorded"}]],[{"set":"resultRecorded","value":false},{"set":"referralRecorded","value":false},{"set":"imagingResult","value":"Choose a result"},{"go":"/visits?step=imaging-reviewed"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Review the result first. A result that needs a referral must follow the referral path."}]]]}]}
+    ],
+    "more": [
+      {"label":"JPEG"},
+      {"label":"PNG"},
+      {"label":"PDF"},
+      {"label":"Open prescription","href":"/prescriptions","effects":[{"set":"resultRecorded","value":false},{"set":"referralRecorded","value":false},{"set":"imagingResult","value":"Choose a result"},{"go":"/prescriptions"}]},
+      {"label":"Back to visit check","href":"/visits?step=todays-check","effects":[{"set":"resultRecorded","value":false},{"set":"referralRecorded","value":false},{"set":"imagingResult","value":"Choose a result"},{"go":"/visits?step=todays-check"}]}
+    ]
+  },
+  "imaging-reviewed": {
+    "key": "D053",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Imaging reviewed",
+    "subtitle": "Shoulder assessment / Result recorded",
+    "blocks": [
+      {"kind":"details","rows":[["Result recorded","Return to the visit check before starting the protocol."],["Imaging","Shoulder X-ray"],["Review","Complete"]]}
+    ],
+    "actions": [
+      {"label":"Start shoulder protocol","href":"/visits?step=todays-check"}
+    ],
+    "more": []
+  },
+  "referral-required": {
+    "key": "D054",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Referral required",
+    "subtitle": "Review the referral document before leaving the visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Shoulder protocol","Locked"],["Imaging result","Recorded"],["Status","Referral needed"]]}
+    ],
+    "actions": [
+      {"label":"Open the referral","href":"/prescriptions"}
+    ],
+    "more": []
+  },
+  "profile-history": {
+    "key": "D055",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Profile history",
+    "subtitle": "Asha Menon · PR-DEMO1",
+    "blocks": [
+      {"kind":"details","rows":[["v2 · 18 Dec","Dr Shah · Updated exercise preferences"],["v1 · 06 Dec","Dr Shah"],["Storage","On this device"],["Visits","2"]]}
+    ],
+    "actions": [
+      {"label":"Review current profile","href":"/visits?step=edit-profile"},
+      {"label":"Delete patient record","href":"/visits?step=delete-local-record"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Body map","href":"/body-map"},
+      {"label":"Task Library","href":"/protocols"}
+    ],
+    "more": [
+      {"label":"Dr Priya Shah"},
+      {"label":"Dr Test"},
+      {"label":"Visits and reports","href":"/reports"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"},
+      {"label":"Prescriptions","href":"/prescriptions"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"}
+    ]
+  },
+  "delete-local-record": {
+    "key": "D056",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PROFILE & VISIT CHECKS",
+    "title": "Delete local record?",
+    "subtitle": "Review the selected patient before continuing.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["This cannot be undone","Deleting the patient record removes it from this device."],["Saved versions","2"],["Visit records","2"],["Local storage","Keep the record to return to profile history without making changes."]]}
+    ],
+    "actions": [
+      {"label":"Keep record","href":"/visits?step=profile-history"},
+      {"label":"Confirm deletion","href":"/clinic"},
+      {"label":"Could not delete","href":"/visits?step=profile-history"}
+    ],
+    "more": []
+  }
+}

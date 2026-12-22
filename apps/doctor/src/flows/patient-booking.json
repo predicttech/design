@@ -1,0 +1,363 @@
+{
+  "index": {
+    "key": "P001",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Your clinic code",
+    "subtitle": "Enter the six characters your clinic gave you.",
+    "blocks": [
+      {"kind":"notice","text":"Clinic invitation","note":"Example code"},
+      {"kind":"code","text":"AS7N2K"},
+      {"kind":"details","rows":[["Invitation","Demo clinic"]]}
+    ],
+    "actions": [
+      {"label":"Continue · visit and doctor linked","href":"/patient/plan","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/plan"}]},
+      {"label":"No assigned doctor","href":"/patient/booking?step=waiting-for-a-doctor","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/booking?step=waiting-for-a-doctor"}]}
+    ],
+    "more": [
+      {"label":"Values / Character 1"},
+      {"label":"No booked visit","href":"/patient/booking?step=book-a-visit","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/booking?step=book-a-visit"}],"alternate":true},
+      {"label":"Invalid or used code","href":"/patient/booking?step=check-your-code","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/booking?step=check-your-code"}],"alternate":true},
+      {"label":"Visit already requested","href":"/patient/booking?step=visit-requested","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/booking?step=visit-requested"}],"alternate":true},
+      {"label":"Booked · doctor unavailable","href":"/patient/booking?step=upcoming-visit","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/booking?step=upcoming-visit"}],"alternate":true},
+      {"label":"Previously declined","href":"/patient/booking?step=choose-another-visit","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/booking?step=choose-another-visit"}],"alternate":true},
+      {"label":"Use a clinic invitation","href":"/patient/sharing","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/sharing"}]},
+      {"label":"Open Predict","href":"/patient/access","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/access"}]}
+    ]
+  },
+  "check-your-code": {
+    "key": "P002",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Check your code",
+    "subtitle": "Check the six characters with your clinic and try again.",
+    "blocks": [
+      {"kind":"details","rows":[["Invitation code","Not accepted"]]}
+    ],
+    "actions": [
+      {"label":"Edit code","href":"/patient/booking"}
+    ],
+    "more": [
+      {"label":"Enter a new code","href":"/patient/booking"}
+    ]
+  },
+  "waiting-for-a-doctor": {
+    "key": "P003",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Waiting for a doctor",
+    "subtitle": "Your clinic needs to link a doctor to your record.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor","Not linked"],["Visit","Not booked"],["Clinic","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Pick a clinic, day and time","href":"/patient/booking?step=book-a-visit"},
+      {"label":"Sign out","href":"/patient/booking"},
+      {"label":"Signed order available","href":"/patient/booking?step=tests-before-your-visit"}
+    ],
+    "more": [
+      {"label":"Predict Test Clinic"},
+      {"label":"No clinic available"},
+      {"label":"Choose a clinic","href":"/patient/booking?step=book-a-visit"},
+      {"label":"Review new doctor","href":"/patient/booking?step=your-doctor-has-changed"}
+    ]
+  },
+  "book-a-visit": {
+    "key": "P004",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Book a visit",
+    "subtitle": "Pick a clinic, a day and an available time.",
+    "blocks": [
+      {"kind":"heading","text":"Choose a clinic"},
+      {"kind":"choices","text":"Choose a clinic","items":[{"label":"Predict Test Clinic","effects":[{"branches":[[["NOT_EQUAL",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"pickDay","value":"Choose a day"},{"set":"pickTime","value":"Choose a time"},{"set":"busy0","value":false},{"set":"busy1","value":false},{"set":"busy2","value":false},{"set":"busy3","value":false}]],[true,[]]]}]},{"label":"Another clinic","effects":[{"branches":[[["NOT_EQUAL",{"ref":"pickClinic"},"Another clinic"],[{"set":"pickClinic","value":"Another clinic"},{"set":"pickDay","value":"Choose a day"},{"set":"pickTime","value":"Choose a time"},{"set":"busy0","value":false},{"set":"busy1","value":false},{"set":"busy2","value":false},{"set":"busy3","value":false}]],[true,[]]]}]}]},
+      {"kind":"heading","text":"December 2026"},
+      {"kind":"choices","text":"Choose a day","items":[{"label":"14","effects":[{"branches":[[["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickDay","value":"Mon 14 Dec"},{"set":"busy0","value":{"ref":"busy0_14_0"}},{"set":"busy1","value":{"ref":"busy0_14_1"}},{"set":"busy2","value":{"ref":"busy0_14_2"}},{"set":"busy3","value":{"ref":"busy0_14_3"}}]],[true,[{"set":"pickDay","value":"Mon 14 Dec"},{"set":"busy0","value":{"ref":"busy1_14_0"}},{"set":"busy1","value":{"ref":"busy1_14_1"}},{"set":"busy2","value":{"ref":"busy1_14_2"}},{"set":"busy3","value":{"ref":"busy1_14_3"}}]]]}]},{"label":"15","effects":[{"branches":[[["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickDay","value":"Tue 15 Dec"},{"set":"busy0","value":{"ref":"busy0_15_0"}},{"set":"busy1","value":{"ref":"busy0_15_1"}},{"set":"busy2","value":{"ref":"busy0_15_2"}},{"set":"busy3","value":{"ref":"busy0_15_3"}}]],[true,[{"set":"pickDay","value":"Tue 15 Dec"},{"set":"busy0","value":{"ref":"busy1_15_0"}},{"set":"busy1","value":{"ref":"busy1_15_1"}},{"set":"busy2","value":{"ref":"busy1_15_2"}},{"set":"busy3","value":{"ref":"busy1_15_3"}}]]]}]},{"label":"16","effects":[{"branches":[[["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickDay","value":"Wed 16 Dec"},{"set":"busy0","value":{"ref":"busy0_16_0"}},{"set":"busy1","value":{"ref":"busy0_16_1"}},{"set":"busy2","value":{"ref":"busy0_16_2"}},{"set":"busy3","value":{"ref":"busy0_16_3"}}]],[true,[{"set":"pickDay","value":"Wed 16 Dec"},{"set":"busy0","value":{"ref":"busy1_16_0"}},{"set":"busy1","value":{"ref":"busy1_16_1"}},{"set":"busy2","value":{"ref":"busy1_16_2"}},{"set":"busy3","value":{"ref":"busy1_16_3"}}]]]}]},{"label":"17","effects":[{"branches":[[["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickDay","value":"Thu 17 Dec"},{"set":"busy0","value":{"ref":"busy0_17_0"}},{"set":"busy1","value":{"ref":"busy0_17_1"}},{"set":"busy2","value":{"ref":"busy0_17_2"}},{"set":"busy3","value":{"ref":"busy0_17_3"}}]],[true,[{"set":"pickDay","value":"Thu 17 Dec"},{"set":"busy0","value":{"ref":"busy1_17_0"}},{"set":"busy1","value":{"ref":"busy1_17_1"}},{"set":"busy2","value":{"ref":"busy1_17_2"}},{"set":"busy3","value":{"ref":"busy1_17_3"}}]]]}]},{"label":"18","effects":[{"branches":[[["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}}]],[true,[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"busy0","value":{"ref":"busy1_18_0"}},{"set":"busy1","value":{"ref":"busy1_18_1"}},{"set":"busy2","value":{"ref":"busy1_18_2"}},{"set":"busy3","value":{"ref":"busy1_18_3"}}]]]}]},{"label":"19","effects":[{"branches":[[["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickDay","value":"Sat 19 Dec"},{"set":"busy0","value":{"ref":"busy0_19_0"}},{"set":"busy1","value":{"ref":"busy0_19_1"}},{"set":"busy2","value":{"ref":"busy0_19_2"}},{"set":"busy3","value":{"ref":"busy0_19_3"}}]],[true,[{"set":"pickDay","value":"Sat 19 Dec"},{"set":"busy0","value":{"ref":"busy1_19_0"}},{"set":"busy1","value":{"ref":"busy1_19_1"}},{"set":"busy2","value":{"ref":"busy1_19_2"}},{"set":"busy3","value":{"ref":"busy1_19_3"}}]]]}]},{"label":"20","effects":[{"branches":[[["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickDay","value":"Sun 20 Dec"},{"set":"busy0","value":{"ref":"busy0_20_0"}},{"set":"busy1","value":{"ref":"busy0_20_1"}},{"set":"busy2","value":{"ref":"busy0_20_2"}},{"set":"busy3","value":{"ref":"busy0_20_3"}}]],[true,[{"set":"pickDay","value":"Sun 20 Dec"},{"set":"busy0","value":{"ref":"busy1_20_0"}},{"set":"busy1","value":{"ref":"busy1_20_1"}},{"set":"busy2","value":{"ref":"busy1_20_2"}},{"set":"busy3","value":{"ref":"busy1_20_3"}}]]]}]}]},
+      {"kind":"heading","text":"Choose a time · IST"},
+      {"kind":"choices","text":"Choose a time · IST","items":[{"label":"9:00 am","effects":[{"branches":[[{"ref":"busy0"},[{"set":"Selection","value":"Choose another slot"},{"set":"Result","value":"That time is taken. Your previous selection has not changed."}]],[true,[{"set":"pickTime","value":"9:00 am"}]]]}]},{"label":"10:30 am","effects":[{"branches":[[{"ref":"busy1"},[{"set":"Selection","value":"Choose another slot"},{"set":"Result","value":"That time is taken. Your previous selection has not changed."}]],[true,[{"set":"pickTime","value":"10:30 am"}]]]}]},{"label":"2:30 pm","effects":[{"branches":[[{"ref":"busy2"},[{"set":"Selection","value":"Choose another slot"},{"set":"Result","value":"That time is taken. Your previous selection has not changed."}]],[true,[{"set":"pickTime","value":"2:30 pm"}]]]}]}]},
+      {"kind":"details","rows":[["Clinic","$pickClinic"],["Day","$pickDay"],["Time · IST","$pickTime"]]}
+    ],
+    "actions": [
+      {"label":"Request selected time","href":"/patient/booking?step=visit-requested","effects":[{"branches":[[["OR",["OR",["EQUALS",{"ref":"pickDay"},"Choose a day"],["EQUALS",{"ref":"pickTime"},"Choose a time"]],["OR",["OR",["AND",["EQUALS",{"ref":"pickTime"},"9:00 am"],{"ref":"busy0"}],["AND",["EQUALS",{"ref":"pickTime"},"10:30 am"],{"ref":"busy1"}]],["OR",["AND",["EQUALS",{"ref":"pickTime"},"2:30 pm"],{"ref":"busy2"}],["AND",["EQUALS",{"ref":"pickTime"},"11:00 am"],{"ref":"busy3"}]]]],[{"set":"Selection","value":"Choose another slot"},{"set":"Result","value":"Choose a day and an available time at this clinic."}]],[true,[{"set":"visitDay","value":{"ref":"pickDay"}},{"set":"visitTime","value":{"ref":"pickTime"}},{"set":"visitClinic","value":{"ref":"pickClinic"}},{"set":"visitDoctor","value":"Dr P. Rao"},{"go":"/patient/booking?step=visit-requested"}]]]}]},
+      {"label":"Sign out","href":"/patient/booking"},
+      {"label":"Slot no longer available","href":"/patient/booking?step=choose-another-time","effects":[{"branches":[[["OR",["OR",["EQUALS",{"ref":"pickDay"},"Choose a day"],["EQUALS",{"ref":"pickTime"},"Choose a time"]],["OR",["OR",["AND",["EQUALS",{"ref":"pickTime"},"9:00 am"],{"ref":"busy0"}],["AND",["EQUALS",{"ref":"pickTime"},"10:30 am"],{"ref":"busy1"}]],["OR",["AND",["EQUALS",{"ref":"pickTime"},"2:30 pm"],{"ref":"busy2"}],["AND",["EQUALS",{"ref":"pickTime"},"11:00 am"],{"ref":"busy3"}]]]],[{"set":"slotTaken","value":false}]],[true,[{"set":"busy0","value":["OR",{"ref":"busy0"},["EQUALS",{"ref":"pickTime"},"9:00 am"]]},{"set":"busy1","value":["OR",{"ref":"busy1"},["EQUALS",{"ref":"pickTime"},"10:30 am"]]},{"set":"busy2","value":["OR",{"ref":"busy2"},["EQUALS",{"ref":"pickTime"},"2:30 pm"]]},{"set":"busy3","value":["OR",{"ref":"busy3"},["EQUALS",{"ref":"pickTime"},"11:00 am"]]},{"set":"slotTaken","value":true},{"set":"takenDay","value":{"ref":"pickDay"}},{"set":"takenTime","value":{"ref":"pickTime"}},{"set":"takenClinic","value":{"ref":"pickClinic"}},{"set":"replacement","value":"Choose a time"}]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Mon 14 Dec"],["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"]]],[{"set":"busy0_14_0","value":{"ref":"busy0"}},{"set":"busy0_14_1","value":{"ref":"busy1"}},{"set":"busy0_14_2","value":{"ref":"busy2"}},{"set":"busy0_14_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Tue 15 Dec"],["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"]]],[{"set":"busy0_15_0","value":{"ref":"busy0"}},{"set":"busy0_15_1","value":{"ref":"busy1"}},{"set":"busy0_15_2","value":{"ref":"busy2"}},{"set":"busy0_15_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Wed 16 Dec"],["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"]]],[{"set":"busy0_16_0","value":{"ref":"busy0"}},{"set":"busy0_16_1","value":{"ref":"busy1"}},{"set":"busy0_16_2","value":{"ref":"busy2"}},{"set":"busy0_16_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Thu 17 Dec"],["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"]]],[{"set":"busy0_17_0","value":{"ref":"busy0"}},{"set":"busy0_17_1","value":{"ref":"busy1"}},{"set":"busy0_17_2","value":{"ref":"busy2"}},{"set":"busy0_17_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Fri 18 Dec"],["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"]]],[{"set":"busy0_18_0","value":{"ref":"busy0"}},{"set":"busy0_18_1","value":{"ref":"busy1"}},{"set":"busy0_18_2","value":{"ref":"busy2"}},{"set":"busy0_18_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Sat 19 Dec"],["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"]]],[{"set":"busy0_19_0","value":{"ref":"busy0"}},{"set":"busy0_19_1","value":{"ref":"busy1"}},{"set":"busy0_19_2","value":{"ref":"busy2"}},{"set":"busy0_19_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Sun 20 Dec"],["EQUALS",{"ref":"pickClinic"},"Predict Test Clinic"]]],[{"set":"busy0_20_0","value":{"ref":"busy0"}},{"set":"busy0_20_1","value":{"ref":"busy1"}},{"set":"busy0_20_2","value":{"ref":"busy2"}},{"set":"busy0_20_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Mon 14 Dec"],["EQUALS",{"ref":"pickClinic"},"Another clinic"]]],[{"set":"busy1_14_0","value":{"ref":"busy0"}},{"set":"busy1_14_1","value":{"ref":"busy1"}},{"set":"busy1_14_2","value":{"ref":"busy2"}},{"set":"busy1_14_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Tue 15 Dec"],["EQUALS",{"ref":"pickClinic"},"Another clinic"]]],[{"set":"busy1_15_0","value":{"ref":"busy0"}},{"set":"busy1_15_1","value":{"ref":"busy1"}},{"set":"busy1_15_2","value":{"ref":"busy2"}},{"set":"busy1_15_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Wed 16 Dec"],["EQUALS",{"ref":"pickClinic"},"Another clinic"]]],[{"set":"busy1_16_0","value":{"ref":"busy0"}},{"set":"busy1_16_1","value":{"ref":"busy1"}},{"set":"busy1_16_2","value":{"ref":"busy2"}},{"set":"busy1_16_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Thu 17 Dec"],["EQUALS",{"ref":"pickClinic"},"Another clinic"]]],[{"set":"busy1_17_0","value":{"ref":"busy0"}},{"set":"busy1_17_1","value":{"ref":"busy1"}},{"set":"busy1_17_2","value":{"ref":"busy2"}},{"set":"busy1_17_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Fri 18 Dec"],["EQUALS",{"ref":"pickClinic"},"Another clinic"]]],[{"set":"busy1_18_0","value":{"ref":"busy0"}},{"set":"busy1_18_1","value":{"ref":"busy1"}},{"set":"busy1_18_2","value":{"ref":"busy2"}},{"set":"busy1_18_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Sat 19 Dec"],["EQUALS",{"ref":"pickClinic"},"Another clinic"]]],[{"set":"busy1_19_0","value":{"ref":"busy0"}},{"set":"busy1_19_1","value":{"ref":"busy1"}},{"set":"busy1_19_2","value":{"ref":"busy2"}},{"set":"busy1_19_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[["AND",{"ref":"slotTaken"},["AND",["EQUALS",{"ref":"pickDay"},"Sun 20 Dec"],["EQUALS",{"ref":"pickClinic"},"Another clinic"]]],[{"set":"busy1_20_0","value":{"ref":"busy0"}},{"set":"busy1_20_1","value":{"ref":"busy1"}},{"set":"busy1_20_2","value":{"ref":"busy2"}},{"set":"busy1_20_3","value":{"ref":"busy3"}}]],[true,[]]]},{"branches":[[{"ref":"slotTaken"},[{"go":"/patient/booking?step=choose-another-time"}]],[true,[{"set":"Selection","value":"Choose another slot"},{"set":"Result","value":"Choose a day and an available time at this clinic."}]]]}]},
+      {"label":"Signed order available","href":"/patient/booking?step=tests-before-your-visit"}
+    ],
+    "more": [
+      {"label":"No clinic or available times","href":"/patient/booking?step=no-times-available","alternate":true},
+      {"label":"No available times","href":"/patient/booking?step=no-times-available"},
+      {"label":"Choose a clinic","href":"/patient/sharing"}
+    ]
+  },
+  "no-times-available": {
+    "key": "P005",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "No times available",
+    "subtitle": "Check another clinic or try again later.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$pickClinic"],["Booking help","Contact your clinic."]]}
+    ],
+    "actions": [
+      {"label":"Change clinic or check again","href":"/patient/booking?step=book-a-visit"},
+      {"label":"Sign out","href":"/patient/booking"}
+    ],
+    "more": [
+      {"label":"Predict Test Clinic","effects":[{"branches":[[["NOT_EQUAL",{"ref":"pickClinic"},"Predict Test Clinic"],[{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"pickDay","value":"Choose a day"},{"set":"pickTime","value":"Choose a time"},{"set":"busy0","value":false},{"set":"busy1","value":false},{"set":"busy2","value":false},{"set":"busy3","value":false}]],[true,[]]]}]},
+      {"label":"No clinic available"},
+      {"label":"Choose a clinic","href":"/patient/booking?step=book-a-visit"}
+    ]
+  },
+  "choose-another-time": {
+    "key": "P006",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Choose another time",
+    "subtitle": "That time was taken. Your request hasn’t been sent.",
+    "blocks": [
+      {"kind":"heading","text":"Choose a time · IST"},
+      {"kind":"choices","text":"Choose a time · IST","items":[{"label":"11:00 am","effects":[{"branches":[[{"ref":"busy3"},[{"set":"Selection","value":"Choose another slot"},{"set":"Result","value":"That time is taken. Your previous selection has not changed."}]],[true,[{"set":"replacement","value":"11:00 am"}]]]}]},{"label":"2:30 pm","effects":[{"branches":[[{"ref":"busy2"},[{"set":"Selection","value":"Choose another slot"},{"set":"Result","value":"That time is taken. Your previous selection has not changed."}]],[true,[{"set":"replacement","value":"2:30 pm"}]]]}]}]},
+      {"kind":"details","rows":[["Day","$pickDay"],["Taken · IST","$takenTime"],["New time · IST","$replacement"]]}
+    ],
+    "actions": [
+      {"label":"Pick another slot","href":"/patient/booking?step=book-a-visit","effects":[{"set":"pickTime","value":{"ref":"replacement"}},{"set":"slotTaken","value":true},{"go":"/patient/booking?step=book-a-visit"}]},
+      {"label":"Sign out","href":"/patient/booking"}
+    ],
+    "more": [
+      {"label":"Return to booking","href":"/patient/booking?step=book-a-visit","effects":[{"set":"pickTime","value":{"ref":"replacement"}},{"set":"slotTaken","value":true},{"go":"/patient/booking?step=book-a-visit"}]}
+    ]
+  },
+  "visit-requested": {
+    "key": "P007",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Visit requested",
+    "subtitle": "The clinic will review your request.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Day","$visitDay"],["Time · IST","$visitTime"],["Status","Pending confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Keep this request"},
+      {"label":"Cancel this request","href":"/patient/booking?step=book-a-visit"},
+      {"label":"Sign out","href":"/patient/booking"},
+      {"label":"Clinic declines","href":"/patient/booking?step=choose-another-visit"},
+      {"label":"Clinic confirms · access ready","href":"/patient/plan"}
+    ],
+    "more": [
+      {"label":"Booked · doctor unavailable","href":"/patient/booking?step=upcoming-visit","alternate":true},
+      {"label":"Signed order available","href":"/patient/booking?step=tests-before-your-visit"},
+      {"label":"Choose another visit","href":"/patient/booking?step=book-a-visit"},
+      {"label":"Review request at clinic","href":"/assignments"}
+    ]
+  },
+  "upcoming-visit": {
+    "key": "P008",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Upcoming visit",
+    "subtitle": "Your clinic still needs to link a doctor to this visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Day","$visitDay"],["Time · IST","$visitTime"]]}
+    ],
+    "actions": [
+      {"label":"Show Before the visit"},
+      {"label":"Sign out","href":"/patient/booking"},
+      {"label":"Care becomes available","href":"/patient/plan"},
+      {"label":"Signed order available","href":"/patient/booking?step=tests-before-your-visit"}
+    ],
+    "more": [
+      {"label":"Tests and referrals","href":"/patient/booking?step=tests-before-your-visit"},
+      {"label":"Doctor linked · Review booking","href":"/patient/booking?step=your-visit-is-booked"}
+    ]
+  },
+  "choose-another-visit": {
+    "key": "P009",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Choose another visit",
+    "subtitle": "The clinic couldn’t accept this time.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Requested day","$visitDay"],["Time · IST","$visitTime"],["Next step","Choose another day or time."]]}
+    ],
+    "actions": [
+      {"label":"Pick another day and time","href":"/patient/booking?step=book-a-visit"},
+      {"label":"Sign out","href":"/patient/booking"}
+    ],
+    "more": [
+      {"label":"Find another time","href":"/patient/booking?step=book-a-visit"}
+    ]
+  },
+  "tests-before-your-visit": {
+    "key": "P010",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Tests before your visit",
+    "subtitle": "Your clinic has shared a signed order.",
+    "blocks": [
+      {"kind":"details","rows":[["Test","Shoulder X-ray"],["Signed by","Dr Priya Shah"],["Issued","18 December"],["Clinic","$visitClinic"]]}
+    ],
+    "actions": [
+      {"label":"Review booking options","href":"/patient/booking?step=book-a-visit"},
+      {"label":"Sign out","href":"/patient/booking"},
+      {"label":"Request pending","href":"/patient/booking?step=visit-requested"},
+      {"label":"Visit booked","href":"/patient/booking?step=upcoming-visit"}
+    ],
+    "more": [
+      {"label":"Not yet"},
+      {"label":"Done · 1 of 1"},
+      {"label":"Download the PDF"},
+      {"label":"Keep notices"},
+      {"label":"Email"},
+      {"label":"WhatsApp"}
+    ]
+  },
+  "your-visit-request": {
+    "key": "N01",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Your visit request",
+    "subtitle": "Your clinic will confirm the time and doctor. Your visit answers are still private.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Requested day","$visitDay"],["Time · IST","$visitTime"],["Status","Waiting for the clinic"],["Sharing","Off"]]}
+    ],
+    "actions": [
+      {"label":"Review my request","href":"/patient/booking?step=visit-requested"},
+      {"label":"Choose another time","href":"/patient/sharing?step=book-a-visit"},
+      {"label":"Review request at clinic","href":"/assignments"}
+    ],
+    "more": [
+      {"label":"Time just taken","href":"/patient/sharing?step=choose-another-time","alternate":true},
+      {"label":"Request declined","href":"/patient/booking?step=choose-another-visit","alternate":true}
+    ]
+  },
+  "your-visit-is-booked": {
+    "key": "N02",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Your visit is booked",
+    "subtitle": "Check the doctor and time before sharing. You can still change your booking.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Day","$visitDay"],["Time · IST","$visitTime"],["Assigned doctor","Dr P. Rao"],["Sharing","Off"]]}
+    ],
+    "actions": [
+      {"label":"Review sharing","href":"/patient/privacy?step=share-before-your-visit"},
+      {"label":"Change appointment","href":"/patient/booking?step=change-your-visit"},
+      {"label":"Record arrival","href":"/front-desk"}
+    ],
+    "more": [
+      {"label":"Doctor changed","href":"/patient/booking?step=your-doctor-has-changed","alternate":true}
+    ]
+  },
+  "change-your-visit": {
+    "key": "N03",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Change your visit",
+    "subtitle": "Your current time stays booked until the clinic confirms a replacement.",
+    "blocks": [
+      {"kind":"details","rows":[["Current day","$visitDay"],["Current time · IST","$visitTime"],["New request","Mon 21 Dec · 2 pm IST"]]}
+    ],
+    "actions": [
+      {"label":"Request new time","href":"/patient/booking?step=change-requested"},
+      {"label":"Cancel my visit","href":"/patient/booking?step=cancel-this-visit"},
+      {"label":"Keep my time","href":"/patient/booking?step=your-visit-is-booked"}
+    ],
+    "more": []
+  },
+  "change-requested": {
+    "key": "N04",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Change requested",
+    "subtitle": "Your original visit is still booked. We’ll show the updated time here once the clinic confirms it.",
+    "blocks": [
+      {"kind":"details","rows":[["Current day","$visitDay"],["Current time · IST","$visitTime"],["Requested","Mon 21 Dec · 2 pm"],["Time zone","India Standard Time"]]}
+    ],
+    "actions": [
+      {"label":"View current visit","href":"/patient/booking?step=your-visit-is-booked"},
+      {"label":"Review change","href":"/appointments"}
+    ],
+    "more": [
+      {"label":"Time no longer free","href":"/patient/sharing?step=choose-another-time","alternate":true}
+    ]
+  },
+  "your-doctor-has-changed": {
+    "key": "N05",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Your doctor has changed",
+    "subtitle": "Your previous choice does not carry over. Decide whether to share with the newly assigned doctor.",
+    "blocks": [
+      {"kind":"details","rows":[["Previously","Dr A. Sen"],["Now","Dr P. Rao"],["Access to your answers","Off"]]}
+    ],
+    "actions": [
+      {"label":"Review sharing","href":"/patient/privacy?step=share-before-your-visit"},
+      {"label":"Keep private","href":"/patient/privacy?step=your-answers-are-private"},
+      {"label":"Choose another time","href":"/patient/booking?step=change-your-visit"}
+    ],
+    "more": []
+  },
+  "cancel-this-visit": {
+    "key": "N06",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Cancel this visit?",
+    "subtitle": "Cancelling frees the time at the clinic. You can book again later.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Day","$visitDay"],["Time · IST","$visitTime"],["Doctor","$visitDoctor"]]}
+    ],
+    "actions": [
+      {"label":"Keep visit","href":"/patient/booking?step=your-visit-is-booked"},
+      {"label":"Cancel visit","href":"/patient/booking?step=visit-cancelled"}
+    ],
+    "more": []
+  },
+  "visit-cancelled": {
+    "key": "N08",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Visit cancelled",
+    "subtitle": "The time is available to the clinic again. No new booking has been made.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Cancelled day","$visitDay"],["Time · IST","$visitTime"],["Next visit","None"]]}
+    ],
+    "actions": [
+      {"label":"Book a visit","href":"/patient/sharing?step=book-a-visit"},
+      {"label":"Return to Care","href":"/patient/account"}
+    ],
+    "more": []
+  },
+  "your-new-time": {
+    "key": "N10",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "ACCESS & BOOKING",
+    "title": "Your new time",
+    "subtitle": "The original visit has been moved. Check in at reception when you arrive.",
+    "blocks": [
+      {"kind":"details","rows":[["Mon 21 Dec","2 pm IST"],["Clinic","$visitClinic"],["Doctor","$visitDoctor"]]}
+    ],
+    "actions": [
+      {"label":"Review sharing","href":"/patient/privacy?step=share-before-your-visit","effects":[{"set":"visitDay","value":"Mon 21 Dec"},{"set":"visitTime","value":"2 pm"},{"go":"/patient/privacy?step=share-before-your-visit"}]},
+      {"label":"Return to Care","href":"/patient/account","effects":[{"set":"visitDay","value":"Mon 21 Dec"},{"set":"visitTime","value":"2 pm"},{"go":"/patient/account"}]}
+    ],
+    "more": []
+  }
+}

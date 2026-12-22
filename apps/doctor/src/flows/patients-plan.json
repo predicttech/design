@@ -1,0 +1,30 @@
+{
+  "index": {
+    "key": "S0395",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient plan",
+    "subtitle": "Review who started each item and the current progress.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Medicines and supplements","3 active"],["Exercise","2 of 3 this week"]]}
+    ],
+    "actions": [
+      {"label":"Medicines and supplements 3 active Open","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Data","href":"/patients/data"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"More","href":"/patients/overview?step=patient-options"}
+    ],
+    "more": [
+      {"label":"Exercise 2 of 3 done this week Open","href":"/patients/exercise","effects":[{"branches":[[{"ref":"show_exercise"},[{"go":"/patients/exercise"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Nutrition Day 4. 52 of 110 g after lunch Open","href":"/patients/nutrition","effects":[{"branches":[[{"ref":"show_food"},[{"go":"/patients/nutrition"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Plan"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"}
+    ]
+  }
+}

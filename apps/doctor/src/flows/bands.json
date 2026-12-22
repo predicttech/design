@@ -1,0 +1,239 @@
+{
+  "index": {
+    "key": "D090",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Safety before placement",
+    "subtitle": "Check all three statements before continuing.",
+    "blocks": [
+      {"kind":"check","action":{"label":"The bands are unplugged from USB and run on battery. No charger is within reach, and no band is charged while it is worn.","effects":[{"set":"safety1","value":true}]},"note":"","text":"01"},
+      {"kind":"check","action":{"label":"No broken skin, wound or rash at any band site.","effects":[{"set":"safety2","value":true}]},"note":"","text":"02"},
+      {"kind":"check","action":{"label":"The participant is not connected to any mains-powered equipment.","effects":[{"set":"safety3","value":true}]},"note":"","text":"03"},
+      {"kind":"heading","text":"Review each statement in this fictional setup."}
+    ],
+    "actions": [
+      {"label":"Confirm safety","href":"/bands?step=band-placement","effects":[{"branches":[[["AND",["AND",{"ref":"safety1"},{"ref":"safety2"}],{"ref":"safety3"}],[{"set":"safety1","value":false},{"set":"safety2","value":false},{"set":"safety3","value":false},{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-placement"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Review all three statements before you continue."}]]]}]}
+    ],
+    "checks": [
+      ["safety1","01 checked"],
+      ["safety2","02 checked"],
+      ["safety3","03 checked"]
+    ],
+    "more": [
+      {"label":"All reviewed"},
+      {"label":"Review again","effects":[{"set":"safety1","value":false},{"set":"safety2","value":false},{"set":"safety3","value":false}]},
+      {"label":"Back","href":"/protocols?step=run-preview","effects":[{"set":"safety1","value":false},{"set":"safety2","value":false},{"set":"safety3","value":false},{"go":"/protocols?step=run-preview"}]}
+    ]
+  },
+  "band-placement": {
+    "key": "D091",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Band placement",
+    "subtitle": "Check each selected site before connecting.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"heading","text":"Left thigh"},
+      {"kind":"choices","text":"Left thigh","items":[{"label":"Not placed","effects":[{"set":"leftPlaced","value":false}]},{"label":"Confirmed","effects":[{"set":"leftPlaced","value":true}]}]},
+      {"kind":"heading","text":"Right thigh"},
+      {"kind":"choices","text":"Right thigh","items":[{"label":"Not placed","effects":[{"set":"rightPlaced","value":false}]},{"label":"Confirmed","effects":[{"set":"rightPlaced","value":true}]}]}
+    ],
+    "actions": [
+      {"label":"Confirm all placements","href":"/bands?step=connect-bands","effects":[{"branches":[[["AND",{"ref":"leftPlaced"},{"ref":"rightPlaced"}],[{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=connect-bands"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm both band placements."}]]]}]},
+      {"label":"Back to safety check","href":"/bands"}
+    ],
+    "checks": [
+      ["leftPlaced","Left confirmed"],
+      ["rightPlaced","Right confirmed"]
+    ],
+    "more": [
+      {"label":"Left"},
+      {"label":"Right"},
+      {"label":"Front"},
+      {"label":"Side"},
+      {"label":"Back"}
+    ]
+  },
+  "connect-bands": {
+    "key": "D092",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Connect bands",
+    "subtitle": "Connect each required band and verify its response.",
+    "blocks": [
+      {"kind":"image","text":"thigh-device"},
+      {"kind":"details","rows":[["01 · Left thigh","Connected"],["02 · Right thigh","Connected"],["Device count","2 of 2"]]}
+    ],
+    "actions": [
+      {"label":"Connect and check","href":"/bands?step=response-check","effects":[{"branches":[[["AND",["NOT",{"ref":"bandIssue"}],["NOT",{"ref":"notWorn"}]],[{"set":"needsSides","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=response-check"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm the connection and both worn bands first."}]]]}]},
+      {"label":"Disconnect","href":"/bands?step=band-disconnected","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-disconnected"}]},
+      {"label":"Back to placement","href":"/bands?step=band-placement","effects":[{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-placement"}]},
+      {"label":"All required bands ready","href":"/bands?step=band-check","effects":[{"branches":[[["AND",["AND",["NOT",{"ref":"needsSides"}],["NOT",{"ref":"bandIssue"}]],["NOT",{"ref":"notWorn"}]],[{"go":"/bands?step=band-check"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Check the connection and both bands. Repeat any outstanding side checks."}]]]}]}
+    ],
+    "more": [
+      {"label":"Connection unavailable","href":"/bands?step=band-disconnected","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-disconnected"}],"alternate":true},
+      {"label":"Connect band","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Retry","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Disconnect","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Worn","effects":[{"set":"notWorn","value":false}]},
+      {"label":"Not worn today","effects":[{"set":"notWorn","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Undo","effects":[{"set":"notWorn","value":false}]},
+      {"label":"Connecting","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Reconnecting","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Connected","effects":[{"set":"bandIssue","value":false},{"set":"reconnected","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Same band twice","effects":[{"set":"needsSides","value":true},{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Check sides","href":"/bands?step=response-check","effects":[{"branches":[[["AND",["NOT",{"ref":"bandIssue"}],["NOT",{"ref":"notWorn"}]],[{"set":"needsSides","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=response-check"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm the connection and both worn bands first."}]]]}]},
+      {"label":"Permission blocked","href":"/equipment?step=allow-band-access","alternate":true},
+      {"label":"Same band selected","href":"/equipment?step=choose-two-different-bands","alternate":true},
+      {"label":"Pairing unsupported","href":"/equipment","alternate":true}
+    ]
+  },
+  "response-check": {
+    "key": "D093",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Response check",
+    "subtitle": "Tap twice to check that each side responds.",
+    "blocks": [
+      {"kind":"image","text":"thigh-device"},
+      {"kind":"heading","text":"Left response"},
+      {"kind":"choices","text":"Left response","items":[{"label":"Unchecked","effects":[{"set":"leftResponse","value":false},{"set":"needsSides","value":true}]},{"label":"Matches","effects":[{"set":"leftResponse","value":true},{"set":"needsSides","value":true}]},{"label":"Swapped","effects":[{"set":"leftResponse","value":false},{"set":"needsSides","value":true}]}]},
+      {"kind":"heading","text":"Right response"},
+      {"kind":"choices","text":"Right response","items":[{"label":"Unchecked","effects":[{"set":"rightResponse","value":false},{"set":"needsSides","value":true}]},{"label":"Matches","effects":[{"set":"rightResponse","value":true},{"set":"needsSides","value":true}]}]},
+      {"kind":"choices","text":"Right response","items":[{"label":"No tap","effects":[{"set":"rightResponse","value":false},{"set":"needsSides","value":true}]},{"label":"Multiple","effects":[{"set":"rightResponse","value":false},{"set":"needsSides","value":true}]}]}
+    ],
+    "actions": [
+      {"label":"Ready","href":"/bands?step=band-check","effects":[{"branches":[[["AND",["AND",["AND",{"ref":"leftResponse"},{"ref":"rightResponse"}],["NOT",{"ref":"notWorn"}]],["NOT",{"ref":"bandIssue"}]],[{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"set":"needsSides","value":false},{"go":"/bands?step=band-check"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm that both bands match their selected sides."}]]]}]},
+      {"label":"Check again","href":"/bands?step=connect-bands","effects":[{"set":"needsSides","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=connect-bands"}]}
+    ],
+    "checks": [
+      ["leftResponse","Left matches"],
+      ["rightResponse","Right matches"]
+    ],
+    "more": [
+      {"label":"Start · band sides not checked","href":"/bands?step=band-check","effects":[{"branches":[[["AND",["AND",["AND",{"ref":"leftResponse"},{"ref":"rightResponse"}],["NOT",{"ref":"notWorn"}]],["NOT",{"ref":"bandIssue"}]],[{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"set":"needsSides","value":false},{"go":"/bands?step=band-check"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm that both bands match their selected sides."}]]]}]}
+    ]
+  },
+  "band-disconnected": {
+    "key": "D094",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Band disconnected",
+    "subtitle": "Reconnect band 02 and repeat the signal check.",
+    "blocks": [
+      {"kind":"image","text":"thigh-device"},
+      {"kind":"details","rows":[["01 · Left thigh","Connected"],["02 · Right thigh","Disconnected"],["Recording","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Reconnect","href":"/bands?step=connect-bands","effects":[{"set":"bandIssue","value":false},{"set":"reconnected","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=connect-bands"}]},
+      {"label":"Back to placement","href":"/bands?step=band-placement","effects":[{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-placement"}]}
+    ],
+    "more": [
+      {"label":"Connect band","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Retry","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Disconnect","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Worn","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"set":"notWorn","value":false}]},
+      {"label":"Not worn today","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"set":"notWorn","value":true}]},
+      {"label":"Undo","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"set":"notWorn","value":false}]},
+      {"label":"Connecting","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Reconnecting","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Connected","effects":[{"set":"bandIssue","value":false},{"set":"reconnected","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false}]},
+      {"label":"Same band twice","effects":[{"set":"bandIssue","value":true},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"set":"needsSides","value":true}]},
+      {"label":"Check sides","href":"/bands?step=response-check","effects":[{"branches":[[["AND",["AND",["NOT",{"ref":"bandIssue"}],["NOT",{"ref":"notWorn"}]],{"ref":"reconnected"}],[{"set":"needsSides","value":true},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=response-check"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Confirm the connection and both worn bands first."}]]]}]}
+    ]
+  },
+  "band-check": {
+    "key": "D095",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Band check",
+    "subtitle": "Confirm the band positions before starting.",
+    "blocks": [
+      {"kind":"image","text":"thigh-device"},
+      {"kind":"details","rows":[["Exercise","Quad set"],["Required bands","2"],["Signal check","Not started"]]}
+    ],
+    "actions": [
+      {"label":"Start the check","href":"/bands?step=check-in-progress"},
+      {"label":"Back to connect","href":"/bands?step=connect-bands"}
+    ],
+    "more": [
+      {"label":"No usable signal","href":"/bands?step=adjust-the-bands","alternate":true},
+      {"label":"1 of 3"},
+      {"label":"2 of 3"},
+      {"label":"Done"},
+      {"label":"Review band results","href":"/bands?step=band-check-results"}
+    ]
+  },
+  "check-in-progress": {
+    "key": "D096",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Check in progress",
+    "subtitle": "Follow the exercise shown on the patient display.",
+    "blocks": [
+      {"kind":"image","text":"thigh-device"},
+      {"kind":"details","rows":[["Current exercise","Quad set"],["Hold","00:10"],["Check","1 of 2"],["Next","Signal review"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/bands?step=band-check-results"},
+      {"label":"Cancel","href":"/bands?step=band-check"},
+      {"label":"Connection changed","href":"/bands?step=band-check"}
+    ],
+    "more": [
+      {"label":"1 of 3"},
+      {"label":"2 of 3"},
+      {"label":"Done"},
+      {"label":"Review band results","href":"/bands?step=band-check-results"}
+    ]
+  },
+  "band-check-results": {
+    "key": "D097",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Band check results",
+    "subtitle": "Review signal quality before starting.",
+    "blocks": [
+      {"kind":"details","rows":[["01 · Left thigh","Passed"],["02 · Right thigh","Passed"],["Recording","Not started"]]}
+    ],
+    "actions": [
+      {"label":"Start the assessment","href":"/assessment"},
+      {"label":"Check again","href":"/bands?step=check-in-progress"},
+      {"label":"Additional exercise needed","href":"/bands?step=band-check"},
+      {"label":"Bands need adjustment","href":"/bands?step=adjust-the-bands"}
+    ],
+    "more": [
+      {"label":"Recording failed to start · retry","href":"/bands?step=band-check","alternate":true},
+      {"label":"Next exercise","href":"/bands?step=check-in-progress"},
+      {"label":"Adjust the bands","href":"/bands?step=adjust-the-bands"},
+      {"label":"Bands re-seated · continue","href":"/bands?step=band-check"}
+    ]
+  },
+  "adjust-the-bands": {
+    "key": "D098",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "BAND SETUP",
+    "title": "Adjust the bands",
+    "subtitle": "Review the affected band before repeating the check.",
+    "blocks": [
+      {"kind":"image","text":"right-thigh-placement"},
+      {"kind":"details","rows":[["01 · Left thigh","Checked"],["02 · Right thigh","Check again"],["Band check","Paused"]]}
+    ],
+    "actions": [
+      {"label":"Bands re-seated · continue","href":"/bands?step=band-check"},
+      {"label":"Back to connect","href":"/bands?step=connect-bands"}
+    ],
+    "more": [
+      {"label":"Next exercise","href":"/bands?step=check-in-progress"},
+      {"label":"Adjust the bands"}
+    ]
+  }
+}

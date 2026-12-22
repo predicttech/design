@@ -1,0 +1,69 @@
+{
+  "index": {
+    "key": "H09",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Review today",
+    "subtitle": "Check the request and recent practice before replying.",
+    "blocks": [
+      {"kind":"details","rows":[["Today","1 of 5 · Too hard"],["Yesterday","2 of 5 cards"],["Requested","Fewer steps and a retest"]]}
+    ],
+    "actions": [
+      {"label":"Save reply and offer retest","href":"/patient/follow-up?step=your-doctor-replied"},
+      {"label":"Review the plan change","href":"/follow-up?step=review-the-revised-plan"}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=weekly-check-in"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Reply without a revision","href":"/replies"},
+      {"label":"Patient updates","href":"/updates"}
+    ]
+  },
+  "review-the-revised-plan": {
+    "key": "H19",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Review the revised plan",
+    "subtitle": "Earlier entries keep their original plan version.",
+    "blocks": [
+      {"kind":"details","rows":[["Version 1","5 cards"],["Version 2","3 cards · Draft"]]}
+    ],
+    "actions": [
+      {"label":"Approve demo plan","href":"/patient/follow-up?step=sort-3-cards-by-shape","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=sort-3-cards-by-shape"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Back","href":"/follow-up"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review plan details","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]}
+    ]
+  },
+  "review-the-stop": {
+    "key": "H21",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Review the stop",
+    "subtitle": "Finish the doctor review before requesting a new check-in. The session does not restart automatically.",
+    "blocks": [
+      {"kind":"notice","text":"Review the stop","note":"Finish the doctor review before requesting a new check-in. The session does not restart automatically."}
+    ],
+    "actions": [
+      {"label":"Review this stop","href":"/patient/follow-up?step=check-in-again"}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=visit-paused","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up?step=visit-paused"}]},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  }
+}

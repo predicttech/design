@@ -1,0 +1,1399 @@
+{
+  "index": {
+    "key": "S0185",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Plans",
+    "subtitle": "Review today’s plans and your next appointment.",
+    "blocks": [
+      {"kind":"details","rows":[["Plans","4 active"],["Due today","2"],["Usual lunch","Dal, rice and curd"]]}
+    ],
+    "actions": [
+      {"label":"Nutrition Predict’s draft, from your profile Day 4","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Log my usual lunch","href":"/patient/plans?step=lunch-saved-2"},
+      {"label":"Ask Dr. Mehta about LDL Thu 3 Dec. From your 12 Nov report","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Retest Vitamin D Reminder, your 12 Nov report March","href":"/patient/twin?step=reminder-set"}
+    ],
+    "more": [
+      {"label":"Exercise programme From your clinic 2 of 3 done","href":"/patient/plans?step=exercise-programme"},
+      {"label":"GLP-1 support You started it. Check-in Sunday Week 2","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Modes You set it Steady","href":"/patient/plans?step=modes"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Open trial","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Sun 29 Nov"},
+      {"label":"Back","href":"/patient/today?step=explore-predict"},
+      {"label":"Doctor updates the plan","href":"/patient/plans?step=your-plan-changed","alternate":true},
+      {"label":"Opening plans","href":"/patient/plans?step=opening-plans","alternate":true},
+      {"label":"Plans","href":"/patient/plans?step=active-plans","alternate":true}
+    ]
+  },
+  "nutrition-today": {
+    "key": "S0186",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Nutrition today",
+    "subtitle": "Review meals already logged and what is due next.",
+    "blocks": [
+      {"kind":"details","rows":[["Breakfast","Paneer bhurji"],["Protein so far","About 28 of 110 g"],["Lunch","Due now"]]}
+    ],
+    "actions": [
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"},
+      {"label":"More","href":"/patient/plans?step=manage-your-nutrition-plan"},
+      {"label":"Hide numbers"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"Target pending review","href":"/patient/plans?step=your-protein-goal-is-pending","alternate":true},
+      {"label":"Nutrition today","href":"/patient/plans?step=nutrition-today-2","alternate":true}
+    ]
+  },
+  "log-your-lunch": {
+    "key": "S0187",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Log your lunch",
+    "subtitle": "Choose a usual meal or enter what you ate.",
+    "blocks": [
+      {"kind":"details","rows":[["Food","Dal, rice and curd"],["Drink","Tea with milk"]]}
+    ],
+    "actions": [
+      {"label":"Save","href":"/patient/plans?step=lunch-saved"},
+      {"label":"More","href":"/patient/plans?step=manage-your-nutrition-plan"},
+      {"label":"Say it","href":"/patient/ask?step=listening-2"},
+      {"label":"Take a photo","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"Log a meal"}
+    ],
+    "more": [
+      {"label":"Hide numbers"},
+      {"label":"What did you have?"},
+      {"label":"Dal, rice, curd"},
+      {"label":"Tea with milk"},
+      {"label":"Back","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Close","href":"/patient/plans?step=nutrition-today"}
+    ]
+  },
+  "lunch-saved": {
+    "key": "S0188",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Lunch saved",
+    "subtitle": "Edit your meal or undo this entry.",
+    "blocks": [
+      {"kind":"details","rows":[["Lunch protein","About 24 g"],["Daily total","52 of 110 g"]]}
+    ],
+    "actions": [
+      {"label":"Edit","href":"/patient/plans?step=log-your-lunch"},
+      {"label":"More","href":"/patient/plans?step=manage-your-nutrition-plan"},
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"},
+      {"label":"Undo","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Hide numbers"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"Week ends","href":"/patient/plans?step=your-plan-week","alternate":true}
+    ]
+  },
+  "your-plan-week": {
+    "key": "S0189",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Your plan week",
+    "subtitle": "Review the days you logged meals and decide what to change next week.",
+    "blocks": [
+      {"kind":"details","rows":[["Plan","Nutrition"],["Days logged","5 of 7"]]}
+    ],
+    "actions": [
+      {"label":"Wednesday, open. Add a meal","href":"/patient/log?step=add-to-a-past-day"},
+      {"label":"Saturday, open. Add a meal","href":"/patient/log?step=add-to-a-past-day"},
+      {"label":"Not now","href":"/patient/plans"},
+      {"label":"Log lunch at the same time You set the time."},
+      {"label":"Plan dinner the day before For the busy days."}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Same as this week Nothing new."},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "lunch-saved-2": {
+    "key": "S0190",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Lunch saved",
+    "subtitle": "Edit your meal or undo this entry.",
+    "blocks": [
+      {"kind":"details","rows":[["Lunch protein","About 24 g"],["Daily total","52 of 110 g"]]}
+    ],
+    "actions": [
+      {"label":"Edit","href":"/patient/plans?step=log-your-lunch"},
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Ask Dr. Mehta about LDL Thu 3 Dec. From your 12 Nov report","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Retest Vitamin D Reminder, your 12 Nov report March","href":"/patient/twin?step=reminder-set"},
+      {"label":"Nutrition Predict’s draft, from your profile Day 4","href":"/patient/plans?step=nutrition-today"}
+    ],
+    "more": [
+      {"label":"Exercise programme From your clinic 2 of 3 done","href":"/patient/plans?step=exercise-programme"},
+      {"label":"GLP-1 support You started it. Check-in Sunday Week 2","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Modes You set it Steady","href":"/patient/plans?step=modes"},
+      {"label":"Undo","href":"/patient/plans"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Log my usual lunch"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Sun 29 Nov"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"Nothing else due","href":"/patient/plans?step=all-done-for-today","alternate":true}
+    ]
+  },
+  "all-done-for-today": {
+    "key": "S0191",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "All done for today",
+    "subtitle": "Your next meal is scheduled for tomorrow.",
+    "blocks": [
+      {"kind":"details","rows":[["Next up","Breakfast"]]}
+    ],
+    "actions": [
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Ask Dr. Mehta about LDL Thu 3 Dec. From your 12 Nov report","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Retest Vitamin D Reminder, your 12 Nov report March","href":"/patient/twin?step=reminder-set"},
+      {"label":"Nutrition Predict’s draft, from your profile Day 4","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Exercise programme From your clinic 2 of 3 done","href":"/patient/plans?step=exercise-programme"}
+    ],
+    "more": [
+      {"label":"GLP-1 support You started it. Check-in Sunday Week 2","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Modes You set it Steady","href":"/patient/plans?step=modes"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Sun 29 Nov"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "opening-plans": {
+    "key": "S0192",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Opening Plans",
+    "subtitle": "Your plans are loading.",
+    "blocks": [
+      {"kind":"details","rows":[["Plans","4"],["Due today","2"]]}
+    ],
+    "actions": [
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"No plans yet","href":"/patient/plans?step=no-plans-yet","alternate":true},
+      {"label":"Refresh fails","href":"/patient/plans?step=plans-could-not-refresh","alternate":true}
+    ]
+  },
+  "your-protein-goal-is-pending": {
+    "key": "S0193",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Your protein goal is pending",
+    "subtitle": "Add your latest report or ask Dr. Mehta about the pending test.",
+    "blocks": [
+      {"kind":"details","rows":[["Protein so far","About 28 g"],["Goal","Waiting for a kidney test"]]}
+    ],
+    "actions": [
+      {"label":"Ask Dr. Mehta","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"More","href":"/patient/plans?step=manage-your-nutrition-plan"},
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "add-a-plan": {
+    "key": "S0194",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Add a plan",
+    "subtitle": "Set up a plan or ask your doctor for help.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Nutrition or a supplement trial"],["Support","GLP-1"]]}
+    ],
+    "actions": [
+      {"label":"Nutrition From your profile Set up","href":"/patient/plans?step=set-up-nutrition"},
+      {"label":"Log my usual lunch","href":"/patient/plans?step=lunch-saved-2"},
+      {"label":"Supplement trial Something no doctor prescribed Set up","href":"/patient/plans?step=set-up-a-trial"},
+      {"label":"GLP-1 support If you are on one Set up","href":"/patient/plans?step=glp-1-support"},
+      {"label":"Ask my doctor They can set one Message","href":"/patient/ask?step=allow-care-team-messages"}
+    ],
+    "more": [
+      {"label":"Predict + A product we sell See","href":"/patient/plans?step=predict"},
+      {"label":"Add a plan"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"Close","href":"/patient/plans"}
+    ]
+  },
+  "set-up-nutrition": {
+    "key": "S0195",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Set up nutrition",
+    "subtitle": "Review your preferences before creating the plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Goal","Build muscle"],["Diet","Vegetarian"],["Meals per day","4"]]}
+    ],
+    "actions": [
+      {"label":"Create plan","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Goal"},
+      {"label":"Diet"},
+      {"label":"Fewer meals"},
+      {"label":"More meals"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Create plan","href":"/patient/plans?step=nutrition-today-2"},
+      {"label":"Fewer"},
+      {"label":"More"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Meals per day"}
+    ]
+  },
+  "set-up-a-trial": {
+    "key": "S0196",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Set up a trial",
+    "subtitle": "Choose the supplement and the result you want to follow.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Magnesium"],["Trial length","28 days"],["Main result","Sleep"],["Start","25 Nov 2026"]]}
+    ],
+    "actions": [
+      {"label":"Supplement","href":"/patient/plans?step=set-up-a-trial-2"},
+      {"label":"Start trial","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"Trial length"},
+      {"label":"Start date, 25 Nov 2026"},
+      {"label":"Main result"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Trial setup","href":"/patient/plans?step=set-up-your-trial","alternate":true}
+    ]
+  },
+  "glp-1-support": {
+    "key": "S0197",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "GLP-1 support",
+    "subtitle": "Copy the details from your prescription. Predict does not choose a dose.",
+    "blocks": [
+      {"kind":"details","rows":[["Medicine","Not set"],["Dose day","Sunday"],["First dose","Choose a date"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Medicine"},
+      {"label":"Dose day"},
+      {"label":"First dose"},
+      {"label":"Prescribed by a doctor"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=add-a-plan"},
+      {"label":"No prescription","href":"/patient/plans?step=keep-a-medicine-record","alternate":true},
+      {"label":"Set up GLP-1 support","href":"/patient/plans?step=set-up-glp-1-support","alternate":true}
+    ]
+  },
+  "keep-a-medicine-record": {
+    "key": "S0198",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Keep a medicine record",
+    "subtitle": "Ask a doctor to review this medicine. Dosing guidance is unavailable here.",
+    "blocks": [
+      {"kind":"details","rows":[["Prescription","Not confirmed"],["Available","Dose record and warning signs"]]}
+    ],
+    "actions": [
+      {"label":"Talk to a doctor","href":"/patient/account"},
+      {"label":"Keep the record only","href":"/patient/plans"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=glp-1-support"}
+    ]
+  },
+  "predict": {
+    "key": "S0199",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Predict +",
+    "subtitle": "Review the product information before deciding whether to start a trial.",
+    "blocks": [
+      {"kind":"details","rows":[["Product","Muscle nutrition supplement"],["Manufacturer","Contract manufacturer"]]}
+    ],
+    "actions": [
+      {"label":"Start a trial","href":"/patient/plans?step=set-up-a-trial"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Start a trial","href":"/patient/plans?step=set-up-your-trial"},
+      {"label":"Open Predict +"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Start a trial","href":"/patient/plans?step=set-up-your-trial-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "modes": {
+    "key": "S0200",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Modes",
+    "subtitle": "Choose how Predict responds while your record continues.",
+    "blocks": [
+      {"kind":"details","rows":[["Current mode","Steady"],["Other modes","Focus, Recover, Ease or Medical"]]}
+    ],
+    "actions": [
+      {"label":"Ease I want a break from all this Off","href":"/patient/today?step=ease-is-on"},
+      {"label":"Steady Getting on with it On"},
+      {"label":"Focus I am going after something Off"},
+      {"label":"Recover I am ill or injured Off"},
+      {"label":"Medical A procedure or a hospital stay Off"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"Recovery mode suggestion","href":"/patient/plans?step=try-recovery-mode","alternate":true},
+      {"label":"Recovery mode on","href":"/patient/plans?step=recovery-mode-is-on","alternate":true},
+      {"label":"Modes","href":"/patient/plans?step=choose-a-mode","alternate":true}
+    ]
+  },
+  "no-plans-yet": {
+    "key": "S0201",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "No plans yet",
+    "subtitle": "Start a plan or ask your doctor to set one up.",
+    "blocks": [
+      {"kind":"details","rows":[["Active plans","None"]]}
+    ],
+    "actions": [
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "plans-could-not-refresh": {
+    "key": "S0202",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Plans could not refresh",
+    "subtitle": "You can still use the last copy saved on this phone.",
+    "blocks": [
+      {"kind":"details","rows":[["Connection","Offline"],["Plans","Last saved copy"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/plans"},
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Ask Dr. Mehta about LDL Thu 3 Dec. From your 12 Nov report","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Retest Vitamin D Reminder, your 12 Nov report March","href":"/patient/twin?step=reminder-set"},
+      {"label":"Nutrition Predict’s draft, from your profile Day 4","href":"/patient/plans?step=nutrition-today"}
+    ],
+    "more": [
+      {"label":"Exercise programme From your clinic 2 of 3 done","href":"/patient/plans?step=exercise-programme"},
+      {"label":"GLP-1 support You started it. Check-in Sunday Week 2","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Modes You set it Steady","href":"/patient/plans?step=modes"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Sun 29 Nov"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "set-up-a-trial-2": {
+    "key": "S0203",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Set up a trial",
+    "subtitle": "Choose the supplement and the result you want to follow.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Magnesium"],["Trial length","28 days"],["Main result","Sleep"],["Start","25 Nov 2026"]]}
+    ],
+    "actions": [
+      {"label":"Start trial","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"Predict + A product we sell See","href":"/patient/plans?step=predict"},
+      {"label":"28 days trial length"},
+      {"label":"Magnesium you added it"},
+      {"label":"25 Nov 2026 starts today"}
+    ],
+    "more": [
+      {"label":"Total sleep main result, your watch"},
+      {"label":"Magnesium You added it Chosen"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Not for trials"},
+      {"label":"Another supplement Search by name Search"},
+      {"label":"Back","href":"/patient/plans?step=set-up-a-trial"},
+      {"label":"Close","href":"/patient/plans?step=set-up-a-trial"}
+    ]
+  },
+  "your-plan-changed": {
+    "key": "S0204",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Your plan changed",
+    "subtitle": "Open the updated plan to review your doctor’s changes.",
+    "blocks": [
+      {"kind":"details","rows":[["Plans","4"],["Due today","2"]]}
+    ],
+    "actions": [
+      {"label":"Nutrition Predict’s draft, from your profile Day 4","href":"/patient/plans?step=nutrition-from-your-doctor"},
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Log my usual lunch","href":"/patient/plans?step=lunch-saved-2"},
+      {"label":"Ask Dr. Mehta about LDL Thu 3 Dec. From your 12 Nov report","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Retest Vitamin D Reminder, your 12 Nov report March","href":"/patient/twin?step=reminder-set"}
+    ],
+    "more": [
+      {"label":"Exercise programme From your clinic 2 of 3 done","href":"/patient/plans?step=exercise-programme"},
+      {"label":"GLP-1 support You started it. Check-in Sunday Week 2","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Modes You set it Steady","href":"/patient/plans?step=modes"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Sun 29 Nov"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "nutrition-from-your-doctor": {
+    "key": "S0205",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Nutrition from your doctor",
+    "subtitle": "Ask Dr. Rao if you need to change a target.",
+    "blocks": [
+      {"kind":"details","rows":[["Targets set by","Dr. Rao"],["Protein so far","About 28 g"]]}
+    ],
+    "actions": [
+      {"label":"Ask for a change","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"More","href":"/patient/plans?step=manage-your-nutrition-plan"},
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "manage-your-nutrition-plan": {
+    "key": "S0206",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Manage your nutrition plan",
+    "subtitle": "Edit, pause or end this plan.",
+    "blocks": [
+      {"kind":"details","rows":[["While paused","Nothing is due"],["After ending","Past meals stay in your record"]]}
+    ],
+    "actions": [
+      {"label":"Edit plan Opens Set up nutrition, filled in","href":"/patient/plans?step=set-up-nutrition"},
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"},
+      {"label":"Pause Nothing is due until you resume","href":"/patient/plans?step=nutrition-paused"},
+      {"label":"End plan Your meals stay in your record","href":"/patient/plans?step=nutrition-plan-ended"},
+      {"label":"More"}
+    ],
+    "more": [
+      {"label":"Ask for a change"},
+      {"label":"Back","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Close","href":"/patient/plans?step=nutrition-today"}
+    ]
+  },
+  "exercise-programme": {
+    "key": "S0207",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Exercise programme",
+    "subtitle": "Review the assigned movements and what is complete this week.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Squat","3 × 8 · Done"],["Row","3 × 10 · Done"],["Plank","3 × 40 s · Open"]]}
+    ],
+    "actions": [
+      {"label":"Home practice","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Less"},
+      {"label":"More"},
+      {"label":"Tick plank"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "nutrition-paused": {
+    "key": "S0208",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Nutrition paused",
+    "subtitle": "Your existing record stays available while the plan is paused.",
+    "blocks": [
+      {"kind":"details","rows":[["Paused on","25 Nov"],["Reminders","Off"]]}
+    ],
+    "actions": [
+      {"label":"Resume","href":"/patient/plans?step=nutrition-today"},
+      {"label":"More","href":"/patient/plans?step=manage-your-nutrition-plan"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "nutrition-plan-ended": {
+    "key": "S0209",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Nutrition plan ended",
+    "subtitle": "Logged meals stay in your record. You can undo the change.",
+    "blocks": [
+      {"kind":"details","rows":[["Remaining plans","3"],["Due today","1"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Ask Dr. Mehta about LDL Thu 3 Dec. From your 12 Nov report","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Exercise programme From your clinic 2 of 3 done","href":"/patient/plans?step=exercise-programme"},
+      {"label":"Retest Vitamin D Reminder, your 12 Nov report March","href":"/patient/twin?step=reminder-set"}
+    ],
+    "more": [
+      {"label":"GLP-1 support You started it. Check-in Sunday Week 2","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Modes You set it Steady","href":"/patient/plans?step=modes"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Sun 29 Nov"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "glp-1-support-2": {
+    "key": "S0210",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "GLP-1 support",
+    "subtitle": "Review your weekly check-in and the activities in your plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Week","2"],["Check-in","Sunday"],["Strength","Two short sessions"]]}
+    ],
+    "actions": [
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"},
+      {"label":"More","href":"/patient/plans?step=what-do-you-need-help-with"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"GLP-1 this week","href":"/patient/plans?step=this-weeks-treatment","alternate":true}
+    ]
+  },
+  "what-do-you-need-help-with": {
+    "key": "S0211",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "What do you need help with?",
+    "subtitle": "Log how you feel or reach your doctor.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Feeling unwell or a missed dose"],["Contact","Your doctor"]]}
+    ],
+    "actions": [
+      {"label":"I feel unwell Record it, reach a person Open","href":"/patient/plans?step=feeling-unwell"},
+      {"label":"I missed a dose Record it, know who to ask Open","href":"/patient/plans?step=missed-a-dose"},
+      {"label":"Talk to my doctor Dr. Mehta, Physician Message","href":"/patient/ask?step=allow-care-team-messages"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"GLP-1 help","href":"/patient/plans?step=treatment-questions","alternate":true}
+    ]
+  },
+  "feeling-unwell": {
+    "key": "S0212",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Feeling unwell",
+    "subtitle": "Describe what changed and contact your care team.",
+    "blocks": [
+      {"kind":"details","rows":[["Record","New symptoms"],["Contact","Dr. Mehta"]]}
+    ],
+    "actions": [
+      {"label":"Talk to Dr. Mehta","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Log how I feel","href":"/patient/log?step=record-symptoms"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=what-do-you-need-help-with"}
+    ]
+  },
+  "missed-a-dose": {
+    "key": "S0213",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Missed a dose",
+    "subtitle": "Record the missed dose. Ask your doctor or pharmacist about the next step.",
+    "blocks": [
+      {"kind":"details","rows":[["Day","Sunday"],["Entry","Not taken"]]}
+    ],
+    "actions": [
+      {"label":"Mark as not taken","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Talk to my doctor","href":"/patient/ask?step=allow-care-team-messages"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=what-do-you-need-help-with"}
+    ]
+  },
+  "trial-in-progress": {
+    "key": "S0214",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Trial in progress",
+    "subtitle": "Review today’s entry before updating your trial.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Magnesium"],["Progress","Day 12 of 28"],["Today","Not marked"]]}
+    ],
+    "actions": [
+      {"label":"Mark taken today"},
+      {"label":"Pause or stop","href":"/patient/plans?step=pause-or-stop-the-trial"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"Result available","href":"/patient/plans?step=your-trial-result","alternate":true},
+      {"label":"No clear change","href":"/patient/plans?step=no-clear-change","alternate":true},
+      {"label":"Insufficient data","href":"/patient/plans?step=more-nights-needed","alternate":true},
+      {"label":"Blood test is the outcome","href":"/patient/plans?step=vitamin-d-trial","alternate":true},
+      {"label":"Trial in progress","href":"/patient/plans?step=trial-in-progress-2","alternate":true}
+    ]
+  },
+  "pause-or-stop-the-trial": {
+    "key": "S0215",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Pause or stop the trial?",
+    "subtitle": "Review what happens to the days already recorded.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Magnesium"],["Progress","Day 12 of 28"],["If paused","Day 12 is kept"]]}
+    ],
+    "actions": [
+      {"label":"Pause Day 12 is kept. Paused days are not counted.","href":"/patient/plans?step=trial-paused"},
+      {"label":"Stop the trial Too early for a result. Your days stay.","href":"/patient/plans?step=trial-stopped"},
+      {"label":"Mark taken today"},
+      {"label":"Pause or stop"},
+      {"label":"Close","href":"/patient/plans?step=trial-in-progress"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=trial-in-progress"}
+    ]
+  },
+  "trial-paused": {
+    "key": "S0216",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Trial paused",
+    "subtitle": "Resume the trial or stop it here.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Magnesium"],["Progress","Day 12 of 28"],["Paused on","25 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Resume","href":"/patient/plans?step=trial-in-progress"},
+      {"label":"Stop the trial","href":"/patient/plans?step=trial-stopped"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "trial-stopped": {
+    "key": "S0217",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Trial stopped",
+    "subtitle": "There are too few nights to tell whether anything changed.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Magnesium"],["Completed","12 of 28 days"],["Result","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/plans"},
+      {"label":"Start again","href":"/patient/plans?step=set-up-a-trial"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "your-trial-result": {
+    "key": "S0218",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Your trial result",
+    "subtitle": "The recorded change in sleep does not establish its cause.",
+    "blocks": [
+      {"kind":"details","rows":[["Total sleep","8.3 to 8.6 h"],["Days marked taken","24 of 28"],["Nights recorded","26"]]}
+    ],
+    "actions": [
+      {"label":"Share with my doctor","href":"/patient/plans?step=share-the-trial"},
+      {"label":"Keep","href":"/patient/plans?step=trial-closed"},
+      {"label":"Stop","href":"/patient/plans"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"},
+      {"label":"Trial result","href":"/patient/plans?step=before-and-after","alternate":true}
+    ]
+  },
+  "no-clear-change": {
+    "key": "S0219",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "No clear change",
+    "subtitle": "Review how much of the trial was recorded.",
+    "blocks": [
+      {"kind":"details","rows":[["Total sleep","8.3 to 8.4 h"],["Days marked taken","25 of 28"],["Nights recorded","27"]]}
+    ],
+    "actions": [
+      {"label":"Keep","href":"/patient/plans?step=trial-closed"},
+      {"label":"Share with my doctor","href":"/patient/plans?step=share-the-trial"},
+      {"label":"Stop","href":"/patient/plans"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "more-nights-needed": {
+    "key": "S0220",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "More nights needed",
+    "subtitle": "There are too few readings to report a result.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Magnesium"],["Nights recorded","14 of 28"]]}
+    ],
+    "actions": [
+      {"label":"Run it again","href":"/patient/plans?step=set-up-a-trial"},
+      {"label":"Done","href":"/patient/plans"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "share-the-trial": {
+    "key": "S0221",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Share the trial?",
+    "subtitle": "Review what your doctor would receive before sharing.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","Dr. Mehta"],["Included","All recorded measures"],["Also included","Your range and marked days"]]}
+    ],
+    "actions": [
+      {"label":"Share","href":"/patient/account?step=message-your-doctor"},
+      {"label":"Run it again","href":"/patient/plans?step=set-up-a-trial"},
+      {"label":"Done","href":"/patient/plans"},
+      {"label":"Close","href":"/patient/plans?step=your-trial-result"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=your-trial-result"}
+    ]
+  },
+  "trial-closed": {
+    "key": "S0222",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Trial closed",
+    "subtitle": "You can undo this decision.",
+    "blocks": [
+      {"kind":"details","rows":[["Magnesium","Kept on your list"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/plans?step=no-clear-change"},
+      {"label":"Add a plan","href":"/patient/plans?step=add-a-plan"},
+      {"label":"Log my usual lunch","href":"/patient/plans?step=lunch-saved-2"},
+      {"label":"Ask Dr. Mehta about LDL Thu 3 Dec. From your 12 Nov report","href":"/patient/account?step=prepare-for-your-visit"},
+      {"label":"Retest Vitamin D Reminder, your 12 Nov report March","href":"/patient/twin?step=reminder-set"}
+    ],
+    "more": [
+      {"label":"Nutrition Predict’s draft, from your profile Day 4","href":"/patient/plans?step=nutrition-today"},
+      {"label":"Exercise programme From your clinic 2 of 3 done","href":"/patient/plans?step=exercise-programme"},
+      {"label":"GLP-1 support You started it. Check-in Sunday Week 2","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Modes You set it Steady","href":"/patient/plans?step=modes"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Vitamin D Prescribed by Dr. Mehta Sun 29 Nov"},
+      {"label":"Back","href":"/patient/plans"}
+    ]
+  },
+  "vitamin-d-trial": {
+    "key": "S0223",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Vitamin D trial",
+    "subtitle": "Two tests are needed to compare the results.",
+    "blocks": [
+      {"kind":"details","rows":[["First test","31 ng/mL"],["Test date","12 Nov"],["Trial length","90 days"]]}
+    ],
+    "actions": [
+      {"label":"Book the second test","href":"/patient/account?step=book-a-blood-test"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/plans?step=trial-in-progress"}
+    ]
+  },
+  "active-plans": {
+    "key": "S0455",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Active plans",
+    "subtitle": "Open a plan to review its progress.",
+    "blocks": [
+      {"kind":"details","rows":[["Nutrition","Day 4"],["GLP-1 support","Week 2"],["Supplement trial","Running"]]}
+    ],
+    "actions": [
+      {"label":"Nutrition Day 4","href":"/patient/plans?step=nutrition-today-2"},
+      {"label":"GLP-1 support Week 2","href":"/patient/plans?step=this-weeks-treatment"},
+      {"label":"Supplement trial Running","href":"/patient/plans?step=trial-in-progress-2"},
+      {"label":"Modes Recovery","href":"/patient/plans?step=choose-a-mode"},
+      {"label":"Set up nutrition","href":"/patient/plans?step=set-up-nutrition"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Set up GLP-1 support","href":"/patient/plans?step=set-up-glp-1-support"},
+      {"label":"Set up a trial","href":"/patient/plans?step=set-up-your-trial"},
+      {"label":"Predict +","href":"/patient/plans?step=predict"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Plans","href":"/patient/plans","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"},
+      {"label":"Set up a trial","href":"/patient/plans?step=set-up-your-trial-2"},
+      {"label":"Plans"}
+    ]
+  },
+  "nutrition-today-2": {
+    "key": "S0456",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Nutrition today",
+    "subtitle": "Review the meals recorded today.",
+    "blocks": [
+      {"kind":"details","rows":[["Protein","82 of 110 g"],["Breakfast","Paneer bhurji"],["Lunch","Dal, rice and curd"]]}
+    ],
+    "actions": [
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Nutrition today","href":"/patient/plans?step=nutrition-today","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "this-weeks-treatment": {
+    "key": "S0459",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "This week’s treatment",
+    "subtitle": "Review the activities in this week’s plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Treatment","Week 2"],["Strength","Two short sessions"]]}
+    ],
+    "actions": [
+      {"label":"Log a meal","href":"/patient/plans?step=log-your-lunch"},
+      {"label":"Open GLP-1 plan","href":"/patient/plans?step=glp-1-support-2"},
+      {"label":"Need help","href":"/patient/plans?step=treatment-questions"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "trial-in-progress-2": {
+    "key": "S0460",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Trial in progress",
+    "subtitle": "Review the current day of your trial.",
+    "blocks": [
+      {"kind":"details","rows":[["Progress","Day 12 of 28"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/plans?step=active-plans"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Trial ends","href":"/patient/plans?step=before-and-after","alternate":true},
+      {"label":"Trial running","href":"/patient/plans?step=trial-in-progress","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "choose-a-mode": {
+    "key": "S0461",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Choose a mode",
+    "subtitle": "Adjust how Predict supports your plans.",
+    "blocks": [
+      {"kind":"details","rows":[["Current selection","Review available modes"]]}
+    ],
+    "actions": [
+      {"label":"Open modes","href":"/patient/plans?step=modes"},
+      {"label":"Recovery Off","href":"/patient/plans?step=recovery-mode-is-on"},
+      {"label":"Standard On"},
+      {"label":"Travel Off"},
+      {"label":"Training Off"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "treatment-questions": {
+    "key": "S0477",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Treatment questions",
+    "subtitle": "Choose the question you want to discuss with your doctor.",
+    "blocks": [
+      {"kind":"details","rows":[["Topics","Nausea or a missed dose"]]}
+    ],
+    "actions": [
+      {"label":"I feel nauseous Tips","href":"/patient/plans?step=feeling-unwell"},
+      {"label":"I missed a dose Steps","href":"/patient/plans?step=missed-a-dose"},
+      {"label":"Talk to my doctor Message","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Open help"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=this-weeks-treatment"},
+      {"label":"Need help","href":"/patient/plans?step=what-do-you-need-help-with","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to GLP-1 this week","href":"/patient/plans?step=this-weeks-treatment"}
+    ]
+  },
+  "before-and-after": {
+    "key": "S0478",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Before and after",
+    "subtitle": "The results show a change over time. The cause is uncertain.",
+    "blocks": [
+      {"kind":"details","rows":[["Sleep","6.9 to 7.2 h"],["HRV","Unchanged"]]}
+    ],
+    "actions": [
+      {"label":"Open trial result","href":"/patient/plans?step=your-trial-result"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "set-up-glp-1-support": {
+    "key": "S0487",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Set up GLP-1 support",
+    "subtitle": "Enter the details of your treatment.",
+    "blocks": [
+      {"kind":"details","rows":[["Injection day","Sunday"],["Start date","Choose a date"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/plans?step=this-weeks-treatment"},
+      {"label":"Medicine"},
+      {"label":"Injection day"},
+      {"label":"Start date"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Start GLP-1 support","href":"/patient/plans?step=glp-1-support","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Dose day"},
+      {"label":"Started on"}
+    ]
+  },
+  "set-up-your-trial": {
+    "key": "S0488",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Set up your trial",
+    "subtitle": "Choose your supplement and start date.",
+    "blocks": [
+      {"kind":"details","rows":[["Supplement","Vitamin D"],["Trial length","28 days"]]}
+    ],
+    "actions": [
+      {"label":"Start trial","href":"/patient/plans?step=trial-in-progress-2"},
+      {"label":"Trial length"},
+      {"label":"Supplement"},
+      {"label":"Start date"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Back","href":"/patient/plans?step=active-plans"},
+      {"label":"Set up your trial","href":"/patient/plans?step=set-up-a-trial","alternate":true}
+    ]
+  },
+  "try-recovery-mode": {
+    "key": "S0598",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Try Recovery mode?",
+    "subtitle": "Review how the mode would change today’s targets.",
+    "blocks": [
+      {"kind":"details","rows":[["Mode","Recovery"],["Change","Lighter targets"]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/today?step=today-3"},
+      {"label":"Turn on","href":"/patient/plans?step=recovery-mode-is-on"},
+      {"label":"Not now","href":"/patient/today?step=today-3"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=browse-daily-history"},
+      {"label":"M","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"F","href":"/patient/today?step=browse-daily-history"},
+      {"label":"S · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today, Wednesday"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Modes (names assumed)","href":"/patient/plans?step=modes","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Not now","href":"/patient/today?step=today-4"}
+    ]
+  },
+  "recovery-mode-is-on": {
+    "key": "S0603",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Recovery mode is on",
+    "subtitle": "Today’s targets have been adjusted.",
+    "blocks": [
+      {"kind":"details","rows":[["Mode","Recovery"],["Targets","Lighter"]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/today?step=today-3"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=browse-daily-history"},
+      {"label":"M","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T","href":"/patient/today?step=browse-daily-history"},
+      {"label":"T · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"F","href":"/patient/today?step=browse-daily-history"},
+      {"label":"S · 2","href":"/patient/today?step=browse-daily-history"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Today, Wednesday"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"Modes (names assumed)","href":"/patient/plans?step=modes","alternate":true},
+      {"label":"Back to Today","href":"/patient/today?step=today-4"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Log","href":"/patient/log?step=your-log-today"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"},
+      {"label":"Ask Predict","href":"/patient/ask?step=ask-predict-2"}
+    ]
+  },
+  "set-up-your-trial-2": {
+    "key": "S0898",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PLANS",
+    "title": "Set up your trial",
+    "subtitle": "Choose a result to follow and how long the trial will run.",
+    "blocks": [
+      {"kind":"details","rows":[["Trial details","Length and start date"],["Outcome","Marker to watch"]]}
+    ],
+    "actions": [
+      {"label":"Start trial","href":"/patient/plans?step=trial-in-progress-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Length"},
+      {"label":"Marker to watch"},
+      {"label":"Start date"},
+      {"label":"Set up your trial","href":"/patient/plans?step=set-up-a-trial","alternate":true}
+    ]
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "index": {
+    "key": "P057",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Change my plan",
+    "subtitle": "Choose what you’d like to change.",
+    "blocks": [
+      {"kind":"details","rows":[["Short session","Saturday"],["Short break","1 day"],["Swap an exercise","Approval needed"]]}
+    ],
+    "actions": [
+      {"label":"Short or travel version","href":"/patient/requests?step=confirm-change"},
+      {"label":"Take a short break","href":"/patient/requests?step=confirm-change"},
+      {"label":"Change my reminder time","href":"/patient/settings"},
+      {"label":"Ask your doctor","href":"/patient/requests?step=ask-your-doctor"},
+      {"label":"Why some changes aren’t here","href":"/patient/requests?step=available-changes"}
+    ],
+    "more": [
+      {"label":"Short · Saturday"},
+      {"label":"Short · Sunday"},
+      {"label":"Travel · Saturday"},
+      {"label":"Travel · Sunday"},
+      {"label":"1 day"},
+      {"label":"2 days"},
+      {"label":"3 days"},
+      {"label":"4 days"},
+      {"label":"5 days"},
+      {"label":"6 days"},
+      {"label":"7 days"},
+      {"label":"Swap an exercise"},
+      {"label":"Move a day"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "available-changes": {
+    "key": "P058",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Available changes",
+    "subtitle": "Your doctor sets the options for your plan.",
+    "blocks": [
+      {"kind":"details","rows":[["You can change","Session length, breaks and reminders"],["Your doctor reviews","Exercise changes and the number of sets"],["Quad set","There is no safe swap for this exercise yet."]]}
+    ],
+    "actions": [
+      {"label":"Request a different exercise","href":"/patient/requests?step=ask-your-doctor"},
+      {"label":"Close explanation","href":"/patient/requests"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "confirm-change": {
+    "key": "P059",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Confirm change",
+    "subtitle": "Review your selection before you save.",
+    "blocks": [
+      {"kind":"details","rows":[["Your change","Short session"],["Day","Saturday"],["Plan","Knee plan · Week 2"],["Doctor","Dr Priya Shah"]]}
+    ],
+    "actions": [
+      {"label":"Make this change","href":"/patient/requests?step=change-saved"},
+      {"label":"Cancel","href":"/patient/requests"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Change unavailable","href":"/patient/requests?step=change-not-saved","alternate":true},
+      {"label":"Saturday"},
+      {"label":"Sunday"},
+      {"label":"Review plan options","href":"/patient/requests"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "change-saved": {
+    "key": "P060",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Change saved",
+    "subtitle": "Your plan is up to date.",
+    "blocks": [
+      {"kind":"details","rows":[["Change saved","Short session"],["Plan updated","Open Plan to see your schedule."]]}
+    ],
+    "actions": [
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Dismiss","href":"/patient/requests"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "ask-your-doctor": {
+    "key": "P061",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Ask your doctor",
+    "subtitle": "Your plan stays the same until Dr Priya Shah approves your request.",
+    "blocks": [
+      {"kind":"details","rows":[["Requested change","Dose change"],["Exercise","Quad set"],["Change","Fewer repetitions"],["Message required","1 to 500 characters"]]}
+    ],
+    "actions": [
+      {"label":"Send to doctor","href":"/patient/requests?step=request-sent"},
+      {"label":"Cancel","href":"/patient/requests"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Dose change"},
+      {"label":"Swap"},
+      {"label":"Time off"},
+      {"label":"Request failed","href":"/patient/requests?step=change-not-saved","alternate":true},
+      {"label":"Make an exercise more or less"},
+      {"label":"Try a harder exercise"},
+      {"label":"Add an exercise"},
+      {"label":"Take out an exercise"},
+      {"label":"Swap an exercise"},
+      {"label":"Take a longer break"},
+      {"label":"Move my re-test date"},
+      {"label":"Stop my plan"},
+      {"label":"Tell my doctor about pain"},
+      {"label":"Something else"},
+      {"label":"Quad set"},
+      {"label":"Heel slide"},
+      {"label":"Repeats"},
+      {"label":"Sets"},
+      {"label":"Hold time"},
+      {"label":"Rest time"},
+      {"label":"Less"},
+      {"label":"More"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "request-sent": {
+    "key": "P062",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Request sent",
+    "subtitle": "Dr Priya Shah has your request.",
+    "blocks": [
+      {"kind":"details","rows":[["Requested change","Dose change"],["In review","You can follow your request in Updates."]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Dismiss","href":"/patient/requests"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"More","href":"/patient/care"},
+      {"label":"Doctor receives request","href":"/follow-up"}
+    ]
+  },
+  "change-not-saved": {
+    "key": "P063",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Change not saved",
+    "subtitle": "We couldn’t save your change.",
+    "blocks": [
+      {"kind":"details","rows":[["Your plan is unchanged","Check your connection and try again."]]}
+    ],
+    "actions": [
+      {"label":"Return to options","href":"/patient/requests"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "updates": {
+    "key": "P064",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Updates",
+    "subtitle": "Requests and replies from your doctor",
+    "blocks": [
+      {"kind":"details","rows":[["18 December","Dose change"],["Status","Waiting for your doctor"],["14 December","Dr Priya Shah signed your plan."]]}
+    ],
+    "actions": [
+      {"label":"Show Request history"},
+      {"label":"Withdraw","href":"/patient/requests?step=request-withdrawn"},
+      {"label":"No updates","href":"/patient/requests?step=no-updates-yet"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"}
+    ],
+    "more": [
+      {"label":"Waiting for your doctor"},
+      {"label":"Approved"},
+      {"label":"Not this time"},
+      {"label":"Withdrawn"},
+      {"label":"Done"},
+      {"label":"Undone by your doctor"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "request-withdrawn": {
+    "key": "P065",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "Request withdrawn",
+    "subtitle": "Your plan hasn’t changed.",
+    "blocks": [
+      {"kind":"details","rows":[["Request","Dose change"],["Status","Withdrawn"]]}
+    ],
+    "actions": [
+      {"label":"Review updates","href":"/patient/requests?step=updates"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "no-updates-yet": {
+    "key": "P066",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "REQUESTS & REPLIES",
+    "title": "No updates yet",
+    "subtitle": "Your requests and replies will appear here.",
+    "blocks": [
+      {"kind":"details","rows":[["Nothing waiting for review","To request a change, open More and select Change my plan."]]}
+    ],
+    "actions": [
+      {"label":"More","href":"/patient/care"},
+      {"label":"New update","href":"/patient/requests?step=updates"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Report","href":"/patient/reports"}
+    ]
+  }
+}

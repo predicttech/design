@@ -1,0 +1,881 @@
+{
+  "index": {
+    "key": "S0001",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Sign in to Predict",
+    "subtitle": "Use the mobile number you gave at the lab.",
+    "blocks": [
+      {"kind":"details","rows":[["Mobile number","+91"],["Verification","WhatsApp code"],["Other option","Continue with Apple"]]}
+    ],
+    "actions": [
+      {"label":"Send me a code","href":"/patient/access?step=enter-your-code"},
+      {"label":"Lost access to this number?","href":"/patient/access?step=lost-your-number"},
+      {"label":"Mobile number"},
+      {"label":"Continue with Apple"}
+    ],
+    "more": [
+      {"label":"Offline","href":"/patient/access?step=youre-offline","alternate":true},
+      {"label":"Number entered","href":"/patient/access?step=your-mobile-number","alternate":true},
+      {"label":"Family invitation received","href":"/patient/access?step=your-invitation-is-saved","alternate":true},
+      {"label":"Splash","href":"/patient/access?step=predict","alternate":true},
+      {"label":"Start / Welcome","href":"/patient/access?step=welcome-to-predict","alternate":true},
+      {"label":"Phone number entry","href":"/patient/access?step=your-mobile-number-2","alternate":true},
+      {"label":"Start / Start","href":"/patient/access?step=get-started","alternate":true},
+      {"label":"Welcome (white)","href":"/patient/access?step=welcome-to-predict-2","alternate":true},
+      {"label":"Welcome (first run)","href":"/patient/access?step=welcome-to-predict-2","alternate":true}
+    ]
+  },
+  "enter-your-code": {
+    "key": "S0002",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Enter your code",
+    "subtitle": "The code is checked when you enter the sixth digit.",
+    "blocks": [
+      {"kind":"details","rows":[["Delivery","WhatsApp"],["New code","In 0:24"]]}
+    ],
+    "actions": [
+      {"label":"Code matches","href":"/patient/access?step=find-your-test","alternate":true},
+      {"label":"Send it by SMS instead","href":"/patient/access?step=enter-your-code-2"},
+      {"label":"Change number","href":"/patient/access"},
+      {"label":"Code"},
+      {"label":"Open WhatsApp"}
+    ],
+    "more": [
+      {"label":"Send a new code in 0:24"},
+      {"label":"Back","href":"/patient/access"},
+      {"label":"Family invitation found","href":"/patient/access?step=rohan-invited-you","alternate":true},
+      {"label":"Code does not match","href":"/patient/access?step=that-code-did-not-match","alternate":true},
+      {"label":"Code expires","href":"/patient/access?step=that-code-has-expired","alternate":true},
+      {"label":"WhatsApp did not deliver","href":"/patient/access?step=your-code-did-not-arrive","alternate":true},
+      {"label":"Deletion is pending","href":"/patient/access?step=keep-your-account","alternate":true},
+      {"label":"Pending deletion verified","href":"/patient/account?step=keep-your-account","alternate":true},
+      {"label":"Enter the code (OTP)","href":"/patient/access?step=enter-the-code","alternate":true},
+      {"label":"Enter the code (OTP) · 2","href":"/patient/access?step=enter-the-code","alternate":true}
+    ]
+  },
+  "find-your-test": {
+    "key": "S0003",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Find your test",
+    "subtitle": "Enter the details on your lab slip. You can add a test later.",
+    "blocks": [
+      {"kind":"details","rows":[["Name","One name is fine"],["Birth date","Year only is fine"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/access?step=what-predict-keeps"},
+      {"label":"Name"},
+      {"label":"Birth date"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-your-code"},
+      {"label":"Guardian needed","href":"/patient/access?step=ask-a-parent-or-guardian","alternate":true},
+      {"label":"No test found","href":"/patient/access?step=no-matching-test","alternate":true},
+      {"label":"Is this you? (identity match)","href":"/patient/access?step=is-this-you","alternate":true},
+      {"label":"About you (name and birth date)","href":"/patient/access?step=about-you","alternate":true}
+    ]
+  },
+  "what-predict-keeps": {
+    "key": "S0004",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "What Predict keeps",
+    "subtitle": "You choose what family and doctors can see.",
+    "blocks": [
+      {"kind":"details","rows":[["Reports","Stored with your profile"],["Logs and readings","Only if you add them"],["AI and reminders","Off until you agree"]]}
+    ],
+    "actions": [
+      {"label":"Agree and continue","href":"/patient/access?step=your-sample-is-at-the-lab"},
+      {"label":"Read the full notice","href":"/patient/access?step=privacy-notice"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=find-your-test"},
+      {"label":"Consent: Your choices","href":"/patient/access?step=your-choices","alternate":true},
+      {"label":"Predict White / Your choices","href":"/patient/access?step=your-choices","alternate":true},
+      {"label":"Your choices (consent)","href":"/patient/access?step=your-choices","alternate":true}
+    ]
+  },
+  "your-sample-is-at-the-lab": {
+    "key": "S0005",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your sample is at the lab",
+    "subtitle": "You can ask to be notified when the report is ready.",
+    "blocks": [
+      {"kind":"details","rows":[["Lab","Apollo Diagnostics"],["Collected","Tue 10 Nov"],["Expected","Thu 12 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Tell me when it’s ready","href":"/patient/access?step=report-reminder-set"},
+      {"label":"Add an older report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Not my test","href":"/patient/access?step=find-your-test"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Notifications blocked","href":"/patient/access?step=notifications-are-off","alternate":true},
+      {"label":"No readings","href":"/patient/today?step=no-readings-are-arriving","alternate":true},
+      {"label":"Under 18","href":"/patient/today?step=today","alternate":true},
+      {"label":"First day with quick log","href":"/patient/log","alternate":true},
+      {"label":"Nothing is due yet","href":"/patient/today?step=add-your-first-data","alternate":true}
+    ]
+  },
+  "your-invitation-is-saved": {
+    "key": "S0006",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your invitation is saved",
+    "subtitle": "Use the number where you received the invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Invited by","Rohan"],["Sharing","Off"]]}
+    ],
+    "actions": [
+      {"label":"Send me a code","href":"/patient/access?step=enter-your-code"},
+      {"label":"Lost access to this number?","href":"/patient/access?step=lost-your-number"},
+      {"label":"Mobile number"},
+      {"label":"Continue with Apple"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": []
+  },
+  "rohan-invited-you": {
+    "key": "S0007",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Rohan invited you",
+    "subtitle": "Choose what Rohan can see in your family circle.",
+    "blocks": [
+      {"kind":"details","rows":[["Shared now","Nothing"],["Your choice","Join or decide later"]]}
+    ],
+    "actions": [
+      {"label":"Choose what to share","href":"/patient/family?step=what-can-rohan-see"},
+      {"label":"Not now","href":"/patient/today"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "lost-your-number": {
+    "key": "S0008",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Lost your number?",
+    "subtitle": "Try another sign-in method linked to your account.",
+    "blocks": [
+      {"kind":"details","rows":[["Email","Send a code"],["Apple","Continue with Apple"]]}
+    ],
+    "actions": [
+      {"label":"Email me a code","href":"/patient/access?step=enter-your-code"},
+      {"label":"None of these? Contact us","href":"/patient/account?step=help"},
+      {"label":"Email"},
+      {"label":"Continue with Apple"},
+      {"label":"Back to sign in","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access"},
+      {"label":"Recover your account","href":"/patient/access?step=recover-your-account","alternate":true}
+    ]
+  },
+  "that-code-did-not-match": {
+    "key": "S0009",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "That code did not match",
+    "subtitle": "Check your code or ask for another one.",
+    "blocks": [
+      {"kind":"details","rows":[["Code","Try again"],["Delivery","WhatsApp or SMS"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/access?step=enter-your-code"},
+      {"label":"Send a new code","href":"/patient/access?step=enter-your-code"},
+      {"label":"Send it by SMS instead","href":"/patient/access?step=enter-your-code-2"},
+      {"label":"Change number","href":"/patient/access"},
+      {"label":"Code"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-your-code"},
+      {"label":"Attempt limit reached","href":"/patient/access?step=too-many-attempts","alternate":true}
+    ]
+  },
+  "that-code-has-expired": {
+    "key": "S0010",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "That code has expired",
+    "subtitle": "Ask for a new code to continue.",
+    "blocks": [
+      {"kind":"details","rows":[["Previous code","Expired"],["Delivery","WhatsApp or SMS"]]}
+    ],
+    "actions": [
+      {"label":"Send a new code","href":"/patient/access?step=enter-your-code"},
+      {"label":"Send it by SMS instead","href":"/patient/access?step=enter-your-code-2"},
+      {"label":"Change number","href":"/patient/access"},
+      {"label":"Code"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-your-code"}
+    ]
+  },
+  "too-many-attempts": {
+    "key": "S0011",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Too many attempts",
+    "subtitle": "Wait for the timer before requesting another code.",
+    "blocks": [
+      {"kind":"details","rows":[["New code","In 9:32"],["Mobile number","Can be changed"]]}
+    ],
+    "actions": [
+      {"label":"Wait ends","href":"/patient/access?step=enter-your-code","alternate":true},
+      {"label":"Change number","href":"/patient/access"},
+      {"label":"Code"},
+      {"label":"New code in 9:32"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-your-code"}
+    ]
+  },
+  "ask-a-parent-or-guardian": {
+    "key": "S0012",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Ask a parent or guardian",
+    "subtitle": "An adult needs to agree and verify their identity.",
+    "blocks": [
+      {"kind":"details","rows":[["Request","Their mobile number"],["Identity check","DigiLocker and an ID photo"]]}
+    ],
+    "actions": [
+      {"label":"Ask them to agree","href":"/patient/access?step=waiting-for-a-guardian"},
+      {"label":"Their mobile number"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=find-your-test"},
+      {"label":"Request sent to the adult","href":"/patient/family?step=guardian-request","alternate":true}
+    ]
+  },
+  "privacy-notice": {
+    "key": "S0013",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Privacy notice",
+    "subtitle": "Review how Predict uses your information and how to get help.",
+    "blocks": [
+      {"kind":"details","rows":[["Document","Draft for approval"],["Date","26 Nov 2026"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/access?step=what-predict-keeps"}
+    ],
+    "more": [
+      {"label":"Scroll to the end","href":"/patient/access?step=privacy-notice-2","alternate":true}
+    ]
+  },
+  "notifications-are-off": {
+    "key": "S0014",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Notifications are off",
+    "subtitle": "To get an alert when your report arrives, review your phone settings.",
+    "blocks": [
+      {"kind":"details","rows":[["Report alerts","Blocked by phone"],["Choice","Open settings or skip"]]}
+    ],
+    "actions": [
+      {"label":"Open Settings"},
+      {"label":"Not now","href":"/patient/access?step=your-sample-is-at-the-lab"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=your-sample-is-at-the-lab"},
+      {"label":"Notification permission","href":"/patient/access?step=report-notifications","alternate":true}
+    ]
+  },
+  "report-reminder-set": {
+    "key": "S0015",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Report reminder set",
+    "subtitle": "You’ll get an alert when your report is ready.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Status","At the lab"],["Expected","Thu 12 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Result delayed","href":"/patient/access?step=your-results-are-delayed","alternate":true},
+      {"label":"Add an older report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Not my test","href":"/patient/access?step=find-your-test"},
+      {"label":"Tell me when it’s ready"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "your-results-are-delayed": {
+    "key": "S0016",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your results are delayed",
+    "subtitle": "You can wait or ask the clinic for an update.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Sample","Collected"],["Report","Still at the lab"]]}
+    ],
+    "actions": [
+      {"label":"Ask the clinic","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Add an older report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "privacy-notice-2": {
+    "key": "S0017",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Privacy notice",
+    "subtitle": "Review who receives your information and how to get help.",
+    "blocks": [
+      {"kind":"details","rows":[["SMS provider","Phone number and code"],["DigiLocker","Guardian identity check"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/access?step=what-predict-keeps"},
+      {"label":"Back to choices","href":"/patient/access?step=what-predict-keeps"}
+    ],
+    "more": []
+  },
+  "your-mobile-number": {
+    "key": "S0018",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your mobile number",
+    "subtitle": "Enter the number you gave at the lab.",
+    "blocks": [
+      {"kind":"details","rows":[["Verification","WhatsApp code"],["Other option","Continue with Apple"]]}
+    ],
+    "actions": [
+      {"label":"Send me a code","href":"/patient/access?step=enter-your-code"},
+      {"label":"Lost access to this number?","href":"/patient/access?step=lost-your-number"},
+      {"label":"Mobile number"},
+      {"label":"Continue with Apple"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Connection lost","href":"/patient/access?step=youre-offline","alternate":true},
+      {"label":"Your number (phone entry)","href":"/patient/access?step=your-mobile-number-3","alternate":true},
+      {"label":"Your number (phone entry) · 2","href":"/patient/access?step=your-mobile-number-3","alternate":true}
+    ]
+  },
+  "youre-offline": {
+    "key": "S0019",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "You’re offline",
+    "subtitle": "Try again when you have a connection.",
+    "blocks": [
+      {"kind":"details","rows":[["Sign-in","Waiting for connection"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/access?step=your-mobile-number"},
+      {"label":"Lost access to this number?","href":"/patient/access?step=lost-your-number"},
+      {"label":"Mobile number"},
+      {"label":"Continue with Apple"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": []
+  },
+  "your-code-did-not-arrive": {
+    "key": "S0020",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your code did not arrive",
+    "subtitle": "Try a different way to receive the code.",
+    "blocks": [
+      {"kind":"details","rows":[["WhatsApp","Delivery failed"],["Alternative","SMS"]]}
+    ],
+    "actions": [
+      {"label":"Send it by SMS","href":"/patient/access?step=enter-your-code-2"},
+      {"label":"Try WhatsApp again","href":"/patient/access?step=enter-your-code"},
+      {"label":"Change number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-your-code"}
+    ]
+  },
+  "enter-your-code-2": {
+    "key": "S0021",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Enter your code",
+    "subtitle": "The code is checked when you enter the sixth digit.",
+    "blocks": [
+      {"kind":"details","rows":[["Delivery","SMS"],["New code","In 0:24"]]}
+    ],
+    "actions": [
+      {"label":"Code matches","href":"/patient/access?step=find-your-test","alternate":true},
+      {"label":"Send it on WhatsApp instead","href":"/patient/access?step=enter-your-code"},
+      {"label":"Change number","href":"/patient/access"},
+      {"label":"Code"},
+      {"label":"Send a new code in 0:24"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-your-code"}
+    ]
+  },
+  "waiting-for-a-guardian": {
+    "key": "S0022",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Waiting for a guardian",
+    "subtitle": "You can close Predict while you wait.",
+    "blocks": [
+      {"kind":"details","rows":[["Request ends","18 Nov"],["Shared so far","Nothing"]]}
+    ],
+    "actions": [
+      {"label":"Guardian agrees","href":"/patient/access?step=what-predict-keeps","alternate":true},
+      {"label":"Cancel request","href":"/patient/access?step=ask-a-parent-or-guardian"},
+      {"label":"Send it again"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=ask-a-parent-or-guardian"},
+      {"label":"Guardian declines","href":"/patient/access?step=request-declined","alternate":true},
+      {"label":"Request expires","href":"/patient/access?step=the-request-has-ended","alternate":true}
+    ]
+  },
+  "request-declined": {
+    "key": "S0023",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Request declined",
+    "subtitle": "You can ask someone else to be your guardian.",
+    "blocks": [
+      {"kind":"details","rows":[["Request","Closed"],["Shared so far","Nothing"]]}
+    ],
+    "actions": [
+      {"label":"Ask someone else","href":"/patient/access?step=ask-a-parent-or-guardian"},
+      {"label":"Not now"},
+      {"label":"Back to sign in","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=ask-a-parent-or-guardian"}
+    ]
+  },
+  "the-request-has-ended": {
+    "key": "S0024",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "The request has ended",
+    "subtitle": "No one answered. You can send a new request.",
+    "blocks": [
+      {"kind":"details","rows":[["Ended","18 Nov"],["Shared so far","Nothing"]]}
+    ],
+    "actions": [
+      {"label":"Ask again","href":"/patient/access?step=ask-a-parent-or-guardian"},
+      {"label":"Ask someone else","href":"/patient/access?step=ask-a-parent-or-guardian"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=ask-a-parent-or-guardian"}
+    ]
+  },
+  "no-matching-test": {
+    "key": "S0025",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "No matching test",
+    "subtitle": "Check your details, add a report or book a test.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Check","Name and birth date"]]}
+    ],
+    "actions": [
+      {"label":"Check my details","href":"/patient/access?step=find-your-test"},
+      {"label":"Add a report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Book a test","href":"/patient/account?step=book-a-blood-test"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"}
+    ]
+  },
+  "keep-your-account": {
+    "key": "S0026",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Keep your account?",
+    "subtitle": "Sign in before the deletion date to keep your account.",
+    "blocks": [
+      {"kind":"details","rows":[["Scheduled deletion","25 Dec"],["If you keep it","Sharing and sync resume"]]}
+    ],
+    "actions": [
+      {"label":"Keep my account","href":"/patient/account?step=account-kept"},
+      {"label":"Let it delete","href":"/patient/account?step=deletion-scheduled"},
+      {"label":"Delete now instead","href":"/patient/account?step=delete-your-account"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access"}
+    ]
+  },
+  "predict": {
+    "key": "S0417",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Predict",
+    "subtitle": "Open the app to get started.",
+    "blocks": [
+      {"kind":"details","rows":[["Next","Welcome"]]}
+    ],
+    "actions": [
+      {"label":"Welcome loaded","href":"/patient/access?step=welcome-to-predict","alternate":true}
+    ],
+    "more": [
+      {"label":"Sign in with your mobile number","href":"/patient/access","alternate":true}
+    ]
+  },
+  "welcome-to-predict": {
+    "key": "S0418",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Welcome to Predict",
+    "subtitle": "Sign in or create an account.",
+    "blocks": [
+      {"kind":"details","rows":[["Sign-in","Phone or Apple"],["New account","Sign up"]]}
+    ],
+    "actions": [
+      {"label":"Continue with Phone","href":"/patient/access?step=your-mobile-number-2"},
+      {"label":"sign up","href":"/patient/access?step=welcome-to-predict-2"},
+      {"label":"Continue with Apple"},
+      {"label":"Back to Sign in with your mobile number","href":"/patient/access"}
+    ],
+    "more": [
+      {"label":"Get Started","href":"/patient/access?step=get-started"},
+      {"label":"Continue with Google"}
+    ]
+  },
+  "your-mobile-number-2": {
+    "key": "S0419",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your mobile number",
+    "subtitle": "Use the number you gave at the blood test.",
+    "blocks": [
+      {"kind":"details","rows":[["Verification","Phone code"]]}
+    ],
+    "actions": [
+      {"label":"Submit","href":"/patient/access?step=enter-your-code"},
+      {"label":"Use different number","href":"/patient/access?step=welcome-to-predict"},
+      {"label":"resend otp?","href":"/patient/access?step=enter-your-code"},
+      {"label":"Phone number"}
+    ],
+    "more": [
+      {"label":"Sign in with your mobile number","href":"/patient/access","alternate":true},
+      {"label":"Get Started","href":"/patient/access?step=get-started"}
+    ]
+  },
+  "your-choices": {
+    "key": "S0430",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your choices",
+    "subtitle": "Review what Predict can use and who can see it.",
+    "blocks": [
+      {"kind":"details","rows":[["Permissions","Choose each separately"]]}
+    ],
+    "actions": [
+      {"label":"Agree and continue","href":"/patient/access?step=report-notifications"},
+      {"label":"Read the full notice","href":"/patient/access?step=privacy-notice"},
+      {"label":"Save choices","href":"/patient/access?step=report-notifications"},
+      {"label":"Predict AI can read my record"},
+      {"label":"WhatsApp reminders"}
+    ],
+    "more": [
+      {"label":"Research, name removed"},
+      {"label":"Keep my reports and guide me"},
+      {"label":"Back to Phone number entry","href":"/patient/access?step=your-mobile-number-2"},
+      {"label":"What Predict keeps","href":"/patient/access?step=what-predict-keeps","alternate":true},
+      {"label":"Next","href":"/patient/devices?step=connect-a-wearable-2"},
+      {"label":"Share with doctor"},
+      {"label":"Back","href":"/patient/access?step=about-you"},
+      {"label":"Save","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Wearable data"},
+      {"label":"Back","href":"/patient/access?step=is-this-you"},
+      {"label":"Test processing","href":"/patient/today?step=still-at-the-lab","alternate":true},
+      {"label":"Back to Start / Phone number","href":"/patient/access?step=your-mobile-number-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Share results with my doctor"},
+      {"label":"Connect a wearable"},
+      {"label":"Send me reminders"},
+      {"label":"Back to Predict White / Is this you?","href":"/patient/access?step=is-this-you"},
+      {"label":"Back to White: First run / You","href":"/patient/access?step=about-you"}
+    ]
+  },
+  "recover-your-account": {
+    "key": "S0433",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Recover your account",
+    "subtitle": "Confirm your identity before requesting another code.",
+    "blocks": [
+      {"kind":"details","rows":[["Verification","Phone number and birth date"]]}
+    ],
+    "actions": [
+      {"label":"Send code","href":"/patient/access?step=enter-your-code"},
+      {"label":"Phone number"},
+      {"label":"Birth date"},
+      {"label":"Back to Start / Welcome","href":"/patient/access?step=welcome-to-predict"}
+    ],
+    "more": [
+      {"label":"Lost your number","href":"/patient/access?step=lost-your-number","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "report-notifications": {
+    "key": "S0451",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Report notifications",
+    "subtitle": "Choose whether to receive an alert when your report is ready.",
+    "blocks": [
+      {"kind":"details","rows":[["Alert","Report ready"]]}
+    ],
+    "actions": [
+      {"label":"Allow notifications","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Not now","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Back to Consent: Your choices","href":"/patient/access?step=your-choices"}
+    ],
+    "more": [
+      {"label":"Notifications blocked","href":"/patient/access?step=notifications-are-off","alternate":true},
+      {"label":"Back to Start / Consent","href":"/patient/access?step=your-choices"},
+      {"label":"Allow notifications","href":"/patient/devices?step=connect-a-wearable-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Not now","href":"/patient/devices?step=connect-a-wearable-3"}
+    ]
+  },
+  "welcome-to-predict-2": {
+    "key": "S0464",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Welcome to Predict",
+    "subtitle": "Start by confirming who you are.",
+    "blocks": [
+      {"kind":"details","rows":[["Next","Your mobile number"]]}
+    ],
+    "actions": [
+      {"label":"Begin","href":"/patient/access?step=your-mobile-number-3"},
+      {"label":"Back to Start / Welcome","href":"/patient/access?step=welcome-to-predict"}
+    ],
+    "more": [
+      {"label":"Sign in with your mobile number","href":"/patient/access","alternate":true},
+      {"label":"Continue","href":"/patient/access?step=your-mobile-number-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "your-mobile-number-3": {
+    "key": "S0465",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Your mobile number",
+    "subtitle": "Enter your number to request a code.",
+    "blocks": [
+      {"kind":"details","rows":[["Verification","Phone code"]]}
+    ],
+    "actions": [
+      {"label":"Send code","href":"/patient/access?step=enter-the-code"},
+      {"label":"Phone"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=welcome-to-predict-2"},
+      {"label":"Typing the number","href":"/patient/access?step=your-mobile-number","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Predict White / Welcome","href":"/patient/access?step=welcome-to-predict-2"},
+      {"label":"Back to White: First run / Welcome","href":"/patient/access?step=welcome-to-predict-2"}
+    ]
+  },
+  "enter-the-code": {
+    "key": "S0466",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Enter the code",
+    "subtitle": "Use the verification code sent to your phone.",
+    "blocks": [
+      {"kind":"details","rows":[["Verification","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Verify","href":"/patient/access?step=about-you"},
+      {"label":"Code"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=your-mobile-number-3"},
+      {"label":"Enter your verification code","href":"/patient/access?step=enter-your-code","alternate":true},
+      {"label":"Verify","href":"/patient/access?step=is-this-you"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Predict White / Phone number","href":"/patient/access?step=your-mobile-number-3"},
+      {"label":"Back to White: First run / Phone number","href":"/patient/access?step=your-mobile-number-3"}
+    ]
+  },
+  "about-you": {
+    "key": "S0467",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "About you",
+    "subtitle": "Enter your details to continue.",
+    "blocks": [
+      {"kind":"details","rows":[["Required details","Name and birth date"]]}
+    ],
+    "actions": [
+      {"label":"Next","href":"/patient/access?step=your-choices"},
+      {"label":"Name"},
+      {"label":"Birth date"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-the-code"},
+      {"label":"Find your test","href":"/patient/access?step=find-your-test","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to White: First run / Code","href":"/patient/access?step=enter-the-code"}
+    ]
+  },
+  "is-this-you": {
+    "key": "S0483",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Is this you?",
+    "subtitle": "Confirm that the lab booking belongs to you.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Lab booking"],["Match","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Yes, that is me","href":"/patient/access?step=your-choices"},
+      {"label":"Not me","href":"/patient/access?step=recover-your-account"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=enter-the-code"},
+      {"label":"Find your test","href":"/patient/access?step=find-your-test","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Predict White / Code","href":"/patient/access?step=enter-the-code"}
+    ]
+  },
+  "get-started": {
+    "key": "S0876",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "SIGN IN AND CONSENT",
+    "title": "Get started",
+    "subtitle": "Confirm who you are before opening your results.",
+    "blocks": [
+      {"kind":"details","rows":[["First step","Name and birth date"]]}
+    ],
+    "actions": [
+      {"label":"Begin","href":"/patient/access?step=your-mobile-number-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Start / Welcome","href":"/patient/access?step=welcome-to-predict"},
+      {"label":"Sign in with your mobile number","href":"/patient/access","alternate":true}
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+@import "@workspace/ui/globals.css";
+@source "../**/*.{ts,tsx}";
+
+body {
+  min-height: 100dvh;
+  background: linear-gradient(
+      var(--background) 5%,
+      color-mix(in srgb, var(--lavender) 56%, white)
+    )
+    fixed;
+  color: color-mix(in srgb, var(--brand) 10%, black);
+  --subtle: #615c6a;
+  --line: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.frame {
+  max-width: 1536px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3.2vw, 44px);
+}
+.panel {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 28px;
+  padding: 26px;
+  gap: 14px;
+  box-shadow: none;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.choice {
+  height: auto;
+  min-height: 45px;
+  white-space: normal;
+  padding: 9px 6px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--brand);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.choice[aria-pressed="true"],
+.choice:hover {
+  background: var(--lavender);
+  border-color: var(--brand);
+}
+.action {
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.35;
+  height: auto;
+  min-height: 46px;
+  padding: 11px 18px;
+  white-space: normal;
+}
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+button,
+a,
+p,
+h1,
+h2,
+dt,
+dd {
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .panel {
+    padding: 20px;
+  }
+  .choice {
+    font-size: 14px;
+  }
+}
+@media (max-width: 767px) {
+  .panel {
+    padding: 18px;
+    border-radius: 26px;
+  }
+  .action {
+    font-size: 15px;
+  }
+}
+@media print {
+  header,
+  nav,
+  .controls,
+  .related,
+  [role="status"] {
+    display: none !important;
+  }
+  .workspace {
+    display: block;
+  }
+  .panel {
+    border: 0;
+    padding: 0;
+  }
+  body {
+    background: white;
+  }
+}
+.action:first-of-type {
+  min-height: 52px;
+}
+.action[aria-pressed="true"] {
+  outline: 2px solid var(--brand);
+}
+@media (max-width: 360px) {
+  header nav a:nth-child(2) {
+    display: none;
+  }
+  .panel {
+    padding: 14px;
+  }
+}

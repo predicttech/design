@@ -1,0 +1,185 @@
+{
+  "clinic-today": {
+    "key": "S0034",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Clinic today",
+    "subtitle": "Review your schedule and patient list.",
+    "blocks": [
+      {"kind":"details","rows":[["Urgent tasks","None in your inbox"],["Appointments","23"],["Active patients","38"]]}
+    ],
+    "actions": [
+      {"label":"Patients","href":"/patients"},
+      {"label":"Sunday"},
+      {"label":"Monday"},
+      {"label":"Tuesday"},
+      {"label":"Wednesday"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Thursday"},
+      {"label":"Friday"},
+      {"label":"Saturday"},
+      {"label":"U Usha Sethi 39 · F · 2L · 42 days active"},
+      {"label":"S Suresh Sharma 52 · M · 4L · 21 days active"},
+      {"label":"A Anjali Bansal 48 · F · 2L · 42 days Medicine"},
+      {"label":"V Vivaan Mehta 35 · M · 4L · 21 days completed"},
+      {"label":"RK Rakesh Kumar 61 · M · 2L · 30 days active"},
+      {"label":"Today"},
+      {"label":"Log or ask PREDICT"}
+    ]
+  },
+  "clinician-sign-in": {
+    "key": "S0362",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Clinician sign-in",
+    "subtitle": "Use your work account. Your clinic administrator assigns your role.",
+    "blocks": [
+      {"kind":"details","rows":[["Account","Work email"],["Sign-in","Password or email code"]]}
+    ],
+    "actions": [
+      {"label":"Sign in","href":"/patients"},
+      {"label":"Work email"},
+      {"label":"Password"},
+      {"label":"Email me a code"}
+    ],
+    "more": [
+      {"label":"No clinic role","href":"/patients/overview?step=no-clinic-role-yet","alternate":true},
+      {"label":"Physiotherapist signs in","href":"/patients?step=physiotherapy-patients","alternate":true}
+    ]
+  },
+  "index": {
+    "key": "S0363",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patients",
+    "subtitle": "Review your clinic’s patient list and urgent tasks.",
+    "blocks": [
+      {"kind":"counts","text":"56 patients","note":"38 active"},
+      {"kind":"row","action":{"label":"Rohan K.","href":"/patients/overview"},"note":"Open sample chart","text":"RK"},
+      {"kind":"row","action":{"label":"Usha Sethi"},"note":"42 days active","text":"US"},
+      {"kind":"row","action":{"label":"Suresh Sharma"},"note":"21 days active","text":"SS"},
+      {"kind":"row","action":{"label":"Anjali Bansal"},"note":"Medicine","text":"AB"},
+      {"kind":"row","action":{"label":"Vivaan Mehta"},"note":"Programme complete","text":"VM"},
+      {"kind":"row","action":{"label":"Rakesh Kumar"},"note":"30 days active","text":"RK"}
+    ],
+    "actions": [
+      {"label":"Search patients","href":"/patients?step=find-a-patient"},
+      {"label":"Add new","href":"/patients/invite"},
+      {"label":"Movement clinic","href":"/clinic"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"History","href":"/patients?step=find-a-patient"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Nothing to review","href":"/patients?step=no-reviews-waiting","alternate":true},
+      {"label":"Patient list","href":"/patients/dashboard","alternate":true}
+    ]
+  },
+  "find-a-patient": {
+    "key": "S0373",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Find a patient",
+    "subtitle": "Search or filter the list by review and invitation status.",
+    "blocks": [
+      {"kind":"details","rows":[["Matching patient","Rohan K."],["Report","12 Nov"],["Waiting","13 days"]]}
+    ],
+    "actions": [
+      {"label":"Rohan K. · Open sample chart","href":"/patients/overview"},
+      {"label":"Add new","href":"/patients/invite"},
+      {"label":"Waiting","href":"/patients?step=no-reviews-waiting"},
+      {"label":"Invited","href":"/patients/invite?step=waiting-for-agreement"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Search patients"},
+      {"label":"All"},
+      {"label":"Needs review"},
+      {"label":"History"},
+      {"label":"Ask PREDICT"}
+    ]
+  },
+  "no-reviews-waiting": {
+    "key": "S0374",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "No reviews waiting",
+    "subtitle": "The review queue is clear. You can still open your patient list.",
+    "blocks": [
+      {"kind":"details","rows":[["Needs review","0"],["Urgent tasks","None"]]}
+    ],
+    "actions": [
+      {"label":"Rohan K. Reviewed by you 25 Nov","href":"/patients/overview?step=report-reviewed"},
+      {"label":"Add new","href":"/patients/invite"},
+      {"label":"Search patients","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"16 days Priya S. Awaiting test"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Kabir M. Message answered 25 Nov"},
+      {"label":"Ask PREDICT"}
+    ]
+  },
+  "physiotherapy-patients": {
+    "key": "S0382",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Physiotherapy patients",
+    "subtitle": "Choose a name to open the assigned exercise programme.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Mehta Health"],["Access","Names and exercises only"],["Reports and readings","Hidden"]]}
+    ],
+    "actions": [
+      {"label":"Rohan K.","href":"/patients/exercise","effects":[{"branches":[[{"ref":"show_exercise"},[{"go":"/patients/exercise"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Anita D."},
+      {"label":"Priya S."},
+      {"label":"Kabir M."},
+      {"label":"Patient"}
+    ],
+    "more": [
+      {"label":"Everything"},
+      {"label":"Today"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients?step=clinician-sign-in"}
+    ]
+  },
+  "patient-removed": {
+    "key": "S0390",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient removed",
+    "subtitle": "Your clinic no longer has access to this patient.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Access","Ended"]]}
+    ],
+    "actions": [
+      {"label":"Add new","href":"/patients/invite"},
+      {"label":"Search patients","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"U Usha Sethi 39 · F · 2L · 42 days active"},
+      {"label":"S Suresh Sharma 52 · M · 4L · 21 days active"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"A Anjali Bansal 48 · F · 2L · 42 days Medicine"},
+      {"label":"V Vivaan Mehta 35 · M · 4L · 21 days completed"},
+      {"label":"RK Rakesh Kumar 61 · M · 2L · 30 days active"},
+      {"label":"Ask PREDICT"}
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "index": {
+    "key": "B04",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Review assignment",
+    "subtitle": "Confirm who will see this patient. Their answers stay private until they agree to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","$visitClinic"],["Requested day","$visitDay"],["Time · IST","$visitTime"],["Dr A. Sen","Initially assigned"],["Dr P. Rao","Selected for reassignment"]]}
+    ],
+    "actions": [
+      {"label":"Confirm reassignment","href":"/front-desk"},
+      {"label":"Clinic settings","href":"/assignments?step=invite-a-colleague"},
+      {"label":"Keep Dr A. Sen","href":"/patient/sharing?step=review-sharing-2"}
+    ],
+    "notes": [
+      "Next view · Front desk"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=book-a-visit"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Open today’s visits","href":"/clinic"}
+    ]
+  },
+  "review-this-stop": {
+    "key": "B08",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Review this stop",
+    "subtitle": "Review the warning before requesting a new response.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit status","Paused"],["Last response","Warning reported"],["Next step","Doctor review"]]}
+    ],
+    "actions": [
+      {"label":"Review this stop","href":"/assignments?step=reviewed-still-paused"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=how-are-you-today"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "reviewed-still-paused": {
+    "key": "B09",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Reviewed · still paused",
+    "subtitle": "The patient needs to check in again before assessment can begin.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor review","Recorded"],["Visit status","On hold"]]}
+    ],
+    "actions": [
+      {"label":"Request fresh check-in","href":"/patient/sharing?step=how-are-you-today"}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": [
+      {"label":"Back","href":"/assignments?step=review-this-stop"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "invite-a-colleague": {
+    "key": "B10",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Invite a colleague",
+    "subtitle": "The example invitation grants no access to clinical records.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Predict Test Clinic"],["Access","Invitation only"]]}
+    ],
+    "actions": [
+      {"label":"Invite a colleague","href":"/assignments?step=join-a-clinic"},
+      {"label":"Return to visit","href":"/assignments"}
+    ],
+    "more": [
+      {"label":"Back","href":"/assignments"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Clinic settings","href":"/settings"}
+    ]
+  },
+  "join-a-clinic": {
+    "key": "B11",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Join a clinic",
+    "subtitle": "Use the invitation issued to the fictional colleague.",
+    "blocks": [
+      {"kind":"code","text":"TEAM01"},
+      {"kind":"details","rows":[["Clinic","Predict Test Clinic"],["Access","No real account will be created"]]}
+    ],
+    "actions": [
+      {"label":"Join with this code","href":"/assignments?step=demo-invitation-used"}
+    ],
+    "more": [
+      {"label":"Try an invalid code","href":"/assignments?step=invalid-invitation","alternate":true},
+      {"label":"Back","href":"/assignments?step=invite-a-colleague"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "demo-invitation-used": {
+    "key": "B12",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Demo invitation used",
+    "subtitle": "The fictional colleague joined the clinic in this example. The invitation can’t be used again.",
+    "blocks": [
+      {"kind":"details","rows":[["Invitation","Used"],["Record access","No permissions granted"]]}
+    ],
+    "actions": [
+      {"label":"Return to visit","href":"/assignments"}
+    ],
+    "more": [
+      {"label":"Back","href":"/assignments?step=invite-a-colleague"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "invalid-invitation": {
+    "key": "B19",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Invalid invitation",
+    "subtitle": "This code does not match the current clinic invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Joined clinic","No"],["Access","None"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/assignments?step=join-a-clinic"}
+    ],
+    "more": [
+      {"label":"Back","href":"/assignments?step=invite-a-colleague"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  }
+}

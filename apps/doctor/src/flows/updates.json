@@ -1,0 +1,115 @@
+{
+  "index": {
+    "key": "D021",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PATIENT UPDATES",
+    "title": "Patient updates",
+    "subtitle": "Review a request before changing the active plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","Home practice"],["Request","Needs review"],["Current plan","Unchanged until approved"]]}
+    ],
+    "actions": [
+      {"label":"Review practice update","href":"/follow-up"},
+      {"label":"Plan changed","href":"/updates?step=request-out-of-date"},
+      {"label":"Approve request"},
+      {"label":"Decline with reason"},
+      {"label":"Send reply"}
+    ],
+    "more": [
+      {"label":"Mark seen"},
+      {"label":"Done"},
+      {"label":"Undo patient change"},
+      {"label":"Review hold","href":"/updates?step=review-a-hold"},
+      {"label":"Review patient","href":"/visits?step=todays-check"},
+      {"label":"Open plan · cleared visit","href":"/treatment"},
+      {"label":"Invite patient","href":"/updates?step=patient-invitation"},
+      {"label":"Dashboard","href":"/clinic"},
+      {"label":"Approve"},
+      {"label":"Decline"},
+      {"label":"Cancel"},
+      {"label":"Your decision note"},
+      {"label":"Reply"},
+      {"label":"Reply to patient"},
+      {"label":"Review a hold","href":"/updates?step=review-a-hold"},
+      {"label":"Open current plan","href":"/treatment"}
+    ]
+  },
+  "patient-invitation": {
+    "key": "D022",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PATIENT UPDATES",
+    "title": "Patient invitation",
+    "subtitle": "Generating a new code replaces the pending invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Patient invitation","AS7N2K"],["Status","Waiting for activation"]]}
+    ],
+    "actions": [
+      {"label":"Copy code"},
+      {"label":"New code","href":"/updates?step=new-code-ready"},
+      {"label":"Dashboard","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Copied"},
+      {"label":"Issue a new code","href":"/updates?step=new-code-ready"}
+    ]
+  },
+  "new-code-ready": {
+    "key": "D023",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PATIENT UPDATES",
+    "title": "New code ready",
+    "subtitle": "The previous invitation has been replaced.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["New invitation","MN4A8T"],["Account","Not activated"]]}
+    ],
+    "actions": [
+      {"label":"Dashboard","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Copy code"},
+      {"label":"Copied"},
+      {"label":"Issue a new code"}
+    ]
+  },
+  "review-a-hold": {
+    "key": "D026",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PATIENT UPDATES",
+    "title": "Review a hold",
+    "subtitle": "Record your assessment and rationale before confirming. Other holds stay active.",
+    "blocks": [
+      {"kind":"heading","text":"Selected hold"},
+      {"kind":"choices","text":"Selected hold","items":[{"label":"Home training","effects":[{"set":"holdChosen","value":true},{"set":"needsReadings","value":false},{"set":"assessed","value":false},{"set":"holdIdentity","value":false},{"set":"holdReason","value":false},{"set":"homeHold","value":true}]},{"label":"Blood pressure","effects":[{"set":"holdChosen","value":true},{"set":"needsReadings","value":true},{"set":"assessed","value":false},{"set":"holdIdentity","value":false},{"set":"holdReason","value":false},{"set":"homeHold","value":false}]}]},
+      {"kind":"heading","text":"Assessed today"},
+      {"kind":"choices","text":"Assessed today","items":[{"label":"Yes","effects":[{"set":"assessed","value":true},{"set":"holdIdentity","value":false}]},{"label":"No","effects":[{"set":"assessed","value":false},{"set":"holdIdentity","value":false}]}]},
+      {"kind":"heading","text":"Review"},
+      {"kind":"choices","text":"Review","items":[{"label":"Review example readings","effects":[{"set":"needsReadings","value":false},{"set":"holdIdentity","value":false}]},{"label":"Include example reason","effects":[{"set":"holdReason","value":true},{"set":"holdIdentity","value":false}]},{"label":"Verify demo identity","effects":[{"set":"holdIdentity","value":true}]}]}
+    ],
+    "actions": [
+      {"label":"Confirm lift","href":"/updates","effects":[{"branches":[[["AND",["AND",["AND",["AND",["AND",{"ref":"holdChosen"},{"ref":"assessed"}],{"ref":"holdIdentity"}],["NOT",{"ref":"needsReadings"}]],{"ref":"holdReason"}],{"ref":"homeHold"}],[{"set":"hold","value":false},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"}]],[true,[]]]},{"branches":[[["AND",["AND",["AND",["AND",{"ref":"holdChosen"},{"ref":"assessed"}],{"ref":"holdIdentity"}],["NOT",{"ref":"needsReadings"}]],{"ref":"holdReason"}],[{"set":"holdChosen","value":false},{"set":"assessed","value":false},{"set":"holdIdentity","value":false},{"set":"holdReason","value":false},{"set":"holdChosen","value":false},{"set":"homeHold","value":false},{"set":"needsReadings","value":false},{"set":"assessed","value":false},{"set":"holdIdentity","value":false},{"set":"holdReason","value":false},{"go":"/updates"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Select a hold. Confirm the assessment, applicable readings, reason and demo identity."}]]]}]},
+      {"label":"Cancel","href":"/updates","effects":[{"set":"holdChosen","value":false},{"set":"homeHold","value":false},{"set":"needsReadings","value":false},{"set":"assessed","value":false},{"set":"holdIdentity","value":false},{"set":"holdReason","value":false},{"go":"/updates"}]}
+    ],
+    "more": [
+      {"label":"Request fresh check-in","href":"/assignments?step=reviewed-still-paused","effects":[{"set":"holdChosen","value":false},{"set":"homeHold","value":false},{"set":"needsReadings","value":false},{"set":"assessed","value":false},{"set":"holdIdentity","value":false},{"set":"holdReason","value":false},{"go":"/assignments?step=reviewed-still-paused"}]}
+    ]
+  },
+  "request-out-of-date": {
+    "key": "D029",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "PATIENT UPDATES",
+    "title": "Request out of date",
+    "subtitle": "Your decision hasn’t been applied. Review the current plan before deciding.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","Plan change request"],["Request version","v1"],["Current plan","v2"]]}
+    ],
+    "actions": [
+      {"label":"Return to updates","href":"/updates"}
+    ],
+    "more": []
+  }
+}

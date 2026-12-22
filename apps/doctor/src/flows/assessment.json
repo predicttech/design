@@ -1,0 +1,586 @@
+{
+  "index": {
+    "key": "D099",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Ready to record",
+    "subtitle": "Asha Menon · Knee assessment",
+    "blocks": [
+      {"kind":"details","rows":[["Block 1 of 2","Knee range"],["Sides","2"],["Band status","Connected"],["Next","Quad set"]]}
+    ],
+    "actions": [
+      {"label":"Start block","href":"/assessment?step=record-the-set"},
+      {"label":"Patient screen","href":"/assessment?step=patient-display"},
+      {"label":"Pause","href":"/assessment?step=recording-paused"},
+      {"label":"Skip block","href":"/assessment?step=skip-this-block","effects":[{"set":"returnD099","value":true},{"set":"returnD100","value":false},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=skip-this-block"}]},
+      {"label":"Stop protocol","href":"/assessment?step=stop-the-protocol","effects":[{"set":"returnD099","value":true},{"set":"returnD100","value":false},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=stop-the-protocol"}]}
+    ],
+    "more": [
+      {"label":"Voice on"},
+      {"label":"Voice off"},
+      {"label":"Conditional block","href":"/assessment?step=review-this-block"},
+      {"label":"Leave or browser Back","href":"/assessment?step=leave-the-recording"},
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Open patient screen","href":"/assessment?step=patient-display"},
+      {"label":"Copy link"},
+      {"label":"Close"},
+      {"label":"Pain starts"},
+      {"label":"Pain stops"},
+      {"label":"Enter measurements","href":"/assessment?step=enter-measurements"},
+      {"label":"Pause and review","href":"/assessment?step=recording-paused"},
+      {"label":"Pair a second screen","href":"/live?step=patient-screen"}
+    ]
+  },
+  "review-this-block": {
+    "key": "D100",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Review this block",
+    "subtitle": "Only proceed when the protocol permits an override.",
+    "blocks": [
+      {"kind":"heading","text":"Required condition reviewed"},
+      {"kind":"choices","text":"Required condition reviewed","items":[{"label":"Yes","effects":[{"set":"condition","value":true},{"set":"overrideReason","value":false}]},{"label":"No","effects":[{"set":"condition","value":false}]}]},
+      {"kind":"heading","text":"Override permitted by protocol"},
+      {"kind":"choices","text":"Override permitted by protocol","items":[{"label":"Yes","effects":[{"set":"override","value":true},{"set":"overrideReason","value":false}]},{"label":"No","effects":[{"set":"override","value":false}]}]},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"Include example reason","effects":[{"set":"overrideReason","value":true}]}]}
+    ],
+    "actions": [
+      {"label":"Skip block","href":"/assessment?step=skip-this-block","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":true},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"set":"condition","value":false},{"set":"override","value":false},{"set":"overrideReason","value":false},{"go":"/assessment?step=skip-this-block"}]},
+      {"label":"Run anyway · when allowed","href":"/assessment?step=record-the-set","effects":[{"branches":[[["AND",["AND",{"ref":"condition"},{"ref":"override"}],{"ref":"overrideReason"}],[{"set":"condition","value":false},{"set":"override","value":false},{"set":"overrideReason","value":false},{"set":"condition","value":false},{"set":"override","value":false},{"set":"overrideReason","value":false},{"go":"/assessment?step=record-the-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Review the required condition, permission and reason."}]]]}]},
+      {"label":"Stop protocol","href":"/assessment?step=stop-the-protocol","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":true},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"set":"condition","value":false},{"set":"override","value":false},{"set":"overrideReason","value":false},{"go":"/assessment?step=stop-the-protocol"}]}
+    ],
+    "more": []
+  },
+  "patient-display": {
+    "key": "D101",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Patient display",
+    "subtitle": "Follow your clinician’s instructions.",
+    "blocks": [
+      {"kind":"timer","text":"Paused","note":"Simulated repetitions"},
+      {"kind":"details","rows":[["Movement","Knee range"],["Get ready","00:10"]]}
+    ],
+    "actions": [
+      {"label":"Return to recording","href":"/assessment"}
+    ],
+    "notes": [
+      "Simulated signal · No hardware connected"
+    ],
+    "more": [
+      {"label":"Window blocked","href":"/assessment?step=open-the-patient-display","alternate":true},
+      {"label":"Open"},
+      {"label":"Copy link"},
+      {"label":"Close"},
+      {"label":"Retry display"},
+      {"label":"Create pairing code","href":"/live?step=patient-screen"}
+    ]
+  },
+  "open-the-patient-display": {
+    "key": "D102",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Open the patient display",
+    "subtitle": "The browser blocked the new window.",
+    "blocks": [
+      {"kind":"timer","text":"Paused","note":"Simulated repetitions"},
+      {"kind":"details","rows":[["Window blocked","Allow the patient window or use the display link on this device."],["Patient display","Follows the current assessment"]]}
+    ],
+    "actions": [
+      {"label":"Copy link or dismiss","href":"/assessment"}
+    ],
+    "notes": [
+      "Simulated signal · No hardware connected"
+    ],
+    "more": [
+      {"label":"Open"},
+      {"label":"Copy link"},
+      {"label":"Close"},
+      {"label":"Retry display","href":"/assessment?step=patient-display"},
+      {"label":"Return to recording","href":"/assessment"}
+    ]
+  },
+  "record-the-set": {
+    "key": "D103",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Record the set",
+    "subtitle": "Knee range · Block 1 of 2",
+    "blocks": [
+      {"kind":"timer","text":"00:10","note":"Recording · demo signal"},
+      {"kind":"details","rows":[["Set","01"],["Bands","02"],["Run time","00:10"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/assessment?step=rest-between-sets"},
+      {"label":"Pause","href":"/assessment?step=recording-paused"},
+      {"label":"Skip block","href":"/assessment?step=skip-this-block","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":true},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=skip-this-block"}]},
+      {"label":"Stop block","href":"/assessment?step=stop-this-block"},
+      {"label":"Stop protocol","href":"/assessment?step=stop-the-protocol","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":true},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=stop-the-protocol"}]}
+    ],
+    "notes": [
+      "Simulated signal · No hardware connected"
+    ],
+    "more": [
+      {"label":"Left"},
+      {"label":"Right"},
+      {"label":"Measurement entry","href":"/assessment?step=enter-measurements"},
+      {"label":"Pain entry","href":"/assessment?step=record-pain"},
+      {"label":"Leave or browser Back","href":"/assessment?step=leave-the-recording"},
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Open patient screen","href":"/assessment?step=patient-display"},
+      {"label":"Copy link"},
+      {"label":"Close"},
+      {"label":"Pain starts"},
+      {"label":"Pain stops"},
+      {"label":"Enter measurements","href":"/assessment?step=enter-measurements"},
+      {"label":"Pause and review","href":"/assessment?step=recording-paused"},
+      {"label":"Connection lost","href":"/assessment?step=recording-interrupted","alternate":true},
+      {"label":"View count on display","href":"/display?step=knee-extension"}
+    ]
+  },
+  "rest-between-sets": {
+    "key": "D104",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Rest between sets",
+    "subtitle": "Knee range · Set complete",
+    "blocks": [
+      {"kind":"timer","text":"Paused","note":"Simulated repetitions"},
+      {"kind":"details","rows":[["Rest","00:30"],["Completed","Set 1"],["Recording","In progress"]]}
+    ],
+    "actions": [
+      {"label":"Repeat set","href":"/assessment?step=record-the-set"},
+      {"label":"Skip rest","href":"/assessment?step=record-the-set"},
+      {"label":"Pause","href":"/assessment?step=recording-paused"},
+      {"label":"Stop protocol","href":"/assessment?step=stop-the-protocol","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":false},{"set":"returnD104","value":true},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=stop-the-protocol"}]}
+    ],
+    "notes": [
+      "Simulated signal · No hardware connected"
+    ],
+    "more": [
+      {"label":"Block complete","href":"/assessment?step=enter-measurements","alternate":true},
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Open patient screen","href":"/assessment?step=patient-display"},
+      {"label":"Copy link"},
+      {"label":"Close"},
+      {"label":"Pain starts"},
+      {"label":"Pain stops"},
+      {"label":"Enter measurements","href":"/assessment?step=enter-measurements"},
+      {"label":"Pause and review","href":"/assessment?step=recording-paused"}
+    ]
+  },
+  "enter-measurements": {
+    "key": "D105",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Enter measurements",
+    "subtitle": "Knee range · Manual entry",
+    "blocks": [
+      {"kind":"details","rows":[["Selected side","Right"],["Units","Degrees"],["Note for this side","Optional"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/assessment?step=record-pain"},
+      {"label":"Skip block","href":"/assessment?step=skip-this-block","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":true},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=skip-this-block"}]},
+      {"label":"Stop block","href":"/assessment?step=stop-this-block"},
+      {"label":"No pain entry · next block","href":"/assessment"}
+    ],
+    "more": [
+      {"label":"Left"},
+      {"label":"Right"},
+      {"label":"Protocol complete","href":"/assessment?step=save-the-session","alternate":true},
+      {"label":"0"},
+      {"label":"1"},
+      {"label":"2"},
+      {"label":"3"},
+      {"label":"4"},
+      {"label":"5"},
+      {"label":"6"},
+      {"label":"7"},
+      {"label":"8"},
+      {"label":"9"},
+      {"label":"10"},
+      {"label":"Automatic"},
+      {"label":"Manual"}
+    ]
+  },
+  "record-pain": {
+    "key": "D106",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Record pain",
+    "subtitle": "Use the patient’s own rating for each side.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected side","Right"],["Reported pain","2 of 10"],["Pain score","0 is no pain and 10 is the worst pain."]]}
+    ],
+    "actions": [
+      {"label":"Continue · next block","href":"/assessment"},
+      {"label":"Stop protocol","href":"/assessment?step=stop-the-protocol","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":true},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=stop-the-protocol"}]},
+      {"label":"Final block","href":"/assessment?step=save-the-session"}
+    ],
+    "more": [
+      {"label":"Left"},
+      {"label":"Right"},
+      {"label":"Pain · 0"},
+      {"label":"Pain · 1"},
+      {"label":"Pain · 2"},
+      {"label":"Pain · 3"},
+      {"label":"Pain · 4"},
+      {"label":"Pain · 5"},
+      {"label":"Pain · 6"},
+      {"label":"Pain · 7"},
+      {"label":"Pain · 8"},
+      {"label":"Pain · 9"},
+      {"label":"Pain · 10"},
+      {"label":"0"},
+      {"label":"1"},
+      {"label":"2"},
+      {"label":"3"},
+      {"label":"4"},
+      {"label":"5"},
+      {"label":"6"},
+      {"label":"7"},
+      {"label":"8"},
+      {"label":"9"},
+      {"label":"10"},
+      {"label":"Automatic"},
+      {"label":"Manual"}
+    ]
+  },
+  "recording-paused": {
+    "key": "D107",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Recording paused",
+    "subtitle": "Resume at the stage where recording stopped.",
+    "blocks": [
+      {"kind":"timer","text":"Paused","note":"Simulated repetitions"},
+      {"kind":"details","rows":[["Paused at","00:14"],["Block","Knee range"],["Session","In progress"]]}
+    ],
+    "actions": [
+      {"label":"Resume · during set","href":"/assessment?step=record-the-set"},
+      {"label":"Resume · before block","href":"/assessment"},
+      {"label":"Resume · rest","href":"/assessment?step=rest-between-sets"},
+      {"label":"Stop protocol","href":"/assessment?step=stop-the-protocol","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":true},{"set":"returnA08","value":false},{"go":"/assessment?step=stop-the-protocol"}]}
+    ],
+    "notes": [
+      "Simulated signal · No hardware connected"
+    ],
+    "more": [
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Open patient screen","href":"/assessment?step=patient-display"},
+      {"label":"Copy link"},
+      {"label":"Close"},
+      {"label":"Pain starts"},
+      {"label":"Pain stops"},
+      {"label":"Enter measurements","href":"/assessment?step=enter-measurements"},
+      {"label":"Pause and review"}
+    ]
+  },
+  "skip-this-block": {
+    "key": "D108",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Skip this block?",
+    "subtitle": "The session record will include the reason for skipping.",
+    "blocks": [
+      {"kind":"details","rows":[["Block","Knee range"],["Reason","Schedule changed"]]}
+    ],
+    "actions": [
+      {"label":"Confirm skip · next block","href":"/assessment","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":true},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment"}]},
+      {"label":"Cancel","href":"/assessment?step=enter-measurements","effects":[{"branches":[[{"ref":"returnD103"},[{"go":"/assessment?step=record-the-set"}]],[true,[]]]},{"branches":[[{"ref":"returnD099"},[{"set":"returnD099","value":false},{"set":"returnD103","value":true},{"go":"/assessment"}]],[true,[]]]},{"branches":[[{"ref":"returnD100"},[{"set":"returnD100","value":false},{"set":"returnD103","value":true},{"go":"/assessment?step=review-this-block"}]],[true,[]]]},{"branches":[[{"ref":"returnD105"},[{"set":"returnD105","value":false},{"set":"returnD103","value":true},{"go":"/assessment?step=enter-measurements"}]],[true,[]]]}]},
+      {"label":"Last block","href":"/assessment?step=save-the-session","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":true},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=save-the-session"}]}
+    ],
+    "more": [
+      {"label":"Schedule changed"},
+      {"label":"Time limit"},
+      {"label":"Other"},
+      {"label":"Patient declined"},
+      {"label":"Not enough time"},
+      {"label":"Equipment or connection problem"},
+      {"label":"Not safe today"},
+      {"label":"Clinical judgement"}
+    ]
+  },
+  "stop-this-block": {
+    "key": "D109",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Stop this block?",
+    "subtitle": "Record why this task ended early.",
+    "blocks": [
+      {"kind":"details","rows":[["Scope","Current block only"],["Reason","Patient request"],["Reported pain","2 of 10"]]}
+    ],
+    "actions": [
+      {"label":"Confirm stop · next block","href":"/assessment"},
+      {"label":"Cancel","href":"/assessment?step=record-the-set"},
+      {"label":"Last block","href":"/assessment?step=save-the-session"}
+    ],
+    "more": [
+      {"label":"Patient request"},
+      {"label":"Pain"},
+      {"label":"Other"},
+      {"label":"Pain · 0"},
+      {"label":"Pain · 1"},
+      {"label":"Pain · 2"},
+      {"label":"Pain · 3"},
+      {"label":"Pain · 4"},
+      {"label":"Pain · 5"},
+      {"label":"Pain · 6"},
+      {"label":"Pain · 7"},
+      {"label":"Pain · 8"},
+      {"label":"Pain · 9"},
+      {"label":"Pain · 10"},
+      {"label":"Knee gave way"},
+      {"label":"Knee locked"},
+      {"label":"Symptom"},
+      {"label":"Patient declined"},
+      {"label":"Unable"},
+      {"label":"0"},
+      {"label":"1"},
+      {"label":"2"},
+      {"label":"3"},
+      {"label":"4"},
+      {"label":"5"},
+      {"label":"6"},
+      {"label":"7"},
+      {"label":"8"},
+      {"label":"9"},
+      {"label":"10"}
+    ]
+  },
+  "stop-the-protocol": {
+    "key": "D110",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Stop the protocol?",
+    "subtitle": "The remaining tasks will not run.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Current task","Knee range"],["Reason","Patient request"]]}
+    ],
+    "actions": [
+      {"label":"Confirm stop","href":"/assessment?step=save-the-session","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":true},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":false},{"go":"/assessment?step=save-the-session"}]},
+      {"label":"Cancel","href":"/live?step=recording","effects":[{"branches":[[{"ref":"returnD103"},[{"go":"/assessment?step=record-the-set"}]],[true,[]]]},{"branches":[[{"ref":"returnD099"},[{"set":"returnD099","value":false},{"set":"returnD103","value":true},{"go":"/assessment"}]],[true,[]]]},{"branches":[[{"ref":"returnD100"},[{"set":"returnD100","value":false},{"set":"returnD103","value":true},{"go":"/assessment?step=review-this-block"}]],[true,[]]]},{"branches":[[{"ref":"returnD104"},[{"set":"returnD104","value":false},{"set":"returnD103","value":true},{"go":"/assessment?step=rest-between-sets"}]],[true,[]]]},{"branches":[[{"ref":"returnD106"},[{"set":"returnD106","value":false},{"set":"returnD103","value":true},{"go":"/assessment?step=record-pain"}]],[true,[]]]},{"branches":[[{"ref":"returnD107"},[{"set":"returnD107","value":false},{"set":"returnD103","value":true},{"go":"/assessment?step=recording-paused"}]],[true,[]]]},{"branches":[[{"ref":"returnA08"},[{"set":"returnA08","value":false},{"set":"returnD103","value":true},{"go":"/live?step=recording"}]],[true,[]]]}]}
+    ],
+    "more": [
+      {"label":"Patient request"},
+      {"label":"Pain"},
+      {"label":"Other"},
+      {"label":"Knee gave way"},
+      {"label":"Knee locked"},
+      {"label":"Symptom"},
+      {"label":"Patient declined"},
+      {"label":"Unable"},
+      {"label":"0"},
+      {"label":"1"},
+      {"label":"2"},
+      {"label":"3"},
+      {"label":"4"},
+      {"label":"5"},
+      {"label":"6"},
+      {"label":"7"},
+      {"label":"8"},
+      {"label":"9"},
+      {"label":"10"}
+    ]
+  },
+  "leave-the-recording": {
+    "key": "D111",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Leave the recording?",
+    "subtitle": "Leaving may lose the current recording. Stay to finish and save it.",
+    "blocks": [
+      {"kind":"details","rows":[["Session","Knee assessment"],["Status","In progress"]]}
+    ],
+    "actions": [
+      {"label":"Stay","href":"/assessment?step=record-the-set"},
+      {"label":"Confirm leaving","href":"/protocols?step=choose-a-protocol"}
+    ],
+    "more": []
+  },
+  "save-the-session": {
+    "key": "D112",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Save the session",
+    "subtitle": "Saving ends the recording and stores the run and band files together.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","Knee assessment"],["Blocks recorded","2 of 2"],["Bands","2"],["Destination","This device"]]}
+    ],
+    "actions": [
+      {"label":"Save session","href":"/assessment?step=session-saved"},
+      {"label":"Leave","href":"/protocols?step=choose-a-protocol"}
+    ],
+    "more": [
+      {"label":"Save failed","href":"/assessment?step=could-not-save-session","alternate":true},
+      {"label":"Open report","href":"/reports?step=clinical-report"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Export to a folder","href":"/assessment?step=export-session"},
+      {"label":"Unconfirmed save","href":"/assessment?step=check-the-saved-session","alternate":true}
+    ]
+  },
+  "could-not-save-session": {
+    "key": "D113",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Could not save session",
+    "subtitle": "Keep this window open. Check local storage and try again.",
+    "blocks": [
+      {"kind":"details","rows":[["Session","Knee assessment"],["Destination","This device"],["Recording","Not saved"],["Report","Unavailable until saved"]]}
+    ],
+    "actions": [
+      {"label":"Retry save","href":"/assessment?step=session-saved"},
+      {"label":"Leave","href":"/protocols?step=choose-a-protocol"}
+    ],
+    "more": [
+      {"label":"Export to a folder","href":"/assessment?step=export-session"},
+      {"label":"Review recording","href":"/assessment?step=save-the-session"}
+    ]
+  },
+  "session-saved": {
+    "key": "D114",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Session saved",
+    "subtitle": "Asha Menon · 18 December 2026",
+    "blocks": [
+      {"kind":"details","rows":[["Assessment","Knee"],["Saved on this device","Run record and band data"],["Files","3 · 246 KB"],["Report","Draft available"]]}
+    ],
+    "actions": [
+      {"label":"Open report","href":"/reports?step=clinical-report"},
+      {"label":"Export to a folder","href":"/assessment?step=export-session"},
+      {"label":"Done","href":"/protocols?step=choose-a-protocol"}
+    ],
+    "more": [
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Measurement ledger","href":"/review?step=measurement-ledger"},
+      {"label":"View raw measurements","href":"/reports?step=raw-measurements"}
+    ]
+  },
+  "export-session": {
+    "key": "D115",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Export session",
+    "subtitle": "Choose a folder on this device. Cancelling keeps the original session.",
+    "blocks": [
+      {"kind":"details","rows":[["Session","Knee assessment"],["Contents","Run record, band data and session metadata"],["Files","3 · 246 KB"]]}
+    ],
+    "actions": [
+      {"label":"Done or cancel","href":"/assessment?step=session-saved"}
+    ],
+    "more": [
+      {"label":"Open report","href":"/reports?step=clinical-report"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Export to a folder"}
+    ]
+  },
+  "interrupted-session": {
+    "key": "D118",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Interrupted session",
+    "subtitle": "Review the files before recovering this session. Keep the window open until you save or export.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","18 December"],["Source","Local storage"],["Recording","Partial"]]}
+    ],
+    "actions": [
+      {"label":"Recover · return to preview","href":"/protocols?step=run-preview"},
+      {"label":"Export files","href":"/protocols?step=run-preview"}
+    ],
+    "more": [
+      {"label":"Export to a folder","href":"/assessment?step=export-session"},
+      {"label":"Review recording","href":"/assessment?step=save-the-session"}
+    ]
+  },
+  "recording-interrupted": {
+    "key": "N25",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Recording interrupted",
+    "subtitle": "Saved sets stay with this visit. The interrupted set is marked partial. Recheck both bands before continuing.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["Completed sets","1 saved"],["Current set","Partial · no new count"],["Patient display","Cleared"]]}
+    ],
+    "actions": [
+      {"label":"Repeat setup checks","href":"/live?step=safety-before-placement"},
+      {"label":"Review partial session","href":"/live?step=save-the-session"},
+      {"label":"View cleared display","href":"/display?step=display-cleared"}
+    ],
+    "more": []
+  },
+  "check-the-saved-session": {
+    "key": "N26",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Check the saved session",
+    "subtitle": "The connection dropped after you pressed Save. Check the visit before sending it again.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","Knee assessment"],["Status","Confirmation missing"],["Local copy","Kept for this review"]]}
+    ],
+    "actions": [
+      {"label":"Check for a saved copy","href":"/assessment?step=session-already-saved"}
+    ],
+    "more": [
+      {"label":"No saved copy found","href":"/live?step=session-not-saved","alternate":true},
+      {"label":"Still offline","href":"/assessment?step=waiting-for-a-connection","alternate":true}
+    ]
+  },
+  "session-already-saved": {
+    "key": "N27",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Session already saved",
+    "subtitle": "The clinic has the same session. The review will use the saved copy.",
+    "blocks": [
+      {"kind":"details","rows":[["Assessment","Knees"],["Saved copies","1"],["Duplicate","Prevented"]]}
+    ],
+    "actions": [
+      {"label":"Review report","href":"/review"},
+      {"label":"Return to visits","href":"/reports"}
+    ],
+    "more": []
+  },
+  "waiting-for-a-connection": {
+    "key": "N28",
+    "role": "DOCTOR APP",
+    "icon": "progress",
+    "section": "ASSESSMENT & RECORDING",
+    "title": "Waiting for a connection",
+    "subtitle": "Keep this example open. The clinic has not confirmed the session.",
+    "blocks": [
+      {"kind":"details","rows":[["Saved locally","This demo tab only"],["Sent","Unconfirmed"]]}
+    ],
+    "actions": [
+      {"label":"Check connection","href":"/assessment?step=check-the-saved-session"},
+      {"label":"Review session","href":"/live?step=save-the-session"}
+    ],
+    "more": []
+  }
+}

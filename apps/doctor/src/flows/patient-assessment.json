@@ -1,0 +1,81 @@
+{
+  "index": {
+    "key": "T04",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Your assessment report",
+    "subtitle": "Your doctor reviewed these tasks. Your home plan needs separate approval.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee extension","Complete · Simulated count"],["Step-down","Skipped · Count unavailable"],["Version 1","Released"]]}
+    ],
+    "actions": [
+      {"label":"All results","href":"/patient/reports"},
+      {"label":"Knee extension","href":"/patient/assessment?step=knee-extension"},
+      {"label":"Step-down","href":"/patient/assessment?step=step-down"},
+      {"label":"Mark as read","href":"/review?step=draft-home-plan"},
+      {"label":"Print or save PDF","href":"/patient/assessment?step=print-or-save-pdf"}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=released-report"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Open my plan","href":"/patient/plan?step=your-exercise-plan"}
+    ]
+  },
+  "knee-extension": {
+    "key": "T12",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Knee extension",
+    "subtitle": "This was a simulated count. No joint angle was measured.",
+    "blocks": [
+      {"kind":"image","text":"knees"},
+      {"kind":"details","rows":[["Recorded task","Knee extension"],["Count","2 simulated reps"]]}
+    ],
+    "actions": [
+      {"label":"Back to summary","href":"/patient/assessment"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/assessment"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "step-down": {
+    "key": "T13",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Step-down",
+    "subtitle": "This task was skipped. No count was recorded.",
+    "blocks": [
+      {"kind":"image","text":"knees"},
+      {"kind":"details","rows":[["Step-down","Skipped"],["Count","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Back to summary","href":"/patient/assessment"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/assessment"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "print-or-save-pdf": {
+    "key": "T14",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "REPORTS & HOME PLANS",
+    "title": "Print or save PDF",
+    "subtitle": "The app’s print preview contains only the released example. It leaves out the profile, check-in and booking.",
+    "blocks": [
+      {"kind":"notice","text":"Print or save PDF","note":"The app’s print preview contains only the released example. It leaves out the profile, check-in and booking."}
+    ],
+    "actions": [
+      {"label":"Back to summary","href":"/patient/assessment"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/assessment"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "index": {
+    "key": "D057",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Base protocol",
+    "subtitle": "This reusable template stays separate from patient visits.",
+    "blocks": [
+      {"kind":"details","rows":[["Template","Knee assessment"],["01 · Both sides","Knee range of motion"],["02 · Both sides","Quadriceps activation"]]}
+    ],
+    "actions": [
+      {"label":"Save base protocol","href":"/clinic"},
+      {"label":"Add a task"},
+      {"label":"Remove a task"},
+      {"label":"Dashboard","href":"/clinic"},
+      {"label":"Show task details"}
+    ],
+    "more": [
+      {"label":"Move earlier"},
+      {"label":"Move later"},
+      {"label":"Add"},
+      {"label":"Remove"}
+    ]
+  },
+  "delete-base-protocol": {
+    "key": "D060",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Delete base protocol?",
+    "subtitle": "Review your saved template before removing it.",
+    "blocks": [
+      {"kind":"details","rows":[["Template","Knee assessment"],["Scope","Base protocol"],["Last edited","18 December"]]}
+    ],
+    "actions": [
+      {"label":"Keep","href":"/clinic"},
+      {"label":"Delete","href":"/clinic"}
+    ],
+    "more": []
+  },
+  "exercise-library": {
+    "key": "D061",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Exercise Library",
+    "subtitle": "Knee exercises and equipment",
+    "blocks": [
+      {"kind":"details","rows":[["Quad set","Towel"],["Straight-leg raise","No equipment"],["Heel slide","No equipment"]]}
+    ],
+    "actions": [
+      {"label":"Details","href":"/library?step=quad-set"},
+      {"label":"Show all or filter","href":"/library?step=exercise-results"},
+      {"label":"Dashboard","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Knee"},
+      {"label":"Arms"},
+      {"label":"Whole body"},
+      {"label":"Search exercises"},
+      {"label":"All"},
+      {"label":"Shoulder"},
+      {"label":"Ankle"},
+      {"label":"Mobility"},
+      {"label":"Strength"},
+      {"label":"Gentle"},
+      {"label":"Advanced"},
+      {"label":"Low"},
+      {"label":"High"},
+      {"label":"Towel"},
+      {"label":"Chair"},
+      {"label":"None"},
+      {"label":"Clear filters"}
+    ]
+  },
+  "exercise-results": {
+    "key": "D062",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Exercise results",
+    "subtitle": "Results for the selected body area",
+    "blocks": [
+      {"kind":"details","rows":[["Current filter","Knee"],["Quad set","Towel"],["Straight-leg raise","None"],["Heel slide","None"],["Impact","All"]]}
+    ],
+    "actions": [
+      {"label":"Details","href":"/library?step=quad-set"},
+      {"label":"Clear filters","href":"/library?step=exercise-library"},
+      {"label":"Dashboard","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Search exercises"},
+      {"label":"All"},
+      {"label":"Knee"},
+      {"label":"Shoulder"},
+      {"label":"Ankle"},
+      {"label":"Mobility"},
+      {"label":"Strength"},
+      {"label":"Gentle"},
+      {"label":"Advanced"},
+      {"label":"Low"},
+      {"label":"High"},
+      {"label":"Towel"},
+      {"label":"Chair"},
+      {"label":"None"}
+    ]
+  },
+  "quad-set": {
+    "key": "D063",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Quad set",
+    "subtitle": "Review the hold and rest intervals in the selected exercise prescription.",
+    "blocks": [
+      {"kind":"details","rows":[["Body area","Knee"],["Category","Strength"],["Equipment","Towel"],["Level","Gentle"]]}
+    ],
+    "actions": [
+      {"label":"Close","href":"/library?step=exercise-library"}
+    ],
+    "more": [
+      {"label":"Add to plan"},
+      {"label":"Add again"},
+      {"label":"Remove"},
+      {"label":"Template details","href":"/library?step=edit-template"}
+    ]
+  },
+  "treatment-templates": {
+    "key": "D064",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Treatment templates",
+    "subtitle": "Build a reusable exercise list for the knee.",
+    "blocks": [
+      {"kind":"details","rows":[["Quad set","Towel"],["Heel slide","No equipment"],["Exercises","2"],["Status","Draft"]]}
+    ],
+    "actions": [
+      {"label":"Add to plan","href":"/library?step=edit-template"},
+      {"label":"Details","href":"/library?step=quad-set-2"},
+      {"label":"Dashboard","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Knee"},
+      {"label":"Arms"},
+      {"label":"Whole body"},
+      {"label":"Search exercises"},
+      {"label":"All"},
+      {"label":"Shoulder"},
+      {"label":"Ankle"},
+      {"label":"Mobility"},
+      {"label":"Strength"},
+      {"label":"Gentle"},
+      {"label":"Advanced"},
+      {"label":"Low"},
+      {"label":"High"},
+      {"label":"Towel"},
+      {"label":"Chair"},
+      {"label":"None"},
+      {"label":"Clear filters","href":"/library?step=exercise-library"}
+    ]
+  },
+  "quad-set-2": {
+    "key": "D065",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Quad set",
+    "subtitle": "Treatment template · Selected exercise",
+    "blocks": [
+      {"kind":"details","rows":[["Area","Knee"],["Category","Strength"],["Equipment","Towel"],["Level","Gentle"]]}
+    ],
+    "actions": [
+      {"label":"Close","href":"/library?step=treatment-templates"}
+    ],
+    "more": [
+      {"label":"Add to plan"},
+      {"label":"Add again"},
+      {"label":"Remove"},
+      {"label":"Template details","href":"/library?step=edit-template"}
+    ]
+  },
+  "edit-template": {
+    "key": "D066",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIBRARIES & TEMPLATES",
+    "title": "Edit template",
+    "subtitle": "Set the exercises and dose before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Template","Knee follow-up"],["Quad set","2 sets × 10 reps"],["Heel slide","2 sets × 10 reps"],["Rest","30 s"]]}
+    ],
+    "actions": [
+      {"label":"Save template","href":"/clinic"},
+      {"label":"Add exercises","href":"/library?step=treatment-templates"},
+      {"label":"Dashboard","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"1 set"},
+      {"label":"2 sets"},
+      {"label":"3 sets"},
+      {"label":"Move earlier"},
+      {"label":"Move later"},
+      {"label":"Add"},
+      {"label":"Remove"}
+    ]
+  }
+}

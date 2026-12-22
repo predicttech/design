@@ -1,0 +1,78 @@
+{
+  "index": {
+    "key": "P045",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PATIENT REPORTS",
+    "title": "Your report",
+    "subtitle": "Knee assessment · Signed copy",
+    "blocks": [
+      {"kind":"details","rows":[["Knee bend","138°"],["Reported pain","1 / 10"],["Balance","30 s"]]}
+    ],
+    "actions": [
+      {"label":"How far your joint moves"},
+      {"label":"Strength and power"},
+      {"label":"Pain and swelling"},
+      {"label":"Balance and control"},
+      {"label":"All findings"}
+    ],
+    "more": [
+      {"label":"Loading","href":"/patient/care?step=opening-your-report","alternate":true},
+      {"label":"No released report","href":"/patient/reports?step=waiting-for-your-report"},
+      {"label":"Referral only","href":"/patient/reports?step=your-referral"},
+      {"label":"Hopping on one leg"},
+      {"label":"Jump height"},
+      {"label":"How your plan works on this","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"More","href":"/patient/care"},
+      {"label":"Back to summary"},
+      {"label":"Share settings","href":"/patient/privacy"},
+      {"label":"My visit report","href":"/patient/assessment"}
+    ]
+  },
+  "waiting-for-your-report": {
+    "key": "P050",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PATIENT REPORTS",
+    "title": "Waiting for your report",
+    "subtitle": "Your report will appear here after your doctor signs and releases it.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","18 December"],["Doctor","Dr Priya Shah"],["Clinic","Predict Test Clinic"]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Report released","href":"/patient/reports"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "your-referral": {
+    "key": "P051",
+    "role": "PATIENT APP",
+    "icon": "report",
+    "section": "PATIENT REPORTS",
+    "title": "Your referral",
+    "subtitle": "There are no measurements in this report.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","Knee assessment"],["Referral","Signed and released"],["Doctor","Dr Priya Shah"],["Next step","Contact your clinic to arrange a follow-up."]]}
+    ],
+    "actions": [
+      {"label":"Show Referral details"},
+      {"label":"New report released","href":"/patient/reports"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  }
+}

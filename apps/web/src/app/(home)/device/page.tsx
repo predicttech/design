@@ -857,25 +857,32 @@ export default function DevicePage() {
           <p>[ X-100C · BATCH 01 ]</p>
         </div>
 
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {COLLABORATORS.map((org) => (
-            <li
-              key={org.src}
-              className="overflow-hidden rounded-md border border-[#24363f]/20 bg-white dark:border-white/20"
+        <div className="group/logos flex gap-[var(--marquee-gap)] overflow-hidden [--marquee-duration:50s] [--marquee-gap:1rem] [--marquee-loop-count:infinite]">
+          {[false, true].map((duplicate) => (
+            <ul
+              key={duplicate ? "repeat" : "original"}
+              aria-hidden={duplicate}
+              className="flex min-w-full shrink-0 justify-around gap-[var(--marquee-gap)] motion-safe:animate-marquee-left group-hover/logos:[animation-play-state:paused] motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:aria-hidden:hidden sm:motion-reduce:grid-cols-3 lg:motion-reduce:grid-cols-5"
             >
-              {/* JPGs carry their own white padding, so the tile is just a frame. */}
-              <img
-                src={org.src}
-                alt={org.name}
-                title={org.name}
-                width={389}
-                height={189}
-                loading="lazy"
-                className="aspect-[389/189] size-full object-contain"
-              />
-            </li>
+              {COLLABORATORS.map((org) => (
+                <li
+                  key={org.src}
+                  className="shrink-0 overflow-hidden rounded-md border border-[#24363f]/20 bg-white motion-safe:w-40 sm:motion-safe:w-52 dark:border-white/20"
+                >
+                  <img
+                    src={org.src}
+                    alt={org.name}
+                    title={org.name}
+                    width={389}
+                    height={189}
+                    loading="lazy"
+                    className="aspect-[389/189] size-full object-contain"
+                  />
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
 
         <div className="mx-auto flex max-w-[960px] flex-col items-center gap-6 py-8 text-center">
           <p className="font-mono text-[12px] tracking-[1.3px] text-[#24363f]/64 uppercase dark:text-white/64">

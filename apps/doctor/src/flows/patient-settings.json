@@ -1,0 +1,126 @@
+{
+  "index": {
+    "key": "P067",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "REMINDERS & SETTINGS",
+    "title": "Reminders and settings",
+    "subtitle": "Reminders work while the app is open.",
+    "blocks": [
+      {"kind":"details","rows":[["Frequency","Every day"],["Reminder time","8:00 am"],["Quiet hours","9:00 pm to 7:00 am"],["Evening nudge","Off"]]}
+    ],
+    "actions": [
+      {"label":"Turn on notifications","href":"/patient/settings?step=allow-notifications"},
+      {"label":"Preview my reminders","href":"/patient/settings?step=reminder-preview"},
+      {"label":"Sign out","href":"/patient/settings?step=sign-out"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"}
+    ],
+    "more": [
+      {"label":"Exercise days"},
+      {"label":"Every day"},
+      {"label":"Off"},
+      {"label":"8:00 am"},
+      {"label":"12:00 pm"},
+      {"label":"6:00 pm"},
+      {"label":"On"},
+      {"label":"9:00 pm"},
+      {"label":"10:00 pm"},
+      {"label":"7:00 am"},
+      {"label":"Preview upcoming reminders","href":"/patient/settings?step=reminder-preview"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "allow-notifications": {
+    "key": "P068",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "REMINDERS & SETTINGS",
+    "title": "Allow notifications?",
+    "subtitle": "Allow Predict to send exercise reminders on this device.",
+    "blocks": [
+      {"kind":"details","rows":[["Frequency","Every day"],["Time","8:00 am"],["If unavailable","Open the app to see reminders."]]}
+    ],
+    "actions": [
+      {"label":"Allow","href":"/patient/settings"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"Block or unavailable","href":"/patient/settings?step=notifications-unavailable","alternate":true},
+      {"label":"Allowed"},
+      {"label":"Blocked"},
+      {"label":"Unsupported"},
+      {"label":"Reminder settings","href":"/patient/settings"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "notifications-unavailable": {
+    "key": "P069",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "REMINDERS & SETTINGS",
+    "title": "Notifications unavailable",
+    "subtitle": "Reminders are off on this device.",
+    "blocks": [
+      {"kind":"details","rows":[["Device or browser settings","Allow notifications for Predict."],["See reminders","Open the app."]]}
+    ],
+    "actions": [
+      {"label":"Review phone settings","href":"/patient/practice?step=check-your-phone-settings"},
+      {"label":"Return to reminders","href":"/patient/settings"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"}
+    ],
+    "more": [
+      {"label":"Allowed"},
+      {"label":"Blocked"},
+      {"label":"Unsupported"},
+      {"label":"Reminder settings","href":"/patient/settings"},
+      {"label":"Report","href":"/patient/reports"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "reminder-preview": {
+    "key": "P070",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "REMINDERS & SETTINGS",
+    "title": "Reminder preview",
+    "subtitle": "This is how a reminder looks on your device.",
+    "blocks": [
+      {"kind":"details","rows":[["Time for your session","Open Predict to see what’s planned for today."],["Frequency","Every day"],["Time","8:00 am"]]}
+    ],
+    "actions": [
+      {"label":"Close preview","href":"/patient/settings"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/progress"},
+      {"label":"Report","href":"/patient/reports"}
+    ],
+    "more": [
+      {"label":"Edit quiet hours","href":"/patient/settings"},
+      {"label":"More","href":"/patient/care"}
+    ]
+  },
+  "sign-out": {
+    "key": "P071",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "REMINDERS & SETTINGS",
+    "title": "Sign out?",
+    "subtitle": "You’re signed in on this device.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Signing back in","Ask your clinic for a new code."]]}
+    ],
+    "actions": [
+      {"label":"Stay signed in","href":"/patient/settings"},
+      {"label":"Sign out","href":"/patient/booking"}
+    ],
+    "more": []
+  }
+}

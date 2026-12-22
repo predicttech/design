@@ -1,0 +1,1980 @@
+{
+  "index": {
+    "key": "S0126",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "All metrics",
+    "subtitle": "Choose a measurement to see its source and history.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Walking average","96 bpm"],["Time asleep","7 h 40 m"]]}
+    ],
+    "actions": [
+      {"label":"Resting heart rate Inside your usual so far 58 bpm","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Walking average Today 96 bpm","href":"/patient/devices?step=walking-average"},
+      {"label":"Hourly heart rate Yesterday, 54 to 128 72 bpm","href":"/patient/metrics?step=hourly-heart-rate"},
+      {"label":"Time asleep 40 min under your usual 7 h 40 m","href":"/patient/devices?step=time-asleep"},
+      {"label":"Time asleep 40 min under your usual 7 h 40 m · 2","href":"/patient/devices?step=time-asleep"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"View all metrics","href":"/patient/metrics?step=all-metrics"},
+      {"label":"Back","href":"/patient/today?step=explore-predict"},
+      {"label":"End of the list","href":"/patient/devices?step=glucose-readings","alternate":true},
+      {"label":"Heart overview","href":"/patient/devices?step=heart-readings","alternate":true},
+      {"label":"Overnight RMSSD","href":"/patient/devices?step=overnight-rmssd","alternate":true},
+      {"label":"Spot RMSSD","href":"/patient/devices?step=spot-rmssd","alternate":true},
+      {"label":"All measures list","href":"/patient/devices?step=all-measurements","alternate":true}
+    ]
+  },
+  "resting-heart-rate": {
+    "key": "S0127",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Resting heart rate",
+    "subtitle": "Review last night’s reading alongside your usual range so far.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Usual range","55 to 62 bpm"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch 21 of the last 28 nights. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Day","href":"/patient/devices?step=resting-heart-rate-by-day"},
+      {"label":"Month","href":"/patient/devices?step=resting-heart-rate-2"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Fix it","href":"/patient/devices?step=check-this-reading"}
+    ],
+    "more": [
+      {"label":"One of the five in your Daily score Inside your usual range so far.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Week"},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"Device changed","href":"/patient/devices?step=your-watch-changed","alternate":true},
+      {"label":"Not synced","href":"/patient/devices?step=no-new-readings","alternate":true},
+      {"label":"Sources disagree","href":"/patient/devices?step=two-watches-differ","alternate":true},
+      {"label":"First night","href":"/patient/devices?step=first-night-recorded","alternate":true},
+      {"label":"One night above usual","href":"/patient/devices?step=one-night-above-usual","alternate":true},
+      {"label":"No value","href":"/patient/devices?step=no-reading-last-night","alternate":true}
+    ]
+  },
+  "how-sure-are-we": {
+    "key": "S0128",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "How sure are we?",
+    "subtitle": "Review the source and the number of nights available.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Source","Apple Watch"],["Coverage","21 of 28 nights"]]}
+    ],
+    "actions": [
+      {"label":"Compare devices","href":"/patient/devices?step=compare-devices"},
+      {"label":"Fix this reading","href":"/patient/devices?step=check-this-reading"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Close","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Sheet: how sure are we","href":"/patient/devices?step=reading-quality","alternate":true}
+    ]
+  },
+  "compare-devices": {
+    "key": "S0129",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Compare devices",
+    "subtitle": "Both watches recorded resting heart rate on 23 November.",
+    "blocks": [
+      {"kind":"details","rows":[["Garmin Forerunner","61 bpm · Selected"],["Apple Watch","58 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Close","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Sheet: source comparison","href":"/patient/devices?step=compare-sources","alternate":true}
+    ]
+  },
+  "first-night-recorded": {
+    "key": "S0130",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "First night recorded",
+    "subtitle": "More nights are needed to establish your usual range.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Source","Apple Watch"],["Coverage","1 of 14 nights"]]}
+    ],
+    "actions": [
+      {"label":"Remind me to wear it At bedtime, until night 14.","href":"/patient/account?step=reminders-and-alerts"},
+      {"label":"Apple Watch 1 night so far. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"More nights recorded","href":"/patient/devices?step=still-learning","alternate":true}
+    ]
+  },
+  "still-learning": {
+    "key": "S0131",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Still learning",
+    "subtitle": "These first nights are only a starting point.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Coverage","6 of 14 nights"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Your usual is ready","href":"/patient/devices?step=your-usual-range-so-far","alternate":true},
+      {"label":"State: young baseline","href":"/patient/devices?step=still-learning-2","alternate":true}
+    ]
+  },
+  "your-usual-range-so-far": {
+    "key": "S0132",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Your usual range so far",
+    "subtitle": "Review last night’s resting heart rate.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Usual range","55 to 62 bpm"],["Coverage","14 of 14 nights"]]}
+    ],
+    "actions": [
+      {"label":"One of the five in your Daily score Inside your usual range so far.","href":"/patient/today?step=what-moved-your-score"},
+      {"label":"Apple Watch 14 nights. Not a diagnosis. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "one-night-above-usual": {
+    "key": "S0133",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "One night above usual",
+    "subtitle": "Review last night’s resting heart rate in context.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","65 bpm"],["Usual range","55 to 62 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch 21 of the last 28 nights. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"Three nights above usual","href":"/patient/devices?step=three-nights-above-usual","alternate":true}
+    ]
+  },
+  "three-nights-above-usual": {
+    "key": "S0134",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Three nights above usual",
+    "subtitle": "Look at each resting heart rate reading separately.",
+    "blocks": [
+      {"kind":"details","rows":[["Previous nights","63 and 64 bpm"],["Latest","65 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Compare sources","href":"/patient/devices?step=compare-devices"},
+      {"label":"Apple Watch 21 of the last 28 nights. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "time-asleep": {
+    "key": "S0135",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Time asleep",
+    "subtitle": "Last night was 40 minutes shorter than your usual sleep.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","7 h 40 m"],["Usual sleep","8 h 20 m"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Apple Watch 21 of the last 28 nights. See how sure we are."}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"All metrics","href":"/patient/devices"},
+      {"label":"Sleep overview","href":"/patient/devices?step=sleep","alternate":true},
+      {"label":"Sleep stages","href":"/patient/devices?step=sleep-stages","alternate":true},
+      {"label":"Deep sleep","href":"/patient/devices?step=deep-sleep","alternate":true},
+      {"label":"REM sleep","href":"/patient/devices?step=rem-sleep","alternate":true},
+      {"label":"Light sleep","href":"/patient/devices?step=light-sleep","alternate":true},
+      {"label":"Awake time","href":"/patient/devices?step=awake-time","alternate":true},
+      {"label":"Sleep efficiency","href":"/patient/devices?step=sleep-efficiency","alternate":true},
+      {"label":"Time fell asleep and time woke","href":"/patient/devices?step=sleep-times","alternate":true}
+    ]
+  },
+  "resting-heart-rate-by-day": {
+    "key": "S0136",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Resting heart rate by day",
+    "subtitle": "Review the overnight recording.",
+    "blocks": [
+      {"kind":"details","rows":[["Reading","58 bpm"],["From","11:10 pm"],["To","7:10 am"]]}
+    ],
+    "actions": [
+      {"label":"Week","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Month","href":"/patient/devices?step=resting-heart-rate-2"},
+      {"label":"Apple Watch One reading a night. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Day"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "resting-heart-rate-2": {
+    "key": "S0137",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Resting heart rate",
+    "subtitle": "Review last night’s reading alongside your usual range so far.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Usual range","55 to 62 bpm"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Week","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Day","href":"/patient/devices?step=resting-heart-rate-by-day"},
+      {"label":"Apple Watch One reading a night. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"What this measures"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "your-watch-changed": {
+    "key": "S0138",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Your watch changed",
+    "subtitle": "Nights from each device are kept separate.",
+    "blocks": [
+      {"kind":"details","rows":[["Before 4 Nov","Garmin Forerunner"],["Since 4 Nov","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Got it","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Compare sources","href":"/patient/devices?step=compare-devices"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Sheet: device switch or gap","href":"/patient/devices?step=device-changed","alternate":true}
+    ]
+  },
+  "no-new-readings": {
+    "key": "S0139",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "No new readings",
+    "subtitle": "Check the connection to your Apple Watch.",
+    "blocks": [
+      {"kind":"details","rows":[["Last update","Sun 22 Nov"],["Resting heart rate","Waiting for sync"]]}
+    ],
+    "actions": [
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Apple Watch One reading a night. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Fix it","href":"/patient/devices?step=check-this-reading"},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "two-watches-differ": {
+    "key": "S0140",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Two watches differ",
+    "subtitle": "Review the sources for resting heart rate on 23 November.",
+    "blocks": [
+      {"kind":"details","rows":[["Garmin","62 bpm · Selected"],["Apple Watch","58 bpm"],["Garmin baseline","Not ready"]]}
+    ],
+    "actions": [
+      {"label":"Compare sources","href":"/patient/devices?step=two-watches-differ-2"},
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"What this measures"},
+      {"label":"Day"}
+    ],
+    "more": [
+      {"label":"Garmin Forerunner Used on Mon 23 Nov. No usual yet on your Garmin.","href":"/patient/devices?step=two-watches-differ-2"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"State: sources conflict","href":"/patient/devices?step=compare-sources","alternate":true}
+    ]
+  },
+  "two-watches-differ-2": {
+    "key": "S0141",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Two watches differ",
+    "subtitle": "Review the sources for resting heart rate on 23 November.",
+    "blocks": [
+      {"kind":"details","rows":[["Garmin","62 bpm · Selected"],["Apple Watch","58 bpm"],["Garmin baseline","Not ready"]]}
+    ],
+    "actions": [
+      {"label":"Fix it","href":"/patient/devices?step=check-this-reading"},
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"What this measures"},
+      {"label":"Day"}
+    ],
+    "more": [
+      {"label":"Garmin Forerunner Used on Mon 23 Nov. No usual yet on your Garmin.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices?step=two-watches-differ"},
+      {"label":"Close","href":"/patient/devices?step=two-watches-differ"}
+    ]
+  },
+  "no-reading-last-night": {
+    "key": "S0142",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "No reading last night",
+    "subtitle": "The watch may have missed the night or the reading may still be syncing.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Apple Watch One reading a night. See how sure we are.","href":"/patient/devices?step=how-sure-are-we"},
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"What this measures"},
+      {"label":"Day"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"Proxy value","href":"/patient/devices?step=deep-sleep-unavailable","alternate":true},
+      {"label":"State: no value","href":"/patient/devices?step=no-value-yet","alternate":true}
+    ]
+  },
+  "deep-sleep-unavailable": {
+    "key": "S0143",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Deep sleep unavailable",
+    "subtitle": "Total sleep is recorded separately from deep sleep.",
+    "blocks": [
+      {"kind":"details","rows":[["Deep sleep","No reading"],["Time asleep","7 h 40 m"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Apple Watch One reading a night. See how sure we are."},
+      {"label":"What this measures"},
+      {"label":"Day"},
+      {"label":"Week"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"State: proxy value","href":"/patient/devices?step=estimated-value","alternate":true}
+    ]
+  },
+  "check-this-reading": {
+    "key": "S0144",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Check this reading",
+    "subtitle": "Review the source before deciding whether to leave it out.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Leave it out","href":"/patient/devices?step=reading-left-out"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Check devices","href":"/patient/account?step=connected-devices"},
+      {"label":"Apple Watch One reading a night. See how sure we are."},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Close","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Sheet: fix it","href":"/patient/devices?step=correct-this-value","alternate":true}
+    ]
+  },
+  "reading-left-out": {
+    "key": "S0145",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Reading left out",
+    "subtitle": "The reading remains in your record. You can undo this change.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Status","Excluded"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/devices?step=resting-heart-rate"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Apple Watch One reading a night. See how sure we are."},
+      {"label":"What this measures"},
+      {"label":"Day"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "glucose-readings": {
+    "key": "S0146",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Glucose readings",
+    "subtitle": "Compare meter readings with the same timing.",
+    "blocks": [
+      {"kind":"details","rows":[["Fasting","92 mg/dL"],["One hour after a meal","128 mg/dL"]]}
+    ],
+    "actions": [
+      {"label":"Add more","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Fasting Meter, today 7:10 am 92 mg/dL","href":"/patient/metrics?step=fasting-glucose-2"},
+      {"label":"1 h after meal Meter, Mon 23 Nov 128 mg/dL","href":"/patient/metrics?step=1-hour-after-meal"},
+      {"label":"Any time Meter, Sun 22 Nov 96 mg/dL","href":"/patient/metrics?step=general-glucose"},
+      {"label":"Fasting Meter, today 7:10 am 92 mg/dL · 2","href":"/patient/metrics?step=fasting-glucose-2"}
+    ],
+    "more": [
+      {"label":"1 h after meal Meter, Mon 23 Nov 128 mg/dL · 2","href":"/patient/metrics?step=1-hour-after-meal"},
+      {"label":"Any time Meter, Sun 22 Nov 96 mg/dL · 2","href":"/patient/metrics?step=general-glucose"},
+      {"label":"Weight Home scale, Mon 23 Nov 72.4 kg","href":"/patient/metrics?step=weight"},
+      {"label":"Body fat, clinic Clinic analyser, 18 Nov 21 %","href":"/patient/devices?step=body-fat"},
+      {"label":"Body fat, home scale Estimated, Mon 23 Nov 23 %","href":"/patient/metrics?step=body-fat"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "add-a-measurement": {
+    "key": "S0147",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Add a measurement",
+    "subtitle": "Enter a reading or connect a device.",
+    "blocks": [
+      {"kind":"details","rows":[["By hand","Blood pressure, glucose or weight"],["Other sources","Clinic analyser or DXA"]]}
+    ],
+    "actions": [
+      {"label":"Blood pressure Type it in","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Blood glucose Type it in","href":"/patient/devices?step=add-glucose"},
+      {"label":"Weight Type it in","href":"/patient/metrics?step=weight"},
+      {"label":"Connect a device Watch, cuff, scale","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Clinic analyser After a clinic scan","href":"/patient/devices?step=clinic-analyser"}
+    ],
+    "more": [
+      {"label":"DXA scan Upload a scan","href":"/patient/devices?step=dxa-scan"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices?step=glucose-readings"}
+    ]
+  },
+  "add-blood-pressure": {
+    "key": "S0148",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Add blood pressure",
+    "subtitle": "Enter both numbers from your cuff and the time of the reading.",
+    "blocks": [
+      {"kind":"details","rows":[["Top number","Systolic"],["Bottom number","Diastolic"],["Time","When you measured"]]}
+    ],
+    "actions": [
+      {"label":"Save reading","href":"/patient/devices?step=blood-pressure"},
+      {"label":"Top number (systolic)"},
+      {"label":"Bottom number (diastolic)"},
+      {"label":"Time"},
+      {"label":"Measured with"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Validation failed","href":"/patient/devices?step=check-the-order","alternate":true},
+      {"label":"Check the number","href":"/patient/devices?step=check-the-reading","alternate":true},
+      {"label":"Systolic"},
+      {"label":"Diastolic"},
+      {"label":"Back","href":"/patient/metrics?step=blood-pressure-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Blood pressure / Blood pressure overview","href":"/patient/metrics?step=blood-pressure-2"}
+    ]
+  },
+  "blood-pressure": {
+    "key": "S0149",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Blood pressure",
+    "subtitle": "Review the latest measurement from your home cuff.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","120/80 mmHg"],["Source","Home cuff"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Add","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Ask AI","href":"/patient/ask?step=your-resting-heart-rate"},
+      {"label":"Home cuff Entered by you, a minute ago."},
+      {"label":"What this measures"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Day"},
+      {"label":"Week"},
+      {"label":"Month"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "check-the-order": {
+    "key": "S0150",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Check the order",
+    "subtitle": "Review the two numbers from your cuff before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Top number","Systolic"],["Bottom number","Diastolic"],["Unit","mmHg"]]}
+    ],
+    "actions": [
+      {"label":"Correct reading","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Top number (systolic)"},
+      {"label":"Bottom number (diastolic)"},
+      {"label":"Time"},
+      {"label":"Measured with"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Save reading"},
+      {"label":"Back","href":"/patient/devices?step=add-blood-pressure"}
+    ]
+  },
+  "check-the-reading": {
+    "key": "S0151",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Check the reading",
+    "subtitle": "Confirm that this is what the cuff shows before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Blood pressure","180/96 mmHg"],["Status","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Yes, save it","href":"/patient/devices?step=reading-saved"},
+      {"label":"Change it","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Top number (systolic)"},
+      {"label":"Bottom number (diastolic)"},
+      {"label":"Time"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Measured with"},
+      {"label":"Save reading"},
+      {"label":"Back","href":"/patient/devices?step=add-blood-pressure"}
+    ]
+  },
+  "reading-saved": {
+    "key": "S0152",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Reading saved",
+    "subtitle": "The example shows an urgent support option. This preview cannot place calls.",
+    "blocks": [
+      {"kind":"details","rows":[["Blood pressure","180/96 mmHg"],["Emergency number","112"]]}
+    ],
+    "actions": [
+      {"label":"Call 112"},
+      {"label":"Measure again","href":"/patient/devices?step=add-blood-pressure"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Ask PREDICT","href":"/patient/ask"},
+      {"label":"Back","href":"/patient/devices"}
+    ]
+  },
+  "clinic-analyser": {
+    "key": "S0153",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Clinic analyser",
+    "subtitle": "Add a scan from your clinic visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Clinic analyser"],["Record","Upload a scan"]]}
+    ],
+    "actions": [
+      {"label":"Upload a scan","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Blood pressure Type it in","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Blood glucose Type it in","href":"/patient/devices?step=add-glucose"},
+      {"label":"Weight Type it in","href":"/patient/metrics?step=weight"},
+      {"label":"Connect a device Watch, cuff, scale","href":"/patient/devices?step=connect-a-wearable"}
+    ],
+    "more": [
+      {"label":"DXA scan Upload a scan","href":"/patient/devices?step=dxa-scan"},
+      {"label":"Clinic analyser After a clinic scan"},
+      {"label":"Back","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Close","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Choose a method","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2","alternate":true},
+      {"label":"Body fat","href":"/patient/devices?step=body-fat","alternate":true},
+      {"label":"Fat mass","href":"/patient/devices?step=fat-mass","alternate":true},
+      {"label":"Fat-free mass","href":"/patient/devices?step=fat-free-mass","alternate":true},
+      {"label":"Skeletal muscle","href":"/patient/devices?step=skeletal-muscle","alternate":true},
+      {"label":"Total body water","href":"/patient/devices?step=total-body-water","alternate":true},
+      {"label":"Phase angle","href":"/patient/devices?step=phase-angle","alternate":true},
+      {"label":"Visceral fat area","href":"/patient/devices?step=visceral-fat-area","alternate":true}
+    ]
+  },
+  "dxa-scan": {
+    "key": "S0154",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "DXA scan",
+    "subtitle": "Choose the report for this measurement method.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","DXA scan"],["Record","Upload a scan"]]}
+    ],
+    "actions": [
+      {"label":"Upload a scan","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Blood pressure Type it in","href":"/patient/devices?step=add-blood-pressure"},
+      {"label":"Blood glucose Type it in","href":"/patient/devices?step=add-glucose"},
+      {"label":"Weight Type it in","href":"/patient/metrics?step=weight"},
+      {"label":"Connect a device Watch, cuff, scale","href":"/patient/devices?step=connect-a-wearable"}
+    ],
+    "more": [
+      {"label":"Clinic analyser After a clinic scan","href":"/patient/devices?step=clinic-analyser"},
+      {"label":"DXA scan Upload a scan"},
+      {"label":"Back","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Close","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"DXA overview (reserved)","href":"/patient/devices?step=dxa-measurements","alternate":true},
+      {"label":"DXA body fat (reserved)","href":"/patient/devices?step=dxa-measurements","alternate":true},
+      {"label":"DXA fat mass (reserved)","href":"/patient/devices?step=dxa-measurements","alternate":true},
+      {"label":"DXA lean mass (reserved)","href":"/patient/devices?step=dxa-measurements","alternate":true}
+    ]
+  },
+  "connect-a-wearable": {
+    "key": "S0155",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Connect a wearable",
+    "subtitle": "Choose a device you already use or continue without one.",
+    "blocks": [
+      {"kind":"details","rows":[["Watches","Apple Watch or Samsung Galaxy Watch"],["Other devices","Fitbit Versa or Garmin Forerunner"]]}
+    ],
+    "actions": [
+      {"label":"Connect Apple Watch","href":"/patient/devices?step=what-predict-can-read"},
+      {"label":"Connect Samsung Galaxy Watch","href":"/patient/devices?step=what-predict-can-read-4"},
+      {"label":"Connect Fitbit Versa","href":"/patient/devices?step=what-predict-can-read-4"},
+      {"label":"Connect Garmin Forerunner","href":"/patient/devices?step=what-predict-can-read-4"},
+      {"label":"Not now","href":"/patient/account?step=connected-devices"}
+    ],
+    "more": [
+      {"label":"My device is not listed","href":"/patient/devices?step=continue-without-a-device"},
+      {"label":"Back","href":"/patient/account?step=connected-devices"},
+      {"label":"App unavailable","href":"/patient/devices?step=health-connect-is-missing","alternate":true},
+      {"label":"Under 18","href":"/patient/devices?step=guardian-agreement-needed","alternate":true},
+      {"label":"Connect a wearable (white)","href":"/patient/devices?step=connect-a-wearable-2","alternate":true},
+      {"label":"Wearable (connect)","href":"/patient/devices?step=connect-a-wearable-2","alternate":true},
+      {"label":"Skip for now","href":"/patient/today?step=today-3"},
+      {"label":"Back to Connected sources","href":"/patient/account?step=connected-sources"}
+    ]
+  },
+  "what-predict-can-read": {
+    "key": "S0156",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "What Predict can read",
+    "subtitle": "Choose which readings to allow through Apple Health.",
+    "blocks": [
+      {"kind":"details","rows":[["Device","Apple Watch"],["Sleep","Times and stages"],["Heart","Rate and HRV"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/devices?step=what-predict-can-read-2"},
+      {"label":"How this is used","href":"/patient/devices?step=what-predict-can-read-3"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Start / Permissions","href":"/patient/devices?step=wearable-access","alternate":true},
+      {"label":"What Predict reads (permissions)","href":"/patient/devices?step=what-predict-can-read-4","alternate":true},
+      {"label":"What Predict reads (permissions) · 2","href":"/patient/devices?step=what-predict-can-read-4","alternate":true}
+    ]
+  },
+  "what-predict-can-read-2": {
+    "key": "S0157",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "What Predict can read",
+    "subtitle": "Choose which readings to allow through Apple Health.",
+    "blocks": [
+      {"kind":"details","rows":[["Device","Apple Watch"],["Sleep","Times and stages"],["Heart","Rate and HRV"]]}
+    ],
+    "actions": [
+      {"label":"Allow selected","href":"/patient/devices?step=apple-watch-connected"},
+      {"label":"How this is used","href":"/patient/devices?step=what-predict-can-read-3"},
+      {"label":"Don&#39;t allow","href":"/patient/devices?step=no-readings-yet"},
+      {"label":"Continue"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=what-predict-can-read"},
+      {"label":"No access or no data","href":"/patient/devices?step=no-readings-yet","alternate":true}
+    ]
+  },
+  "apple-watch-connected": {
+    "key": "S0158",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Apple Watch connected",
+    "subtitle": "You can review your metrics while new readings arrive.",
+    "blocks": [
+      {"kind":"details","rows":[["Steps","Start today"],["Night history","Waiting for the first night"]]}
+    ],
+    "actions": [
+      {"label":"See all metrics","href":"/patient/devices"},
+      {"label":"See your devices","href":"/patient/account?step=connected-devices"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=connected-devices"},
+      {"label":"Sync fails","href":"/patient/devices?step=sync-did-not-finish","alternate":true},
+      {"label":"Predict White / Home: wearable ready","href":"/patient/devices?step=wearable-connected","alternate":true}
+    ]
+  },
+  "no-readings-yet": {
+    "key": "S0159",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "No readings yet",
+    "subtitle": "Review your permissions or check whether the watch has recorded anything.",
+    "blocks": [
+      {"kind":"details","rows":[["Device access","Check settings"]]}
+    ],
+    "actions": [
+      {"label":"Open Settings"},
+      {"label":"Not now","href":"/patient/account?step=connected-devices"},
+      {"label":"Review access","href":"/patient/devices?step=what-predict-can-read"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=connect-a-wearable"}
+    ]
+  },
+  "health-connect-is-missing": {
+    "key": "S0160",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Health Connect is missing",
+    "subtitle": "This phone uses Health Connect to read your watch data.",
+    "blocks": [
+      {"kind":"details","rows":[["Platform","Android"],["Health Connect","Not installed"]]}
+    ],
+    "actions": [
+      {"label":"Install Health Connect"},
+      {"label":"Not now","href":"/patient/account?step=connected-devices"},
+      {"label":"Back to devices","href":"/patient/devices?step=connect-a-wearable"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=connect-a-wearable"}
+    ]
+  },
+  "sync-did-not-finish": {
+    "key": "S0161",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Sync did not finish",
+    "subtitle": "Your readings are still in Apple Health. Try again when connected.",
+    "blocks": [
+      {"kind":"details","rows":[["Sync","Server unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/devices?step=apple-watch-connected"},
+      {"label":"See your devices","href":"/patient/account?step=connected-devices"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/account?step=connected-devices"}
+    ]
+  },
+  "continue-without-a-device": {
+    "key": "S0162",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Continue without a device",
+    "subtitle": "You can enter readings by hand.",
+    "blocks": [
+      {"kind":"details","rows":[["Manual readings","Blood pressure, glucose or weight"]]}
+    ],
+    "actions": [
+      {"label":"Connect a device","href":"/patient/devices?step=connect-a-wearable"},
+      {"label":"Add a reading","href":"/patient/devices?step=add-blood-pressure"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices"},
+      {"label":"Fallback suggestions","href":"/patient/devices?step=other-ways-to-measure","alternate":true}
+    ]
+  },
+  "what-predict-can-read-3": {
+    "key": "S0163",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "What Predict can read",
+    "subtitle": "Choose which readings to allow through Apple Health.",
+    "blocks": [
+      {"kind":"details","rows":[["Device","Apple Watch"],["Sleep","Times and stages"],["Heart","Rate and HRV"]]}
+    ],
+    "actions": [
+      {"label":"Got it","href":"/patient/devices?step=what-predict-can-read"},
+      {"label":"Continue"},
+      {"label":"How this is used"},
+      {"label":"Back to permissions","href":"/patient/devices?step=what-predict-can-read"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=what-predict-can-read"}
+    ]
+  },
+  "guardian-agreement-needed": {
+    "key": "S0164",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Guardian agreement needed",
+    "subtitle": "A parent or guardian needs to agree before readings can be imported.",
+    "blocks": [
+      {"kind":"details","rows":[["Device readings","Waiting for permission"]]}
+    ],
+    "actions": [
+      {"label":"Open Parent or guardian","href":"/patient/account?step=parent-or-guardian"},
+      {"label":"Not now","href":"/patient/account?step=connected-devices"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=connect-a-wearable"}
+    ]
+  },
+  "all-measurements": {
+    "key": "S0425",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "All measurements",
+    "subtitle": "Choose a group to see the latest readings and their sources.",
+    "blocks": [
+      {"kind":"details","rows":[["Heart","4 measures"],["HRV","3 measures"],["Sleep","8 measures"]]}
+    ],
+    "actions": [
+      {"label":"Heart 4 measures","href":"/patient/devices?step=heart-readings"},
+      {"label":"HRV 3 measures","href":"/patient/metrics?step=heart-rate-variability-2"},
+      {"label":"Sleep 8 measures","href":"/patient/devices?step=sleep"},
+      {"label":"Activity 5 measures","href":"/patient/metrics?step=activity"},
+      {"label":"Glucose 4 measures","href":"/patient/metrics?step=glucose"}
+    ],
+    "more": [
+      {"label":"Blood pressure","href":"/patient/metrics?step=blood-pressure-2"},
+      {"label":"Breathing and oxygen","href":"/patient/metrics?step=breathing-and-oxygen"},
+      {"label":"Temperature","href":"/patient/metrics?step=temperature"},
+      {"label":"Weight and body","href":"/patient/metrics?step=weight-and-body"},
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"DXA scan","href":"/patient/devices?step=dxa-measurements"},
+      {"label":"Other ways to measure","href":"/patient/devices?step=other-ways-to-measure"},
+      {"label":"Back","href":"/patient/today?step=today-3"},
+      {"label":"No value","href":"/patient/devices?step=no-value-yet","alternate":true},
+      {"label":"Still learning","href":"/patient/devices?step=still-learning-2","alternate":true},
+      {"label":"Sources disagree","href":"/patient/devices?step=compare-sources","alternate":true},
+      {"label":"Device changed","href":"/patient/devices?step=device-changed","alternate":true},
+      {"label":"Estimated reading","href":"/patient/devices?step=estimated-value","alternate":true},
+      {"label":"All metrics","href":"/patient/devices","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "no-value-yet": {
+    "key": "S0434",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "No value yet",
+    "subtitle": "One more night of data is needed for this example.",
+    "blocks": [
+      {"kind":"details","rows":[["Reading","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Sync now","href":"/patient/today?step=syncing-your-watch"},
+      {"label":"Back to All measures list","href":"/patient/devices?step=all-measurements"}
+    ],
+    "more": [
+      {"label":"No value","href":"/patient/devices?step=no-reading-last-night","alternate":true},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "still-learning-2": {
+    "key": "S0435",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Still learning",
+    "subtitle": "The range may change as more nights arrive.",
+    "blocks": [
+      {"kind":"details","rows":[["Nights recorded","6"]]}
+    ],
+    "actions": [
+      {"label":"Got it","href":"/patient/devices?step=all-measurements"}
+    ],
+    "more": [
+      {"label":"Still learning","href":"/patient/devices?step=still-learning","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "compare-sources": {
+    "key": "S0436",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Compare sources",
+    "subtitle": "The watch and scale recorded different values.",
+    "blocks": [
+      {"kind":"details","rows":[["Watch","58 bpm"],["Scale","61 bpm"]]}
+    ],
+    "actions": [
+      {"label":"See both","href":"/patient/devices?step=compare-sources"},
+      {"label":"Dismiss","href":"/patient/devices?step=all-measurements"}
+    ],
+    "more": [
+      {"label":"Sources disagree","href":"/patient/devices?step=two-watches-differ","alternate":true},
+      {"label":"Use watch","href":"/patient/devices?step=all-measurements"},
+      {"label":"Compare sources","href":"/patient/devices?step=compare-devices","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "device-changed": {
+    "key": "S0437",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Device changed",
+    "subtitle": "Review the switch before comparing your readings.",
+    "blocks": [
+      {"kind":"details","rows":[["Watch changed","4 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Got it","href":"/patient/devices?step=all-measurements"}
+    ],
+    "more": [
+      {"label":"Device changed","href":"/patient/devices?step=your-watch-changed","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "estimated-value": {
+    "key": "S0438",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Estimated value",
+    "subtitle": "This value is estimated from other readings.",
+    "blocks": [
+      {"kind":"details","rows":[["Reading type","Estimate"]]}
+    ],
+    "actions": [
+      {"label":"Why?","href":"/patient/devices?step=reading-quality"},
+      {"label":"Back to All measures list","href":"/patient/devices?step=all-measurements"}
+    ],
+    "more": [
+      {"label":"Proxy value","href":"/patient/devices?step=deep-sleep-unavailable","alternate":true},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "correct-this-value": {
+    "key": "S0439",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Correct this value",
+    "subtitle": "Choose whether to edit or remove the selected reading.",
+    "blocks": [
+      {"kind":"details","rows":[["Available changes","Correct or remove"]]}
+    ],
+    "actions": [
+      {"label":"Save","href":"/patient/devices?step=all-measurements"}
+    ],
+    "more": [
+      {"label":"Fix it","href":"/patient/devices?step=check-this-reading","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "other-ways-to-measure": {
+    "key": "S0440",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Other ways to measure",
+    "subtitle": "Choose another way to record missing information.",
+    "blocks": [
+      {"kind":"details","rows":[["At home","Scale or manual entry"],["At the clinic","Clinic measurement"]]}
+    ],
+    "actions": [
+      {"label":"Use a home scale Body fat","href":"/patient/metrics?step=home-scale"},
+      {"label":"Add a reading By hand","href":"/patient/devices?step=add-a-measurement"},
+      {"label":"Visit a clinic Analyser","href":"/patient/devices?step=clinic-analyser"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"No device","href":"/patient/devices?step=continue-without-a-device","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "reading-quality": {
+    "key": "S0447",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Reading quality",
+    "subtitle": "Review where the reading came from and how much was recorded.",
+    "blocks": [
+      {"kind":"details","rows":[["Source","Watch worn overnight"],["Coverage","92%"]]}
+    ],
+    "actions": [
+      {"label":"Close","href":"/patient/devices?step=all-measurements"},
+      {"label":"Compare sources","href":"/patient/devices?step=compare-sources"},
+      {"label":"Fix reading","href":"/patient/devices?step=correct-this-value"}
+    ],
+    "more": [
+      {"label":"How sure are we","href":"/patient/devices?step=how-sure-are-we","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "add-glucose": {
+    "key": "S0458",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Add glucose",
+    "subtitle": "Enter the value and how it was measured.",
+    "blocks": [
+      {"kind":"details","rows":[["Entry","Manual glucose reading"]]}
+    ],
+    "actions": [
+      {"label":"Save reading","href":"/patient/metrics?step=glucose"},
+      {"label":"Value"},
+      {"label":"Timing"},
+      {"label":"Source"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/metrics?step=glucose"},
+      {"label":"Add more","href":"/patient/devices?step=add-a-measurement","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "heart-readings": {
+    "key": "S0462",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Heart readings",
+    "subtitle": "Explore resting, walking and hourly readings separately.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Walking average","96 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Resting heart rate 58 bpm","href":"/patient/metrics?step=resting-heart-rate-3"},
+      {"label":"Walking average 96 bpm","href":"/patient/devices?step=walking-average"},
+      {"label":"Hourly heart rate Mean 72","href":"/patient/metrics?step=hourly-heart-rate-2"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"All metrics","href":"/patient/devices","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "connect-a-wearable-2": {
+    "key": "S0469",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Connect a wearable",
+    "subtitle": "You can skip this step and return later.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Apple Watch or Garmin"]]}
+    ],
+    "actions": [
+      {"label":"Skip","href":"/patient/today?step=welcome-back-2"},
+      {"label":"Apple Watch","href":"/patient/devices?step=what-predict-can-read-4"},
+      {"label":"Garmin","href":"/patient/devices?step=what-predict-can-read-4"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/access?step=your-choices"},
+      {"label":"Connect a device","href":"/patient/devices?step=connect-a-wearable","alternate":true},
+      {"label":"Skip","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Fitbit","href":"/patient/devices?step=what-predict-can-read-4"},
+      {"label":"Back","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to White: First run / Choices","href":"/patient/access?step=your-choices"}
+    ]
+  },
+  "what-predict-can-read-4": {
+    "key": "S0470",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "What Predict can read",
+    "subtitle": "Select which readings to allow.",
+    "blocks": [
+      {"kind":"details","rows":[["Heart","Heart rate"],["Other data","Sleep and activity"]]}
+    ],
+    "actions": [
+      {"label":"Allow","href":"/patient/today?step=first-sync"},
+      {"label":"Heart rate"},
+      {"label":"Sleep"},
+      {"label":"Activity"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=connect-a-wearable-2"},
+      {"label":"What Predict reads","href":"/patient/devices?step=what-predict-can-read","alternate":true},
+      {"label":"Allow","href":"/patient/today?step=learning-your-usual-range"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Predict White / Connect wearable","href":"/patient/devices?step=connect-a-wearable-2"},
+      {"label":"Back to White: First run / Wearable","href":"/patient/devices?step=connect-a-wearable-2"}
+    ]
+  },
+  "walking-average": {
+    "key": "S0475",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Walking average",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","96 bpm"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=heart-readings"}
+    ],
+    "more": [
+      {"label":"All metrics","href":"/patient/devices","alternate":true},
+      {"label":"Back to Wearable: Heart / Heart overview","href":"/patient/devices?step=heart-readings"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "overnight-rmssd": {
+    "key": "S0492",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Overnight RMSSD",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","52 ms"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=heart-rate-variability-2"}
+    ],
+    "more": [
+      {"label":"All metrics","href":"/patient/devices","alternate":true},
+      {"label":"Back to Wearable: HRV / HRV overview","href":"/patient/metrics?step=heart-rate-variability-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "spot-rmssd": {
+    "key": "S0493",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Spot RMSSD",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","44 ms"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/metrics?step=heart-rate-variability-2"}
+    ],
+    "more": [
+      {"label":"All metrics","href":"/patient/devices","alternate":true},
+      {"label":"Back to Wearable: HRV / HRV overview","href":"/patient/metrics?step=heart-rate-variability-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "clinic-analyser-2": {
+    "key": "S0528",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Clinic analyser",
+    "subtitle": "Review the measurements from this clinic visit.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Body fat","21%"],["Fat mass","15.2 kg"],["Skeletal muscle","31 kg"]]}
+    ],
+    "actions": [
+      {"label":"Body fat 21 %","href":"/patient/devices?step=body-fat"},
+      {"label":"Fat mass 15.2 kg","href":"/patient/devices?step=fat-mass"},
+      {"label":"Skeletal muscle 31 kg","href":"/patient/devices?step=skeletal-muscle"},
+      {"label":"Phase angle 6.4 deg","href":"/patient/devices?step=phase-angle"},
+      {"label":"Fat-free mass","href":"/patient/devices?step=fat-free-mass"}
+    ],
+    "more": [
+      {"label":"Total body water","href":"/patient/devices?step=total-body-water"},
+      {"label":"Visceral fat area","href":"/patient/devices?step=visceral-fat-area"},
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "body-fat": {
+    "key": "S0529",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Body fat",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","21%"],["Source","Clinic analyser"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=clinic-analyser-2"}
+    ],
+    "more": [
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Back to Wearable: Clinic analyser / Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "wearable-connected": {
+    "key": "S0530",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Wearable connected",
+    "subtitle": "Your connected wearable is available on Home.",
+    "blocks": [
+      {"kind":"details","rows":[["Form","76"],["Device","Connected"]]}
+    ],
+    "actions": [
+      {"label":"Back to Home: report ready","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Health","href":"/patient/twin?step=body-systems"},
+      {"label":"Quick log","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Device stops syncing","href":"/patient/today?step=watch-sync-delayed","alternate":true},
+      {"label":"Connected","href":"/patient/devices?step=apple-watch-connected","alternate":true},
+      {"label":"Back to Predict White / Home: report ready","href":"/patient/today?step=your-report-is-ready"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Add","href":"/patient/log?step=your-log-today"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "fat-mass": {
+    "key": "S0534",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Fat mass",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","15.2 kg"],["Source","Clinic analyser"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=clinic-analyser-2"}
+    ],
+    "more": [
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Back to Wearable: Clinic analyser / Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "skeletal-muscle": {
+    "key": "S0535",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Skeletal muscle",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","31 kg"],["Source","Clinic analyser"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=clinic-analyser-2"}
+    ],
+    "more": [
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Back to Wearable: Clinic analyser / Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "phase-angle": {
+    "key": "S0536",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Phase angle",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","6.4°"],["Source","Clinic analyser"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=clinic-analyser-2"}
+    ],
+    "more": [
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Back to Wearable: Clinic analyser / Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "fat-free-mass": {
+    "key": "S0552",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Fat-free mass",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","57 kg"],["Source","Clinic analyser"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=clinic-analyser-2"}
+    ],
+    "more": [
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Back to Wearable: Clinic analyser / Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "total-body-water": {
+    "key": "S0553",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Total body water",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","41 L"],["Source","Clinic analyser"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=clinic-analyser-2"}
+    ],
+    "more": [
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Back to Wearable: Clinic analyser / Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "visceral-fat-area": {
+    "key": "S0554",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Visceral fat area",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Latest","78 cm²"],["Source","Clinic analyser"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=clinic-analyser-2"}
+    ],
+    "more": [
+      {"label":"Clinic analyser","href":"/patient/devices?step=clinic-analyser","alternate":true},
+      {"label":"Back to Wearable: Clinic analyser / Clinic analyser overview","href":"/patient/devices?step=clinic-analyser-2"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "dxa-measurements": {
+    "key": "S0562",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "DXA measurements",
+    "subtitle": "This example has no DXA result.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Measurement","Body fat"],["Value","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Body fat Not available","href":"/patient/devices?step=dxa-measurements"},
+      {"label":"Lean mass Not available","href":"/patient/devices?step=dxa-measurements"},
+      {"label":"Fat mass","href":"/patient/devices?step=dxa-measurements"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"DXA","href":"/patient/devices?step=dxa-scan","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "sleep": {
+    "key": "S0572",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Sleep",
+    "subtitle": "Review the overnight record and individual sleep stages.",
+    "blocks": [
+      {"kind":"details","rows":[["Time asleep","7 h 12 m"],["Stages","4"],["Efficiency","91%"]]}
+    ],
+    "actions": [
+      {"label":"Time asleep 7 h 12 m","href":"/patient/metrics?step=time-asleep"},
+      {"label":"Sleep stages 4 stages","href":"/patient/devices?step=sleep-stages"},
+      {"label":"Sleep efficiency 91 %","href":"/patient/devices?step=sleep-efficiency"},
+      {"label":"Sleep times","href":"/patient/devices?step=sleep-times"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=all-measurements"},
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Shared / All measures list","href":"/patient/devices?step=all-measurements"}
+    ]
+  },
+  "sleep-stages": {
+    "key": "S0575",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Sleep stages",
+    "subtitle": "Review how time was recorded across the night.",
+    "blocks": [
+      {"kind":"details","rows":[["Deep sleep","1 h 24 m"],["REM sleep","1 h 48 m"],["Light sleep","3 h 40 m"],["Awake","20 min"]]}
+    ],
+    "actions": [
+      {"label":"Deep sleep","href":"/patient/devices?step=deep-sleep"},
+      {"label":"REM sleep","href":"/patient/devices?step=rem-sleep"},
+      {"label":"Light sleep","href":"/patient/devices?step=light-sleep"},
+      {"label":"Awake time","href":"/patient/devices?step=awake-time"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/devices?step=sleep"},
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Wearable: Sleep / Sleep overview","href":"/patient/devices?step=sleep"}
+    ]
+  },
+  "sleep-efficiency": {
+    "key": "S0576",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Sleep efficiency",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","91%"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=sleep"}
+    ],
+    "more": [
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Back to Wearable: Sleep / Sleep overview","href":"/patient/devices?step=sleep"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "deep-sleep": {
+    "key": "S0593",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Deep sleep",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","1.4 h"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=sleep-stages"}
+    ],
+    "more": [
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Back to Wearable: Sleep / Sleep stages","href":"/patient/devices?step=sleep-stages"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "rem-sleep": {
+    "key": "S0594",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "REM sleep",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","1.8 h"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=sleep-stages"}
+    ],
+    "more": [
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Back to Wearable: Sleep / Sleep stages","href":"/patient/devices?step=sleep-stages"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "light-sleep": {
+    "key": "S0595",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Light sleep",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","3.7 h"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=sleep-stages"}
+    ],
+    "more": [
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Back to Wearable: Sleep / Sleep stages","href":"/patient/devices?step=sleep-stages"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "awake-time": {
+    "key": "S0596",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Awake time",
+    "subtitle": "Review this measurement alongside its recent history.",
+    "blocks": [
+      {"kind":"details","rows":[["Latest","20 min"],["History","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=sleep-stages"}
+    ],
+    "more": [
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Back to Wearable: Sleep / Sleep stages","href":"/patient/devices?step=sleep-stages"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "sleep-times": {
+    "key": "S0600",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Sleep times",
+    "subtitle": "Review sleep and wake times from the last five nights.",
+    "blocks": [
+      {"kind":"details","rows":[["Fell asleep","11:10 pm"],["Woke","6:20 am"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/devices?step=sleep"}
+    ],
+    "more": [
+      {"label":"Sleep, one page","href":"/patient/devices?step=time-asleep","alternate":true},
+      {"label":"Back to Wearable: Sleep / Sleep overview","href":"/patient/devices?step=sleep"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "wearable-access": {
+    "key": "S0883",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Wearable access",
+    "subtitle": "Choose the readings Predict may use.",
+    "blocks": [
+      {"kind":"details","rows":[["Categories","Heart rate, sleep and activity"]]}
+    ],
+    "actions": [
+      {"label":"Allow selected","href":"/patient/today?step=learning-your-usual-range"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Heart rate and HRV"},
+      {"label":"Sleep"},
+      {"label":"Breathing and oxygen"},
+      {"label":"Temperature"},
+      {"label":"Activity"},
+      {"label":"Back to Start / Connect wearable","href":"/patient/devices?step=connect-a-wearable-3"},
+      {"label":"What Predict reads","href":"/patient/devices?step=what-predict-can-read","alternate":true}
+    ]
+  },
+  "connect-a-wearable-3": {
+    "key": "S0892",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "DEVICES AND READINGS",
+    "title": "Connect a wearable",
+    "subtitle": "Choose a device now or add one later.",
+    "blocks": [
+      {"kind":"details","rows":[["Watches","Apple Watch, Fitbit or Garmin"],["Other devices","Oura Ring or Predict band"]]}
+    ],
+    "actions": [
+      {"label":"Skip for now","href":"/patient/today?step=today-4"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Apple Watch Not connected","href":"/patient/devices?step=wearable-access"},
+      {"label":"Fitbit Not connected","href":"/patient/devices?step=wearable-access"},
+      {"label":"Garmin Not connected","href":"/patient/devices?step=wearable-access"},
+      {"label":"Oura Ring Not connected","href":"/patient/devices?step=wearable-access"},
+      {"label":"Predict band Not connected","href":"/patient/devices?step=wearable-access"},
+      {"label":"Back to Connected sources","href":"/patient/account?step=connected-sources"},
+      {"label":"Connect a device","href":"/patient/devices?step=connect-a-wearable","alternate":true}
+    ]
+  }
+}

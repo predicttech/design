@@ -1,0 +1,86 @@
+{
+  "index": {
+    "key": "D011",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Visit requests",
+    "subtitle": "Review the time and assigned clinician before confirming.",
+    "blocks": [
+      {"kind":"heading","text":"December 2026"},
+      {"kind":"choices","text":"Choose a day","items":[{"label":"14","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDay","value":"Mon 14 Dec"}]]]}]},{"label":"15","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDay","value":"Tue 15 Dec"}]]]}]},{"label":"16","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDay","value":"Wed 16 Dec"}]]]}]},{"label":"17","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDay","value":"Thu 17 Dec"}]]]}]},{"label":"18","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDay","value":"Fri 18 Dec"}]]]}]},{"label":"19","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDay","value":"Sat 19 Dec"}]]]}]},{"label":"20","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDay","value":"Sun 20 Dec"}]]]}]}]},
+      {"kind":"heading","text":"Choose a doctor"},
+      {"kind":"choices","text":"Choose a doctor","items":[{"label":"Dr Priya Shah","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDoctor","value":"Dr Priya Shah"}]]]}]},{"label":"Dr Test","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDoctor","value":"Dr Test"}]]]}]}]},
+      {"kind":"details","rows":[["Patient","Asha Menon"],["Clinic","$requestClinic"],["Requested day","$requestDay"],["Time · IST","$requestTime"],["Proposed doctor","$requestDoctor"],["Status","$requestStatus"]]}
+    ],
+    "actions": [
+      {"label":"Confirm","href":"/clinic","effects":[{"branches":[[["AND",["AND",["AND",["EQUALS",{"ref":"requestDay"},"Fri 18 Dec"],["EQUALS",{"ref":"requestTime"},"10:30 am"]],["EQUALS",{"ref":"requestClinic"},"Predict Test Clinic"]],["EQUALS",{"ref":"requestStatus"},"Awaiting review"]],[{"set":"ashaStatus","value":"10:30 am · Check due"}]],[true,[]]]},{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"savedVisit","value":true},{"set":"savedAsha","value":["AND",["AND",["EQUALS",{"ref":"requestDay"},"Fri 18 Dec"],["EQUALS",{"ref":"requestTime"},"10:30 am"]],["EQUALS",{"ref":"requestClinic"},"Predict Test Clinic"]]},{"set":"savedDay","value":{"ref":"requestDay"}},{"set":"savedTime","value":{"ref":"requestTime"}},{"set":"savedDoctor","value":{"ref":"requestDoctor"}},{"set":"savedClinic","value":{"ref":"requestClinic"}},{"go":"/clinic"}]]]}]},
+      {"label":"Decline","href":"/requests?step=decline-this-request","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestReason","value":"Required"},{"go":"/requests?step=decline-this-request"}]]]}]},
+      {"label":"Clinic settings","href":"/settings"},
+      {"label":"Dashboard","href":"/clinic"},
+      {"label":"Reassignment needed","href":"/requests?step=change-clinician","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"go":"/requests?step=change-clinician"}]]]}]}
+    ],
+    "more": [
+      {"label":"Request changed","href":"/requests?step=request-unavailable","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"go":"/requests?step=request-unavailable"}]]]}]},
+      {"label":"Choose doctor"},
+      {"label":"Review reassignment","href":"/requests?step=change-clinician","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"go":"/requests?step=change-clinician"}]]]}]},
+      {"label":"Review decline reason","href":"/requests?step=decline-this-request","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestReason","value":"Required"},{"go":"/requests?step=decline-this-request"}]]]}]},
+      {"label":"Change appointment time","href":"/appointments","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"visitClinic","value":{"ref":"requestClinic"}},{"set":"visitDay","value":{"ref":"requestDay"}},{"set":"visitTime","value":{"ref":"requestTime"}},{"set":"visitDoctor","value":{"ref":"requestDoctor"}},{"go":"/appointments"}]]]}]}
+    ]
+  },
+  "change-clinician": {
+    "key": "D012",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Change clinician?",
+    "subtitle": "This request already has an assigned doctor.",
+    "blocks": [
+      {"kind":"heading","text":"Choose a doctor"},
+      {"kind":"choices","text":"Choose a doctor","items":[{"label":"Dr Priya Shah","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDoctor","value":"Dr Priya Shah"}]]]}]},{"label":"Dr Test","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestDoctor","value":"Dr Test"}]]]}]}]},
+      {"kind":"details","rows":[["Asha Menon","Requested appointment"],["Clinic","$requestClinic"],["Requested day","$requestDay"],["Time · IST","$requestTime"],["Current assignment","$requestOwner"],["New assignment","$requestDoctor"],["Confirm reassignment","Check with the care team before accepting on another clinician’s behalf."]]}
+    ],
+    "actions": [
+      {"label":"Confirm anyway","href":"/clinic","effects":[{"branches":[[["AND",["AND",["AND",["EQUALS",{"ref":"requestDay"},"Fri 18 Dec"],["EQUALS",{"ref":"requestTime"},"10:30 am"]],["EQUALS",{"ref":"requestClinic"},"Predict Test Clinic"]],["EQUALS",{"ref":"requestStatus"},"Awaiting review"]],[{"set":"ashaStatus","value":"10:30 am · Check due"}]],[true,[]]]},{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"savedVisit","value":true},{"set":"savedAsha","value":["AND",["AND",["EQUALS",{"ref":"requestDay"},"Fri 18 Dec"],["EQUALS",{"ref":"requestTime"},"10:30 am"]],["EQUALS",{"ref":"requestClinic"},"Predict Test Clinic"]]},{"set":"savedDay","value":{"ref":"requestDay"}},{"set":"savedTime","value":{"ref":"requestTime"}},{"set":"savedDoctor","value":{"ref":"requestDoctor"}},{"set":"savedClinic","value":{"ref":"requestClinic"}},{"go":"/clinic"}]]]}]},
+      {"label":"Review request","href":"/requests"}
+    ],
+    "more": [
+      {"label":"Choose doctor"},
+      {"label":"Review reassignment"},
+      {"label":"Review decline reason","href":"/requests?step=decline-this-request","effects":[{"branches":[[["EQUALS",{"ref":"requestStatus"},"Declined"],[{"set":"Selection","value":"Request declined"},{"set":"Result","value":"Return to the dashboard and open Visit requests for another example."}]],[true,[{"set":"requestReason","value":"Required"},{"go":"/requests?step=decline-this-request"}]]]}]}
+    ]
+  },
+  "decline-this-request": {
+    "key": "D013",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Decline this request?",
+    "subtitle": "Add a reason for the patient before declining.",
+    "blocks": [
+      {"kind":"heading","text":"Reason for the patient"},
+      {"kind":"choices","text":"Reason for the patient","items":[{"label":"Please choose another time.","effects":[{"set":"requestReason","value":"Please choose another time."}]}]},
+      {"kind":"details","rows":[["Patient","Asha Menon"],["Clinic","$requestClinic"],["Requested day","$requestDay"],["Time · IST","$requestTime"],["Doctor","$requestDoctor"],["Request","Pending"],["Reason","$requestReason"]]}
+    ],
+    "actions": [
+      {"label":"Decline","href":"/requests","effects":[{"branches":[[["EQUALS",{"ref":"requestReason"},"Required"],[{"set":"Selection","value":"Reason required"},{"set":"Result","value":"Select a reason the patient can read."}]],[true,[{"set":"requestStatus","value":"Declined"},{"set":"requestReason","value":"Required"},{"go":"/requests"}]]]}]},
+      {"label":"Cancel","href":"/requests","effects":[{"set":"requestReason","value":"Required"},{"go":"/requests"}]}
+    ],
+    "more": []
+  },
+  "request-unavailable": {
+    "key": "D014",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Request unavailable",
+    "subtitle": "Your last decision was not saved.",
+    "blocks": [
+      {"kind":"details","rows":[["Request changed","The patient or clinic updated the visit before you finished."],["Asha Menon","Visit request"],["Review the latest request","Check the current time and clinician before trying again."]]}
+    ],
+    "actions": [
+      {"label":"Review latest requests","href":"/requests"}
+    ],
+    "more": []
+  }
+}

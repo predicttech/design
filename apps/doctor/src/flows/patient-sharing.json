@@ -1,0 +1,230 @@
+{
+  "index": {
+    "key": "B01",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Your clinic code",
+    "subtitle": "Use the six characters from your clinic. Your profile stays private until you choose to share.",
+    "blocks": [
+      {"kind":"notice","text":"Clinic invitation","note":"Example code"},
+      {"kind":"code","text":"DEMO18"},
+      {"kind":"details","rows":[["Predict Test Clinic","Fictional visit"],["Before you share","Only the booking is visible."]]}
+    ],
+    "actions": [
+      {"label":"Use clinic code","href":"/patient/sharing?step=your-visit-profile"}
+    ],
+    "more": [
+      {"label":"Try an expired code","href":"/patient/sharing?step=this-code-has-expired","alternate":true},
+      {"label":"Back","href":"/journeys"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Return to Care","href":"/patient/account"},
+      {"label":"Resume on this device","href":"/patient/privacy?step=continue-on-this-device"}
+    ]
+  },
+  "your-visit-profile": {
+    "key": "B02",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Your visit profile",
+    "subtitle": "Check the example answers before saving.",
+    "blocks": [
+      {"kind":"image","text":"knees"},
+      {"kind":"details","rows":[["Your goal","Climb stairs"],["Body area","Knees"],["Practice setting","At home"]]}
+    ],
+    "actions": [
+      {"label":"Save profile","href":"/patient/sharing?step=book-a-visit"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Continue on another device","href":"/patient/privacy?step=continue-on-this-device"}
+    ]
+  },
+  "book-a-visit": {
+    "key": "B03",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Book a visit",
+    "subtitle": "Choose a time at Predict Test Clinic. The clinic will confirm your request.",
+    "blocks": [
+      {"kind":"heading","text":"December 2026"},
+      {"kind":"choices","text":"Choose a day","items":[{"label":"19","href":"/patient/sharing?step=choose-another-time"}]},
+      {"kind":"details","rows":[["Fri 18 Dec","10:30 am · Available"],["Sat 19 Dec","2:30 pm · Unavailable"],["Time zone","India Standard Time"]]}
+    ],
+    "actions": [
+      {"label":"Request this visit","href":"/assignments","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/assignments"}]}
+    ],
+    "notes": [
+      "Next view · Doctor app"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=your-visit-profile"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"View pending request","href":"/patient/booking?step=your-visit-request","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/patient/booking?step=your-visit-request"}]},
+      {"label":"Use previous visit details","href":"/patient/booking?step=book-a-visit"}
+    ]
+  },
+  "review-sharing": {
+    "key": "B06",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Review sharing",
+    "subtitle": "Dr P. Rao will be able to read your profile, this assessment and the home updates you choose to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Dr P. Rao","Assigned doctor"],["Clinic","Predict Test Clinic"],["Your choice","Stop sharing at any time."]]}
+    ],
+    "actions": [
+      {"label":"Share with Dr P. Rao","href":"/patient/sharing?step=how-are-you-today"},
+      {"label":"Keep private","href":"/patient/sharing?step=sharing-is-off"}
+    ],
+    "more": [
+      {"label":"Back","href":"/front-desk"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"What can the doctor see?","href":"/patient/privacy?step=review-visit-access"}
+    ]
+  },
+  "how-are-you-today": {
+    "key": "B07",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "How are you today?",
+    "subtitle": "Choose a response for the fictional patient. A warning pauses the visit for review.",
+    "blocks": [
+      {"kind":"details","rows":[["Arrival","Recorded"],["Sharing","On for this visit"]]}
+    ],
+    "actions": [
+      {"label":"No warning signs in this demo","href":"/live"},
+      {"label":"Report a warning","href":"/assignments?step=review-this-stop"},
+      {"label":"Stop sharing","href":"/patient/follow-up?step=sharing-is-off"}
+    ],
+    "notes": [
+      "Next view · Doctor app"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=review-sharing"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review access","href":"/patient/privacy?step=review-sharing-for-this-visit"}
+    ]
+  },
+  "this-code-has-expired": {
+    "key": "B00",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "This code has expired",
+    "subtitle": "Your answers are still private. Use a current invitation from your clinic.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic code","Expired"],["Visit","Not linked"]]}
+    ],
+    "actions": [
+      {"label":"Use current code","href":"/patient/sharing"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "choose-another-time": {
+    "key": "B13",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Choose another time",
+    "subtitle": "The Saturday slot is unavailable. Your profile is still saved.",
+    "blocks": [
+      {"kind":"week","text":"Week of 14 December"},
+      {"kind":"details","rows":[["Fri 18 Dec","10:30 am · Available"],["Sat 19 Dec","2:30 pm · Taken"]]}
+    ],
+    "actions": [
+      {"label":"Choose Friday at 10:30 am","href":"/patient/sharing?step=book-a-visit"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=book-a-visit"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "review-sharing-2": {
+    "key": "B14",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Review sharing",
+    "subtitle": "Dr A. Sen will be able to read your profile, this assessment and the home updates you choose to share.",
+    "blocks": [
+      {"kind":"details","rows":[["Dr A. Sen","Assigned doctor"],["Clinic","$visitClinic"],["Day","$visitDay"],["Time · IST","$visitTime"],["Your choice","Stop sharing at any time."]]}
+    ],
+    "actions": [
+      {"label":"Share with Dr A. Sen","href":"/patient/sharing?step=check-in-at-reception"},
+      {"label":"Keep private","href":"/patient/sharing?step=sharing-is-off-2"}
+    ],
+    "more": [
+      {"label":"Back","href":"/assignments"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "sharing-is-off": {
+    "key": "B15",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Sharing is off",
+    "subtitle": "Your booking stays in place. Your visit answers are private.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","Booked"],["Doctor access","Off"]]}
+    ],
+    "actions": [
+      {"label":"Review sharing","href":"/patient/sharing?step=review-sharing"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=review-sharing"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Return to Care","href":"/patient/account"}
+    ]
+  },
+  "check-in-at-reception": {
+    "key": "B16",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Check in at reception",
+    "subtitle": "Your answers are shared with Dr A. Sen. Reception still needs to record your arrival.",
+    "blocks": [
+      {"kind":"notice","text":"Check in at reception","note":"Your answers are shared with Dr A. Sen. Reception still needs to record your arrival."}
+    ],
+    "actions": [
+      {"label":"Open front desk","href":"/front-desk?step=record-arrival"},
+      {"label":"Stop sharing","href":"/patient/follow-up?step=sharing-is-off"}
+    ],
+    "notes": [
+      "Next view · Front desk"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=review-sharing-2"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "sharing-is-off-2": {
+    "key": "B17",
+    "role": "PATIENT APP",
+    "icon": "calendar",
+    "section": "BOOKING & SHARING",
+    "title": "Sharing is off",
+    "subtitle": "You can keep your booking and review sharing again later.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit","Booked"],["Doctor access","Off"]]}
+    ],
+    "actions": [
+      {"label":"Review sharing","href":"/patient/sharing?step=review-sharing-2"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=review-sharing-2"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Return to Care","href":"/patient/account"}
+    ]
+  }
+}

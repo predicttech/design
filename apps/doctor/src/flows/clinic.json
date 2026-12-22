@@ -1,0 +1,80 @@
+{
+  "index": {
+    "key": "D004",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Clinic today",
+    "subtitle": "Friday, 18 December · Predict Test Clinic",
+    "blocks": [
+      {"kind":"details","when":"savedVisit","rows":[["Visit saved","$savedDay"],["Time · IST","$savedTime"],["Assignment","$savedDoctor"],["Clinic","$savedClinic"]]},
+      {"kind":"heading","text":"Friday, 18 December"},
+      {"kind":"choices","text":"Friday, 18 December","items":[{"label":"All visits"},{"label":"First visits"},{"label":"Revisits"}]},
+      {"kind":"row","action":{"label":"Asha Menon","href":"/visits?step=todays-check","effects":[{"branches":[[["EQUALS",{"ref":"ashaStatus"},"Appointment cancelled"],[{"set":"Selection","value":"Appointment cancelled"},{"set":"Result","value":"Book another appointment before opening this visit."}]],[true,[{"go":"/visits?step=todays-check"}]]]}]},"note":"$ashaStatus","text":"AM"},
+      {"kind":"row","action":{"label":"Ramesh Iyer","href":"/visits"},"note":"11:30 am · First visit","text":"RI"},
+      {"kind":"heading","text":"Clinic inbox"},
+      {"kind":"choices","text":"Choose an option","items":[{"label":"Patient updates","href":"/updates"},{"label":"Visit requests","href":"/requests","effects":[{"set":"requestDay","value":"Fri 18 Dec"},{"set":"requestTime","value":"10:30 am"},{"set":"requestClinic","value":"Predict Test Clinic"},{"set":"requestDoctor","value":"Dr Priya Shah"},{"set":"requestOwner","value":"Clinic roster"},{"set":"requestStatus","value":"Awaiting review"},{"set":"requestReason","value":"Required"},{"go":"/requests"}]}]}
+    ],
+    "actions": [
+      {"label":"Book","href":"/bookings","effects":[{"set":"deskDay","value":"Fri 18 Dec"},{"set":"deskTime","value":"10:30 am"},{"go":"/bookings"}]},
+      {"label":"Open cleared patient","href":"/body-map"},
+      {"label":"Clinic settings","href":"/settings"},
+      {"label":"Base protocols","href":"/library"},
+      {"label":"Templates","href":"/library?step=treatment-templates"}
+    ],
+    "more": [
+      {"label":"Today’s visits"},
+      {"label":"Search"},
+      {"label":"No matches","alternate":true,"href":"/clinic?step=no-matching-patients"},
+      {"label":"Cancel appointment","href":"/bookings?step=cancel-appointment","effects":[{"branches":[[["EQUALS",{"ref":"ashaStatus"},"Appointment cancelled"],[{"set":"Selection","value":"Appointment cancelled"},{"set":"Result","value":"Book another appointment before opening this visit."}]],[true,[{"go":"/bookings?step=cancel-appointment"}]]]}]},
+      {"label":"Exercise library","href":"/library?step=exercise-library"},
+      {"label":"Delete saved protocol","href":"/library?step=delete-base-protocol"},
+      {"label":"Sign out","href":"/sign-in","effects":[{"set":"deskDay","value":"Fri 18 Dec"},{"set":"deskTime","value":"10:30 am"},{"set":"requestDay","value":"Fri 18 Dec"},{"set":"requestTime","value":"10:30 am"},{"set":"requestClinic","value":"Predict Test Clinic"},{"set":"requestDoctor","value":"Dr Priya Shah"},{"set":"requestOwner","value":"Clinic roster"},{"set":"requestStatus","value":"Awaiting review"},{"set":"requestReason","value":"Required"},{"set":"savedVisit","value":false},{"set":"savedAsha","value":false},{"set":"ashaStatus","value":"10:30 am · Check due"},{"go":"/sign-in"}]},
+      {"label":"Session expired","href":"/sign-in","effects":[{"set":"deskDay","value":"Fri 18 Dec"},{"set":"deskTime","value":"10:30 am"},{"set":"requestDay","value":"Fri 18 Dec"},{"set":"requestTime","value":"10:30 am"},{"set":"requestClinic","value":"Predict Test Clinic"},{"set":"requestDoctor","value":"Dr Priya Shah"},{"set":"requestOwner","value":"Clinic roster"},{"set":"requestStatus","value":"Awaiting review"},{"set":"requestReason","value":"Required"},{"set":"savedVisit","value":false},{"set":"savedAsha","value":false},{"set":"ashaStatus","value":"10:30 am · Check due"},{"go":"/sign-in"}],"alternate":true},
+      {"label":"Book a patient","href":"/bookings","effects":[{"set":"deskDay","value":"Fri 18 Dec"},{"set":"deskTime","value":"10:30 am"},{"go":"/bookings"}]},
+      {"label":"Open visit requests","href":"/requests","effects":[{"set":"requestDay","value":"Fri 18 Dec"},{"set":"requestTime","value":"10:30 am"},{"set":"requestClinic","value":"Predict Test Clinic"},{"set":"requestDoctor","value":"Dr Priya Shah"},{"set":"requestOwner","value":"Clinic roster"},{"set":"requestStatus","value":"Awaiting review"},{"set":"requestReason","value":"Required"},{"go":"/requests"}]},
+      {"label":"Empty day preview"},
+      {"label":"Name, study ID or phone"},
+      {"label":"Recently seen"},
+      {"label":"Name A–Z"},
+      {"label":"All · 2"},
+      {"label":"Knee · 1"},
+      {"label":"Shoulder · 1"},
+      {"label":"AM · Asha Menon","href":"/visits?step=todays-check"},
+      {"label":"Knee replacement","href":"/visits?step=todays-check"},
+      {"label":"Open Asha’s visit","href":"/visits?step=todays-check","effects":[{"branches":[[["EQUALS",{"ref":"ashaStatus"},"Appointment cancelled"],[{"set":"Selection","value":"Appointment cancelled"},{"set":"Result","value":"Book another appointment before opening this visit."}]],[true,[{"go":"/visits?step=todays-check"}]]]}]},
+      {"label":"Open the Task Library","href":"/protocols"},
+      {"label":"RI · Ramesh Iyer"},
+      {"label":"Knee replacement"},
+      {"label":"Close patient record"},
+      {"label":"Open doctor app","href":"/patients"},
+      {"label":"New visit request","href":"/assignments","effects":[{"set":"pickDay","value":"Fri 18 Dec"},{"set":"pickTime","value":"10:30 am"},{"set":"pickClinic","value":"Predict Test Clinic"},{"set":"visitDay","value":"Fri 18 Dec"},{"set":"visitTime","value":"10:30 am"},{"set":"visitClinic","value":"Predict Test Clinic"},{"set":"visitDoctor","value":"Dr P. Rao"},{"set":"busy0","value":{"ref":"busy0_18_0"}},{"set":"busy1","value":{"ref":"busy0_18_1"}},{"set":"busy2","value":{"ref":"busy0_18_2"}},{"set":"busy3","value":{"ref":"busy0_18_3"}},{"go":"/assignments"}]},
+      {"label":"Manage kits","href":"/equipment?step=return-the-kit"},
+      {"label":"Resume a visit","href":"/appointments?step=resume-the-visit"},
+      {"label":"Sharing withdrawn","href":"/appointments?step=visit-access-closed","alternate":true}
+    ]
+  },
+  "no-matching-patients": {
+    "key": "D020",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "No matching patients",
+    "subtitle": "Try a different name or remove the selected region.",
+    "blocks": [
+      {"kind":"details","rows":[["Search","Menon"],["Body region","Shoulder"],["Show all patients","Clear the search and region."]]}
+    ],
+    "actions": [
+      {"label":"Clear","href":"/clinic"},
+      {"label":"Dashboard","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Name, study ID or phone"},
+      {"label":"Shoulder"},
+      {"label":"Knee"},
+      {"label":"All"},
+      {"label":"Clear filters","href":"/clinic"},
+      {"label":"Book a visit","href":"/bookings?step=book-a-new-patient","effects":[{"set":"deskDay","value":"Fri 18 Dec"},{"set":"deskTime","value":"10:30 am"},{"go":"/bookings?step=book-a-new-patient"}]}
+    ]
+  }
+}

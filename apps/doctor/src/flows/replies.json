@@ -1,0 +1,22 @@
+{
+  "index": {
+    "key": "N39",
+    "role": "DOCTOR APP",
+    "icon": "today",
+    "section": "HOME FOLLOW-UP",
+    "title": "Reply without changing the plan",
+    "subtitle": "Explain the decision. A reply does not lift a hold or release a revised plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Request","Fewer steps"],["Demo reply","Let’s review this together at the next visit."],["Current plan","Version 1"]]}
+    ],
+    "actions": [
+      {"label":"Save demo reply","href":"/patient/practice?step=your-doctor-replied"},
+      {"label":"Review revised plan","href":"/follow-up?step=review-the-revised-plan"},
+      {"label":"Cancel","href":"/follow-up"}
+    ],
+    "notes": [
+      "Next view · Patient app"
+    ],
+    "more": []
+  }
+}

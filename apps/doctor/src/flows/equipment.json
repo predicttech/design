@@ -1,0 +1,144 @@
+{
+  "index": {
+    "key": "N15",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Pair on another device",
+    "subtitle": "Keep this visit open. On a compatible device, sign in and reopen the same visit before pairing.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["This browser","Band pairing unavailable"],["Saved","Protocol and placement choices"],["Still required","Confirm safety and recheck contact"]]}
+    ],
+    "actions": [
+      {"label":"Return to setup","href":"/live?step=safety-before-placement"},
+      {"label":"Open placement guide","href":"/bands?step=band-placement","effects":[{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-placement"}]},
+      {"label":"Cancel setup","href":"/live?step=review-run"}
+    ],
+    "more": []
+  },
+  "allow-band-access": {
+    "key": "N16",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Allow band access",
+    "subtitle": "The browser needs permission to show nearby bands. Nothing has been recorded.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["Bluetooth access","Blocked"],["Visit","Setup paused"]]}
+    ],
+    "actions": [
+      {"label":"Try pairing again","href":"/live?step=check-the-bands"},
+      {"label":"Use another device","href":"/equipment"},
+      {"label":"Return to safety check","href":"/live?step=safety-before-placement"}
+    ],
+    "more": []
+  },
+  "choose-two-different-bands": {
+    "key": "N17",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Choose two different bands",
+    "subtitle": "Both positions point to Band A. Replace the second selection before continuing.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["Left","Band A"],["Right","Band A · Already selected"],["Available","Band B"]]}
+    ],
+    "actions": [
+      {"label":"Use Band B on the right","href":"/live?step=check-the-bands"},
+      {"label":"Review placement","href":"/bands?step=band-placement","effects":[{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-placement"}]}
+    ],
+    "more": [
+      {"label":"Band B unavailable","href":"/live?step=band-disconnected","alternate":true}
+    ]
+  },
+  "confirm-the-loan": {
+    "key": "N18",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Confirm the loan",
+    "subtitle": "Match the kit to the visit before handover. A loan does not give anyone access to the patient’s records.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["Kit","Demo pair · A and B"],["Condition","Both checked"],["Custody","At clinic"]]}
+    ],
+    "actions": [
+      {"label":"Record handover","href":"/review?step=kit-handover"},
+      {"label":"Keep at clinic","href":"/review?step=released-report"}
+    ],
+    "more": [
+      {"label":"Another loan is open","href":"/equipment?step=check-the-existing-loan","alternate":true}
+    ]
+  },
+  "check-the-existing-loan": {
+    "key": "N19",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Check the existing loan",
+    "subtitle": "This pair is already assigned. Check the return or select a different kit before handover.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Kit","A and B · In use"],["New loan","Not created"]]}
+    ],
+    "actions": [
+      {"label":"Review return","href":"/equipment?step=return-the-kit"},
+      {"label":"Select another kit","href":"/equipment?step=confirm-the-loan"},
+      {"label":"Return to report","href":"/review?step=released-report"}
+    ],
+    "more": []
+  },
+  "return-the-kit": {
+    "key": "N20",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Return the kit",
+    "subtitle": "Confirm both parts are back at the clinic before closing the loan.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Band A","Received"],["Band B","Received"],["Practice history","Kept with its plan"]]}
+    ],
+    "actions": [
+      {"label":"Confirm return","href":"/equipment?step=kit-returned"},
+      {"label":"One band is missing","href":"/equipment?step=return-incomplete"},
+      {"label":"Cancel","href":"/clinic"}
+    ],
+    "more": []
+  },
+  "kit-returned": {
+    "key": "N21",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Kit returned",
+    "subtitle": "The loan is closed. Pairing is cleared. The clinic can check the kit before the next loan.",
+    "blocks": [
+      {"kind":"details","rows":[["Band A","Returned"],["Band B","Returned"],["Custody","At clinic"]]}
+    ],
+    "actions": [
+      {"label":"Clinic today","href":"/clinic"},
+      {"label":"Review another handover","href":"/equipment?step=confirm-the-loan"}
+    ],
+    "more": []
+  },
+  "return-incomplete": {
+    "key": "N22",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "EQUIPMENT & DISPLAY",
+    "title": "Return incomplete",
+    "subtitle": "The pair stays unavailable while a band is missing.",
+    "blocks": [
+      {"kind":"details","rows":[["Band A","Received"],["Band B","Still on loan"]]}
+    ],
+    "actions": [
+      {"label":"Review return","href":"/equipment?step=return-the-kit"},
+      {"label":"Back to clinic","href":"/clinic"}
+    ],
+    "more": []
+  }
+}

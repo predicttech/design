@@ -1,0 +1,281 @@
+{
+  "index": {
+    "key": "A01",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Choose domains",
+    "subtitle": "Each selected domain adds one example task.",
+    "blocks": [
+      {"kind":"image","text":"knees"},
+      {"kind":"details","rows":[["Knees","Both sides"],["Range of motion","Knee extension"],["Coordination and control","Step-down"]]}
+    ],
+    "actions": [
+      {"label":"Build a protocol","href":"/live?step=review-run"},
+      {"label":"Browse 28 activation tasks","href":"/live?step=task-library"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/sharing?step=how-are-you-today"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Explore other body areas","href":"/body-map"},
+      {"label":"All knee measurements","href":"/body-map?step=knees"}
+    ]
+  },
+  "review-run": {
+    "key": "A02",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Review run",
+    "subtitle": "Check the order and placement for this example.",
+    "blocks": [
+      {"kind":"image","text":"knees"},
+      {"kind":"details","rows":[["01 · Knee extension","Both sides · 2 simulated reps"],["02 · Step-down","Both sides · Optional"]]}
+    ],
+    "actions": [
+      {"label":"Start setup","href":"/live?step=safety-before-placement"},
+      {"label":"Edit protocol","href":"/live"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"View full protocol","href":"/protocols?step=patient-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=patient-protocol"}]},
+      {"label":"Continue on another device","href":"/appointments?step=resume-the-visit"}
+    ]
+  },
+  "safety-before-placement": {
+    "key": "A03",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Safety before placement",
+    "subtitle": "Review this fictional visit. No physical movement is required.",
+    "blocks": [
+      {"kind":"details","rows":[["Sharing","On for this visit"],["Arrival","Checked in"],["Warning hold","Clear for this example"],["Protocol","Two blocks · Knees"]]}
+    ],
+    "actions": [
+      {"label":"Confirm safety","href":"/live?step=check-the-bands"},
+      {"label":"Pause visit","href":"/assignments?step=review-this-stop"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=review-run"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review placement","href":"/bands?step=band-placement","effects":[{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-placement"}]}
+    ]
+  },
+  "check-the-bands": {
+    "key": "A04",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Check the bands",
+    "subtitle": "Confirm a different demo band on each side.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["Left · Band A","Placement confirmed"],["Right · Band B","Placement confirmed"]]}
+    ],
+    "actions": [
+      {"label":"Start the check","href":"/live?step=both-signals-available"}
+    ],
+    "more": [
+      {"label":"Try a disconnect","href":"/live?step=band-disconnected","alternate":true},
+      {"label":"Back","href":"/live?step=safety-before-placement"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Bluetooth permission blocked","href":"/equipment?step=allow-band-access","alternate":true},
+      {"label":"Unsupported device","href":"/equipment","alternate":true},
+      {"label":"Same band on both sides","href":"/equipment?step=choose-two-different-bands","alternate":true},
+      {"label":"Review placement","href":"/bands?step=band-placement","effects":[{"set":"leftPlaced","value":false},{"set":"rightPlaced","value":false},{"set":"bandIssue","value":false},{"set":"notWorn","value":false},{"set":"reconnected","value":false},{"set":"leftResponse","value":false},{"set":"rightResponse","value":false},{"go":"/bands?step=band-placement"}]}
+    ]
+  },
+  "both-signals-available": {
+    "key": "A05",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Both signals available",
+    "subtitle": "Pair a second screen for cues and counts, or continue on this device.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Left · Band A","Ready"],["Right · Band B","Ready"]]}
+    ],
+    "actions": [
+      {"label":"Create pairing code","href":"/live?step=patient-screen"},
+      {"label":"Continue without display","href":"/live?step=record-without-a-display"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=check-the-bands"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "patient-screen": {
+    "key": "A06",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Patient screen",
+    "subtitle": "Enter this single-use demo code on the second screen.",
+    "blocks": [
+      {"kind":"code","text":"48206015"},
+      {"kind":"details","rows":[["Expires in","90 seconds"],["Shown on display","Cue and count only"]]}
+    ],
+    "actions": [
+      {"label":"Open display preview","href":"/display"},
+      {"label":"Try an expired code","href":"/display?step=display-cleared"}
+    ],
+    "notes": [
+      "Next view · Patient display"
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=both-signals-available"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Continue without pairing","href":"/live?step=record-without-a-display"}
+    ]
+  },
+  "start-block": {
+    "key": "A07",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Start block",
+    "subtitle": "The doctor controls the recording. The display shows only the cue and count.",
+    "blocks": [
+      {"kind":"timer","text":"0 / 2","note":"Simulated repetitions"},
+      {"kind":"details","rows":[["Knee extension","Both sides"],["Simulated reps","0 of 2"],["Paired display","Connected"]]}
+    ],
+    "actions": [
+      {"label":"Simulate one rep","href":"/live?step=recording"},
+      {"label":"End sharing","href":"/live?step=record-without-a-display"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=patient-screen"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "recording": {
+    "key": "A08",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Recording",
+    "subtitle": "Knee extension · Paired display",
+    "blocks": [
+      {"kind":"timer","text":"1 / 2","note":"Simulated repetitions"},
+      {"kind":"details","rows":[["Block","Knee extension"],["Simulated reps","1 of 2"],["Demo bands","Left and right"]]}
+    ],
+    "actions": [
+      {"label":"Simulate final rep","href":"/live?step=save-the-session"},
+      {"label":"View patient screen","href":"/display?step=knee-extension"}
+    ],
+    "notes": [
+      "Simulated signal · No hardware connected"
+    ],
+    "more": [
+      {"label":"Simulate disconnect","href":"/live?step=band-disconnected","alternate":true},
+      {"label":"Back","href":"/live?step=start-block"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Connection interrupted","href":"/assessment?step=recording-interrupted","alternate":true},
+      {"label":"Pause recording","href":"/assessment?step=recording-paused"},
+      {"label":"Stop protocol","href":"/assessment?step=stop-the-protocol","effects":[{"set":"returnD099","value":false},{"set":"returnD100","value":false},{"set":"returnD103","value":false},{"set":"returnD104","value":false},{"set":"returnD105","value":false},{"set":"returnD106","value":false},{"set":"returnD107","value":false},{"set":"returnA08","value":true},{"go":"/assessment?step=stop-the-protocol"}]}
+    ]
+  },
+  "band-disconnected": {
+    "key": "A09",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Band disconnected",
+    "subtitle": "The count has stopped. Repeat setup before resuming.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Band A","Check connection"],["Band B","Check connection"],["Patient screen","Cleared"]]}
+    ],
+    "actions": [
+      {"label":"Repeat setup checks","href":"/live?step=safety-before-placement"},
+      {"label":"View cleared display","href":"/display?step=display-cleared"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=recording"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review interrupted set","href":"/assessment?step=recording-interrupted"}
+    ]
+  },
+  "save-the-session": {
+    "key": "A10",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Save the session",
+    "subtitle": "Review completed and skipped tasks before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee extension","2 simulated reps"],["Step-down","Skipped · no count"]]}
+    ],
+    "actions": [
+      {"label":"Save session","href":"/review"}
+    ],
+    "more": [
+      {"label":"Simulate save failure","href":"/live?step=session-not-saved","alternate":true},
+      {"label":"Back","href":"/live?step=band-disconnected"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"No save confirmation","href":"/assessment?step=check-the-saved-session","alternate":true},
+      {"label":"Check patient display","href":"/display?step=session-ended"}
+    ]
+  },
+  "session-not-saved": {
+    "key": "A11",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Session not saved",
+    "subtitle": "Your demo session is still here. Retry before leaving the visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee extension","2 simulated reps"],["Step-down","Skipped"],["Status","Awaiting save"]]}
+    ],
+    "actions": [
+      {"label":"Retry save","href":"/review"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=save-the-session"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Check existing session","href":"/assessment?step=check-the-saved-session"}
+    ]
+  },
+  "task-library": {
+    "key": "A12",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Task library",
+    "subtitle": "The reference contains task names and method status only. It cannot start an assessment.",
+    "blocks": [
+      {"kind":"details","rows":[["Body area","Knees"],["Muscle activation","28 tasks"]]}
+    ],
+    "actions": [
+      {"label":"Close task library","href":"/live"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Detailed task library","href":"/protocols"}
+    ]
+  },
+  "record-without-a-display": {
+    "key": "A13",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "LIVE ASSESSMENT",
+    "title": "Record without a display",
+    "subtitle": "This example stays on your device.",
+    "blocks": [
+      {"kind":"timer","text":"0 / 2","note":"Simulated repetitions"},
+      {"kind":"details","rows":[["Knee extension","Both sides"],["Simulated reps","0 of 2"],["Patient screen","Disconnected"]]}
+    ],
+    "actions": [
+      {"label":"Complete simulated block","href":"/live?step=save-the-session"},
+      {"label":"Pair a patient screen","href":"/live?step=patient-screen"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=both-signals-available"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  }
+}

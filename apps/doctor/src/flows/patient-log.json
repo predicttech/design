@@ -1,0 +1,1466 @@
+{
+  "index": {
+    "key": "S0027",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Today",
+    "subtitle": "Review your daily brief and log an update.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Magnesium trial","Day 12 of 28"],["Last night","7 h 40 m asleep"],["Next visit","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Press and hold","href":"/patient/log?step=today","alternate":true},
+      {"label":"Quick log: Today","href":"/patient/log?step=your-log-today","alternate":true},
+      {"label":"Coach mark: Tap the plus","href":"/patient/log?step=open-quick-log","alternate":true}
+    ]
+  },
+  "quick-log": {
+    "key": "S0028",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Quick log",
+    "subtitle": "Choose the kind of entry you want to add.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"heading","text":"Choose an entry"},
+      {"kind":"choices","text":"Choose an entry","items":[{"label":"Report","href":"/patient/log?step=scan-your-report"},{"label":"Exercise","href":"/patient/log?step=log-exercise"},{"label":"Mood","href":"/patient/log?step=how-was-your-mood"}]},
+      {"kind":"heading","text":"Ask Predict"},
+      {"kind":"choices","text":"Ask Predict","items":[{"label":"Chat","href":"/patient/ask"},{"label":"Voice","href":"/patient/ask?step=listening"},{"label":"More","href":"/patient/log?step=more-ways-to-log"}]},
+      {"kind":"details","rows":[["Food","Lunch now"],["Other entries","Exercise, mood or a report"],["Input","Chat or voice"]]}
+    ],
+    "actions": [
+      {"label":"Food Lunch, now","href":"/patient/log?step=log-a-meal"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Log or ask PREDICT"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Today quick actions","href":"/patient/log?step=health-trends","alternate":true},
+      {"label":"Lock screen widget prompt","href":"/patient/log?step=log-from-your-lock-screen","alternate":true},
+      {"label":"Shortcuts","href":"/patient/log?step=quick-actions","alternate":true}
+    ]
+  },
+  "log-a-meal": {
+    "key": "S0029",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log a meal",
+    "subtitle": "Choose a usual item or enter what you had.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Meal","Lunch"],["Food","Dal, rice and curd"],["Drink","Tea with milk"]]}
+    ],
+    "actions": [
+      {"label":"Save","href":"/patient/log?step=lunch-saved"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Say it","href":"/patient/ask?step=listening-2"},
+      {"label":"Take a photo","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"What did you have?"},
+      {"label":"Dal, rice, curd"},
+      {"label":"Tea with milk"},
+      {"label":"Close","href":"/patient/log?step=quick-log"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Saved offline","href":"/patient/log?step=lunch-saved-offline","alternate":true},
+      {"label":"Meal estimate (Dal, Roti, Curd)","href":"/patient/log?step=review-the-meal-estimate","alternate":true},
+      {"label":"Barcode scan","href":"/patient/log?step=scan-a-barcode","alternate":true},
+      {"label":"Notification: log your lunch","href":"/patient/log?step=log-your-lunch","alternate":true},
+      {"label":"Type your entry","href":"/patient/log?step=type-an-entry","alternate":true},
+      {"label":"Clarify: which one?","href":"/patient/log?step=which-tea-did-you-have","alternate":true},
+      {"label":"First run: log your first meal","href":"/patient/log?step=log-your-first-meal","alternate":true}
+    ]
+  },
+  "lunch-saved": {
+    "key": "S0030",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Lunch saved",
+    "subtitle": "You can edit this entry or undo it.",
+    "blocks": [
+      {"kind":"details","rows":[["Estimated protein","About 24 g"],["Daily total","52 of 110 g"]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Sunday, logged","href":"/patient/today?step=november"},
+      {"label":"Monday, logged","href":"/patient/today?step=november"},
+      {"label":"Tuesday, logged","href":"/patient/today?step=tuesday-24-november-3"},
+      {"label":"Wednesday, logged","href":"/patient/today?step=november"}
+    ],
+    "more": [
+      {"label":"Thursday","href":"/patient/today?step=november"},
+      {"label":"Friday","href":"/patient/today?step=november"},
+      {"label":"Saturday","href":"/patient/today?step=november"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Undo","href":"/patient/log?step=lunch-removed"},
+      {"label":"Edit","href":"/patient/log?step=log-a-meal"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"Done","href":"/patient/today"},
+      {"label":"Receipt (Saved)","href":"/patient/log?step=lunch-saved-2","alternate":true}
+    ]
+  },
+  "scan-your-report": {
+    "key": "S0031",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Scan your report",
+    "subtitle": "Lay the page flat in good light.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Capture","Report page"]]}
+    ],
+    "actions": [
+      {"label":"Scan your report","href":"/patient/twin?step=add-a-blood-report"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"Close","href":"/patient/log?step=quick-log"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Scan","href":"/patient/twin?step=whose-report-is-this"},
+      {"label":"Back to More ways to log","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"}
+    ]
+  },
+  "how-was-your-mood": {
+    "key": "S0032",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "How was your mood?",
+    "subtitle": "Select how you felt today.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Current selection","Low"]]}
+    ],
+    "actions": [
+      {"label":"Mood selected","href":"/patient/log?step=mood-saved","alternate":true},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"Mood today"},
+      {"label":"Close","href":"/patient/log?step=quick-log"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Very low mood","href":"/patient/log?step=support-is-available","alternate":true},
+      {"label":"Mood","href":"/patient/log?step=how-do-you-feel","alternate":true}
+    ]
+  },
+  "log-exercise": {
+    "key": "S0033",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log exercise",
+    "subtitle": "Check the details before saving this workout.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Activity","Strength"],["Length","45 min"],["Effort","Medium"]]}
+    ],
+    "actions": [
+      {"label":"Save workout","href":"/patient/log?step=workout-saved"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"Type Strength"},
+      {"label":"Length 45 min"},
+      {"label":"Effort Medium"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Close","href":"/patient/log?step=quick-log"},
+      {"label":"Log a workout","href":"/patient/log?step=log-a-workout","alternate":true},
+      {"label":"Notification: looks like a workout","href":"/patient/log?step=review-a-possible-workout","alternate":true}
+    ]
+  },
+  "today": {
+    "key": "S0035",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Today",
+    "subtitle": "Review your daily brief and log an update.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Magnesium trial","Day 12 of 28"],["Last night","7 h 40 m asleep"],["Next visit","Thu 3 Dec"]]}
+    ],
+    "actions": [
+      {"label":"Open the menu","href":"/patient/log?step=quick-log-2","alternate":true},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Coach mark: Hold to talk","href":"/patient/log?step=hold-to-talk","alternate":true}
+    ]
+  },
+  "quick-log-2": {
+    "key": "S0036",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Quick log",
+    "subtitle": "Choose the kind of entry you want to add.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Food","Lunch now"],["Other entries","Exercise, mood or a report"],["Input","Chat or voice"]]}
+    ],
+    "actions": [
+      {"label":"Slide to choose","href":"/patient/log?step=quick-log-3","alternate":true},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"}
+    ],
+    "more": [
+      {"label":"More","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Report","href":"/patient/log?step=scan-your-report"},
+      {"label":"Exercise","href":"/patient/log?step=log-exercise"},
+      {"label":"Mood","href":"/patient/log?step=how-was-your-mood"},
+      {"label":"Food Lunch, now","href":"/patient/log?step=log-a-meal"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"}
+    ]
+  },
+  "quick-log-3": {
+    "key": "S0037",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Quick log",
+    "subtitle": "Choose the kind of entry you want to add.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Food","Lunch now"],["Other entries","Exercise, mood or a report"],["Input","Chat or voice"]]}
+    ],
+    "actions": [
+      {"label":"More","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"}
+    ],
+    "more": [
+      {"label":"Report","href":"/patient/log?step=scan-your-report"},
+      {"label":"Exercise","href":"/patient/log?step=log-exercise"},
+      {"label":"Mood","href":"/patient/log?step=how-was-your-mood"},
+      {"label":"Food Lunch, now","href":"/patient/log?step=log-a-meal"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"}
+    ]
+  },
+  "more-ways-to-log": {
+    "key": "S0038",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "More ways to log",
+    "subtitle": "Choose what you want to record.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Health","Symptoms or readings"],["Daily log","Drinks or doses"]]}
+    ],
+    "actions": [
+      {"label":"Dose Due today","href":"/patient/log?step=record-a-dose"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"}
+    ],
+    "more": [
+      {"label":"Symptom","href":"/patient/log?step=record-symptoms"},
+      {"label":"Reading","href":"/patient/log?step=add-a-reading"},
+      {"label":"Drink","href":"/patient/log?step=log-a-drink"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"Back","href":"/patient/log?step=quick-log"},
+      {"label":"More ways to log","href":"/patient/log?step=choose-how-to-log","alternate":true}
+    ]
+  },
+  "record-a-dose": {
+    "key": "S0039",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Record a dose",
+    "subtitle": "Check the item before marking it taken or skipped.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Magnesium","Due today"],["Vitamin D","Due"]]}
+    ],
+    "actions": [
+      {"label":"Mark magnesium taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Not taking it today Skip","href":"/patient/today"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Magnesium Due today"},
+      {"label":"Vitamin D, 60,000 IU Due"},
+      {"label":"Close","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Medicines today","href":"/patient/log?step=medicines-today","alternate":true},
+      {"label":"Notification: time for your dose","href":"/patient/log?step=dose-reminder","alternate":true}
+    ]
+  },
+  "log-a-drink": {
+    "key": "S0040",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log a drink",
+    "subtitle": "Check the drink and amount before adding it.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=tuesday-24-november-3"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Drink","Water"],["Amount","250 ml"]]}
+    ],
+    "actions": [
+      {"label":"Add drink","href":"/patient/today?step=todays-log"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Log or ask PREDICT","href":"/patient/log?step=quick-log"},
+      {"label":"Drink Water"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Amount 250 ml"},
+      {"label":"Close","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Log a drink","href":"/patient/log?step=log-a-drink-2","alternate":true}
+    ]
+  },
+  "add-a-reading": {
+    "key": "S0041",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Add a reading",
+    "subtitle": "Confirm the type and time of this reading.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Blood pressure","120 / 80"],["Time","Now"]]}
+    ],
+    "actions": [
+      {"label":"Save reading","href":"/patient/devices?step=blood-pressure"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Reading Blood pressure"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Value 120 / 80"},
+      {"label":"When Now"},
+      {"label":"Close","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Log vitals","href":"/patient/log?step=log-a-reading","alternate":true}
+    ]
+  },
+  "record-symptoms": {
+    "key": "S0042",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Record symptoms",
+    "subtitle": "Choose any symptoms you want to log.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Options","Headache or nausea"],["Also available","Tiredness or cramps"]]}
+    ],
+    "actions": [
+      {"label":"If this is an emergency, call 112."},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Headache"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Nausea"},
+      {"label":"Tiredness"},
+      {"label":"Cramps"},
+      {"label":"Close","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Urgent response shown","href":"/patient/log?step=urgent-support","alternate":true},
+      {"label":"Symptoms","href":"/patient/log?step=any-symptoms","alternate":true}
+    ]
+  },
+  "workout-saved": {
+    "key": "S0043",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Workout saved",
+    "subtitle": "You can edit the workout or undo this entry.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Activity","Strength"],["Added today","45 min"]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Undo","href":"/patient/log?step=lunch-removed"}
+    ],
+    "more": [
+      {"label":"Edit","href":"/patient/log?step=log-exercise"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Done","href":"/patient/today"}
+    ]
+  },
+  "mood-saved": {
+    "key": "S0044",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Mood saved",
+    "subtitle": "Your entry is shown beside last night’s sleep.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Mood","Good"],["Entry","Saved"]]}
+    ],
+    "actions": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Undo","href":"/patient/log?step=lunch-removed"}
+    ],
+    "more": [
+      {"label":"Edit","href":"/patient/log?step=how-was-your-mood"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Done","href":"/patient/today"}
+    ]
+  },
+  "support-is-available": {
+    "key": "S0045",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Support is available",
+    "subtitle": "Your mood entry is saved. Choose a support option or undo the entry.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Emergency","112"],["Tele-MANAS","14416"],["Prototype","Calls are disabled"]]}
+    ],
+    "actions": [
+      {"label":"Call 112"},
+      {"label":"Undo this answer","href":"/patient/log?step=how-was-your-mood"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Call 14416"},
+      {"label":"Close","href":"/patient/log?step=how-was-your-mood"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"}
+    ]
+  },
+  "lunch-saved-offline": {
+    "key": "S0046",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Lunch saved offline",
+    "subtitle": "Your entry will sync when the connection returns.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Saved on","This phone"],["Sync","Waiting for connection"]]}
+    ],
+    "actions": [
+      {"label":"Undo","href":"/patient/log?step=lunch-removed"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Edit","href":"/patient/log?step=log-a-meal"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Notification: saved offline","href":"/patient/log?step=saved-offline","alternate":true}
+    ]
+  },
+  "quick-log-4": {
+    "key": "S0047",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Quick log",
+    "subtitle": "Choose the kind of entry you want to add.",
+    "blocks": [
+      {"kind":"details","rows":[["Food","Lunch now"],["Other entries","Exercise, mood or a report"],["Input","Chat or voice"]]}
+    ],
+    "actions": [
+      {"label":"Food Lunch, now","href":"/patient/log?step=log-a-meal"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"More","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Report","href":"/patient/log?step=scan-your-report"}
+    ],
+    "more": [
+      {"label":"Exercise","href":"/patient/log?step=log-exercise"},
+      {"label":"Mood","href":"/patient/log?step=how-was-your-mood"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Heart"},
+      {"label":"Immune"},
+      {"label":"Bones"},
+      {"label":"Brain"},
+      {"label":"Reduce transparency","href":"/patient/log?step=quick-log-5","alternate":true}
+    ]
+  },
+  "quick-log-5": {
+    "key": "S0048",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Quick log",
+    "subtitle": "Choose the kind of entry you want to add.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Food","Lunch now"],["Other entries","Exercise, mood or a report"],["Input","Chat or voice"]]}
+    ],
+    "actions": [
+      {"label":"Food Lunch, now","href":"/patient/log?step=log-a-meal"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"}
+    ],
+    "more": [
+      {"label":"More","href":"/patient/log?step=more-ways-to-log"},
+      {"label":"Report","href":"/patient/log?step=scan-your-report"},
+      {"label":"Exercise","href":"/patient/log?step=log-exercise"},
+      {"label":"Mood","href":"/patient/log?step=how-was-your-mood"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"}
+    ]
+  },
+  "lunch-removed": {
+    "key": "S0049",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Lunch removed",
+    "subtitle": "You can restore the entry.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Protein today","28 of 110 g"]]}
+    ],
+    "actions": [
+      {"label":"Put back","href":"/patient/log?step=lunch-saved"},
+      {"label":"Muscle Age, est. 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age, est. 42","href":"/patient/twin?step=twin-age"},
+      {"label":"Mark taken","href":"/patient/today?step=your-daily-brief"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Today","href":"/patient/today"}
+    ]
+  },
+  "urgent-support": {
+    "key": "S0050",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Urgent support",
+    "subtitle": "This preview cannot place a call.",
+    "blocks": [
+      {"kind":"details","rows":[["Emergency number","112"],["In this example","No call is placed"]]}
+    ],
+    "actions": [
+      {"label":"Call 112"},
+      {"label":"Not urgent, go back","href":"/patient/log?step=record-symptoms"}
+    ],
+    "more": [
+      {"label":"Urgent: may need care now","href":"/patient/log?step=urgent-support-2","alternate":true}
+    ]
+  },
+  "edit-lunch": {
+    "key": "S0051",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Edit lunch",
+    "subtitle": "Review the entry for the original date.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=november"},{"label":"Mo","href":"/patient/today?step=november"},{"label":"Tu","href":"/patient/today?step=november"},{"label":"We","href":"/patient/today?step=november"},{"label":"Th","href":"/patient/today?step=november"},{"label":"Fr","href":"/patient/today?step=november"},{"label":"Sa","href":"/patient/today?step=november"}]},
+      {"kind":"details","rows":[["Date","Tue 24 Nov"],["Estimated protein","About 24 g"]]}
+    ],
+    "actions": [
+      {"label":"Save changes","href":"/patient/today?step=tuesday-24-november-3"},
+      {"label":"Lunch Dal, rice, curd. About 24 g protein","href":"/patient/today?step=lunch-on-24-november"},
+      {"label":"Say it","href":"/patient/ask?step=listening-2"},
+      {"label":"Take a photo","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"Today · 2","href":"/patient/today"}
+    ],
+    "more": [
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Mood Okay"},
+      {"label":"Exercise Strength, 45 min, medium effort"},
+      {"label":"What did you have?"},
+      {"label":"Close","href":"/patient/today?step=tuesday-24-november-3"}
+    ]
+  },
+  "add-to-a-past-day": {
+    "key": "S0052",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Add to a past day",
+    "subtitle": "Entries for this day are marked as added later.",
+    "blocks": [
+      {"kind":"details","rows":[["Date","Fri 20 Nov"],["Entry","Lunch"]]}
+    ],
+    "actions": [
+      {"label":"Food Lunch, now","href":"/patient/log?step=log-a-meal-2"},
+      {"label":"F, selected","href":"/patient/today?step=november"},
+      {"label":"Chat","href":"/patient/ask"},
+      {"label":"Voice","href":"/patient/ask?step=listening"},
+      {"label":"More","href":"/patient/log?step=more-ways-to-log"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"W","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"S · 4","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Report","href":"/patient/log?step=scan-your-report"},
+      {"label":"Exercise","href":"/patient/log?step=log-exercise"},
+      {"label":"Mood","href":"/patient/log?step=how-was-your-mood"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"Add something"}
+    ]
+  },
+  "log-a-meal-2": {
+    "key": "S0053",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log a meal",
+    "subtitle": "Choose a usual item or enter what you had.",
+    "blocks": [
+      {"kind":"details","rows":[["Meal","Lunch · Fri 20 Nov"],["Food","Dal, rice and curd"],["Drink","Tea with milk"]]}
+    ],
+    "actions": [
+      {"label":"Add to Fri 20 Nov","href":"/patient/log?step=lunch-added"},
+      {"label":"F, selected","href":"/patient/today?step=november"},
+      {"label":"Add something","href":"/patient/log?step=add-to-a-past-day"},
+      {"label":"Say it","href":"/patient/ask?step=listening-2"},
+      {"label":"Take a photo","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"W","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"S · 4","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"},
+      {"label":"What did you have?"},
+      {"label":"Dal, rice, curd"},
+      {"label":"Tea with milk"},
+      {"label":"Close","href":"/patient/log?step=add-to-a-past-day"}
+    ]
+  },
+  "lunch-added": {
+    "key": "S0054",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Lunch added",
+    "subtitle": "Your entry is saved on the selected day.",
+    "blocks": [
+      {"kind":"details","rows":[["Date","Fri 20 Nov"],["Status","Added later"]]}
+    ],
+    "actions": [
+      {"label":"Return to calendar","href":"/patient/today?step=november"},
+      {"label":"F, selected","href":"/patient/today?step=november"},
+      {"label":"Add something","href":"/patient/log?step=add-to-a-past-day"},
+      {"label":"Undo","href":"/patient/log?step=add-to-a-past-day"},
+      {"label":"Edit","href":"/patient/log?step=log-a-meal-2"}
+    ],
+    "more": [
+      {"label":"S","href":"/patient/today?step=november"},
+      {"label":"W","href":"/patient/today?step=november"},
+      {"label":"T","href":"/patient/today?step=november"},
+      {"label":"S · 2","href":"/patient/today?step=november"},
+      {"label":"S · 3","href":"/patient/today?step=november"},
+      {"label":"S · 4","href":"/patient/today?step=november"},
+      {"label":"Today","href":"/patient/today"},
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today · 2","href":"/patient/today"},
+      {"label":"Twin","href":"/patient/twin"},
+      {"label":"Quick log","href":"/patient/log?step=quick-log"}
+    ]
+  },
+  "your-log-today": {
+    "key": "S0506",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Your log today",
+    "subtitle": "Review the day or add another entry.",
+    "blocks": [
+      {"kind":"details","rows":[["Lunch","520 kcal"],["Run","5 km"],["Water","6 glasses"]]}
+    ],
+    "actions": [
+      {"label":"Log something","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"View today’s log","href":"/patient/today?step=todays-log"},
+      {"label":"Shortcuts","href":"/patient/log?step=quick-actions"},
+      {"label":"Widget","href":"/patient/log?step=log-from-your-lock-screen"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"First meal","href":"/patient/log?step=log-your-first-meal","alternate":true},
+      {"label":"Quick log tip","href":"/patient/log?step=open-quick-log","alternate":true},
+      {"label":"Voice tip","href":"/patient/log?step=hold-to-talk","alternate":true},
+      {"label":"Quick log on Today","href":"/patient/log","alternate":true},
+      {"label":"Home","href":"/patient/today?step=today-3"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Add"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"Today · 2","href":"/patient/today?step=today-4"},
+      {"label":"Body · 2","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"You · 2","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "choose-how-to-log": {
+    "key": "S0507",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Choose how to log",
+    "subtitle": "Select a way to add the next entry.",
+    "blocks": [
+      {"kind":"details","rows":[["Chat","Type or talk"],["Camera","Photo or barcode"],["Report","Scan pages"]]}
+    ],
+    "actions": [
+      {"label":"Chat Type or talk","href":"/patient/ask?step=lunch-in-quick-log"},
+      {"label":"Camera Photo or barcode","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"Report scan Lab pages","href":"/patient/log?step=scan-your-report"},
+      {"label":"Medicines Doses","href":"/patient/log?step=medicines-today"},
+      {"label":"Type","href":"/patient/log?step=type-an-entry"}
+    ],
+    "more": [
+      {"label":"Mood","href":"/patient/log?step=how-do-you-feel"},
+      {"label":"Workout","href":"/patient/log?step=log-a-workout"},
+      {"label":"Drink","href":"/patient/log?step=log-a-drink-2"},
+      {"label":"Vitals","href":"/patient/log?step=log-a-reading"},
+      {"label":"Symptoms","href":"/patient/log?step=any-symptoms"},
+      {"label":"Back","href":"/patient/log?step=your-log-today"},
+      {"label":"More","href":"/patient/log?step=more-ways-to-log","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / Quick log: Today","href":"/patient/log?step=your-log-today"}
+    ]
+  },
+  "type-an-entry": {
+    "key": "S0509",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Type an entry",
+    "subtitle": "Describe what you want to record in your own words.",
+    "blocks": [
+      {"kind":"details","rows":[["Input","Text"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Log","href":"/patient/ask?step=review-your-entry"},
+      {"label":"Entry"}
+    ],
+    "more": [
+      {"label":"Log a meal","href":"/patient/log?step=log-a-meal","alternate":true},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "lunch-saved-2": {
+    "key": "S0511",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Lunch saved",
+    "subtitle": "The meal is now in today’s log.",
+    "blocks": [
+      {"kind":"details","rows":[["Energy","520 kcal"],["Protein","24 g"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/patient/log?step=your-log-today"},
+      {"label":"Lunch 520 kcal","href":"/patient/today?step=lunch-on-24-november"},
+      {"label":"Protein 24 g"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=your-log-today"},
+      {"label":"Lunch saved","href":"/patient/log?step=lunch-saved","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "photograph-a-meal": {
+    "key": "S0517",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Photograph a meal",
+    "subtitle": "Point the camera at your meal and review the estimate.",
+    "blocks": [
+      {"kind":"details","rows":[["Capture","Photo or barcode"]]}
+    ],
+    "actions": [
+      {"label":"Take photo","href":"/patient/log?step=review-the-meal-estimate"},
+      {"label":"Scan barcode","href":"/patient/log?step=scan-a-barcode"},
+      {"label":"Back to More ways to log","href":"/patient/log?step=choose-how-to-log"}
+    ],
+    "more": [
+      {"label":"Log a meal","href":"/patient/log?step=log-a-meal","alternate":true},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "medicines-today": {
+    "key": "S0519",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Medicines today",
+    "subtitle": "Check the item and its recorded status.",
+    "blocks": [
+      {"kind":"details","rows":[["Vitamin D","Taken"],["Metformin","8:00 pm"],["Predict +","Taken"]]}
+    ],
+    "actions": [
+      {"label":"Add medicine"},
+      {"label":"Vitamin D Taken"},
+      {"label":"Metformin 8:00 pm"},
+      {"label":"Predict + Taken"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Record a dose","href":"/patient/log?step=record-a-dose","alternate":true},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"}
+    ]
+  },
+  "hold-to-talk": {
+    "key": "S0520",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Hold to talk",
+    "subtitle": "Press and hold before speaking.",
+    "blocks": [
+      {"kind":"details","rows":[["Quick log","Voice entry"]]}
+    ],
+    "actions": [
+      {"label":"Got it","href":"/patient/ask?step=lunch-in-quick-log"},
+      {"label":"Back to Quick log: Today","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Press and peek","href":"/patient/log?step=today","alternate":true},
+      {"label":"Back to Quick log / Quick log: Today","href":"/patient/log?step=your-log-today"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "which-tea-did-you-have": {
+    "key": "S0522",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Which tea did you have?",
+    "subtitle": "Choose the entry that matches your drink.",
+    "blocks": [
+      {"kind":"details","rows":[["With milk","Small cup"],["Without milk","Small cup"]]}
+    ],
+    "actions": [
+      {"label":"Tea with milk Small cup.","href":"/patient/consent?step=confirm-the-entry","alternate":true},
+      {"label":"Pick one"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/ask?step=lunch-in-quick-log"},
+      {"label":"Tea without milk Small cup.","href":"/patient/consent?step=confirm-the-entry-2","alternate":true},
+      {"label":"Log a meal","href":"/patient/log?step=log-a-meal","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / Chat","href":"/patient/ask?step=lunch-in-quick-log"}
+    ]
+  },
+  "review-the-meal-estimate": {
+    "key": "S0526",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Review the meal estimate",
+    "subtitle": "Check the portions before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Dal","1 bowl · 180 kcal"],["Roti","2 · 240 kcal"],["Curd","1 cup · 100 kcal"]]}
+    ],
+    "actions": [
+      {"label":"Save meal","href":"/patient/log?step=lunch-saved-2"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"Log a meal","href":"/patient/log?step=log-a-meal","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / Camera","href":"/patient/log?step=photograph-a-meal"}
+    ]
+  },
+  "scan-a-barcode": {
+    "key": "S0527",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Scan a barcode",
+    "subtitle": "Hold the camera steady over the label.",
+    "blocks": [
+      {"kind":"details","rows":[["Capture","Barcode"]]}
+    ],
+    "actions": [
+      {"label":"Cancel","href":"/patient/log?step=photograph-a-meal"}
+    ],
+    "more": [
+      {"label":"Item recognised","href":"/patient/log?step=review-the-meal-estimate","alternate":true},
+      {"label":"Log a meal","href":"/patient/log?step=log-a-meal","alternate":true},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"}
+    ]
+  },
+  "open-quick-log": {
+    "key": "S0537",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Open Quick log",
+    "subtitle": "Tap the plus to start an entry.",
+    "blocks": [
+      {"kind":"details","rows":[["Shortcut","One tap"]]}
+    ],
+    "actions": [
+      {"label":"Got it","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Back to Quick log: Today","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Quick log on Today","href":"/patient/log","alternate":true},
+      {"label":"Back to Quick log / Quick log: Today","href":"/patient/log?step=your-log-today"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "how-do-you-feel": {
+    "key": "S0538",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "How do you feel?",
+    "subtitle": "Choose the mood that fits right now.",
+    "blocks": [
+      {"kind":"details","rows":[["Entry","Mood"]]}
+    ],
+    "actions": [
+      {"label":"Save","href":"/patient/log?step=mood-saved"},
+      {"label":"Great Energised and calm."},
+      {"label":"Okay Fine, nothing special."},
+      {"label":"Low Tired or flat."}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Log your mood","href":"/patient/log?step=how-was-your-mood","alternate":true},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"}
+    ]
+  },
+  "log-a-workout": {
+    "key": "S0539",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log a workout",
+    "subtitle": "Describe your workout before saving.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Activity","Type and duration"],["Effort","Choose level"]]}
+    ],
+    "actions": [
+      {"label":"Save workout","href":"/patient/log?step=workout-saved"},
+      {"label":"Type"},
+      {"label":"Length"},
+      {"label":"Effort"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Record exercise","href":"/patient/log?step=log-exercise","alternate":true},
+      {"label":"Body"},
+      {"label":"Reports"},
+      {"label":"Plans"},
+      {"label":"Family"},
+      {"label":"Today"},
+      {"label":"Care"},
+      {"label":"You"},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"}
+    ]
+  },
+  "log-a-drink-2": {
+    "key": "S0540",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log a drink",
+    "subtitle": "Choose a drink and the amount.",
+    "blocks": [
+      {"kind":"details","rows":[["Drink","Water, tea or coffee"],["Amount","Enter quantity"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Add","href":"/patient/today?step=todays-log"},
+      {"label":"Drink"},
+      {"label":"Amount"}
+    ],
+    "more": [
+      {"label":"Log a drink","href":"/patient/log?step=log-a-drink","alternate":true},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "log-a-reading": {
+    "key": "S0541",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log a reading",
+    "subtitle": "Choose the type of reading to add.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Blood pressure, pulse or temperature"]]}
+    ],
+    "actions": [
+      {"label":"Save","href":"/patient/devices?step=blood-pressure"},
+      {"label":"Blood pressure"},
+      {"label":"Pulse"},
+      {"label":"Temperature"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Add a reading","href":"/patient/log?step=add-a-reading","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"}
+    ]
+  },
+  "any-symptoms": {
+    "key": "S0542",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Any symptoms?",
+    "subtitle": "Select the symptoms that apply.",
+    "blocks": [
+      {"kind":"details","rows":[["Options","Headache, nausea, tiredness or cramps"]]}
+    ],
+    "actions": [
+      {"label":"Save","href":"/patient/today?step=todays-log"},
+      {"label":"Headache"},
+      {"label":"Nausea"},
+      {"label":"Tiredness"},
+      {"label":"Cramps"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=choose-how-to-log"},
+      {"label":"Urgent response shown","href":"/patient/log?step=urgent-support-2","alternate":true},
+      {"label":"Record symptoms","href":"/patient/log?step=record-symptoms","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / More","href":"/patient/log?step=choose-how-to-log"}
+    ]
+  },
+  "quick-actions": {
+    "key": "S0543",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Quick actions",
+    "subtitle": "Open a shortcut for your next entry.",
+    "blocks": [
+      {"kind":"details","rows":[["Water","One tap"],["Meal","Camera"],["Mood","One tap"]]}
+    ],
+    "actions": [
+      {"label":"Log water 1 tap","href":"/patient/log?step=log-a-drink-2"},
+      {"label":"Log meal Camera","href":"/patient/log?step=photograph-a-meal"},
+      {"label":"Log mood 1 tap","href":"/patient/log?step=how-do-you-feel"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/log?step=your-log-today"},
+      {"label":"Choose what to log","href":"/patient/log?step=quick-log","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"},
+      {"label":"Back to Quick log / Quick log: Today","href":"/patient/log?step=your-log-today"}
+    ]
+  },
+  "log-from-your-lock-screen": {
+    "key": "S0544",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log from your lock screen",
+    "subtitle": "Choose whether to add the Quick log widget.",
+    "blocks": [
+      {"kind":"details","rows":[["Shortcut","Lock screen widget"]]}
+    ],
+    "actions": [
+      {"label":"Add widget","href":"/patient/log?step=quick-actions"},
+      {"label":"Back to Quick log: Today","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Choose what to log","href":"/patient/log?step=quick-log","alternate":true},
+      {"label":"Back to Quick log / Quick log: Today","href":"/patient/log?step=your-log-today"},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "log-your-first-meal": {
+    "key": "S0546",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log your first meal",
+    "subtitle": "Try describing what you ate.",
+    "blocks": [
+      {"kind":"details","rows":[["Entry","Meal"],["Input","Voice"]]}
+    ],
+    "actions": [
+      {"label":"Start","href":"/patient/ask?step=lunch-in-quick-log"},
+      {"label":"Later","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Log a meal","href":"/patient/log?step=log-a-meal","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "log-your-lunch": {
+    "key": "S0547",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Log your lunch?",
+    "subtitle": "Open Quick log to add the meal.",
+    "blocks": [
+      {"kind":"details","rows":[["Reminder","Lunch"]]}
+    ],
+    "actions": [
+      {"label":"Open","href":"/patient/log?step=log-a-meal"},
+      {"label":"Dismiss","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "dose-reminder": {
+    "key": "S0548",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Dose reminder",
+    "subtitle": "Open your medicine record to review this reminder.",
+    "blocks": [
+      {"kind":"details","rows":[["Item","Vitamin D"],["Time","8:00 pm"]]}
+    ],
+    "actions": [
+      {"label":"Open","href":"/patient/log?step=medicines-today"},
+      {"label":"Dismiss","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Record a dose","href":"/patient/log?step=record-a-dose","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "review-a-possible-workout": {
+    "key": "S0549",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Review a possible workout",
+    "subtitle": "Check the details before adding this walk.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Activity","Walk"],["Duration","30 min"]]}
+    ],
+    "actions": [
+      {"label":"Open","href":"/patient/log?step=log-a-workout"},
+      {"label":"Dismiss","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Record exercise","href":"/patient/log?step=log-exercise","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "saved-offline": {
+    "key": "S0551",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Saved offline",
+    "subtitle": "Your entry can sync when your connection returns.",
+    "blocks": [
+      {"kind":"details","rows":[["Sync","Pending"]]}
+    ],
+    "actions": [
+      {"label":"Open","href":"/patient/log?step=lunch-saved-offline"},
+      {"label":"Dismiss","href":"/patient/log?step=your-log-today"}
+    ],
+    "more": [
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "urgent-support-2": {
+    "key": "S0557",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Urgent support",
+    "subtitle": "This example shows an emergency contact option.",
+    "blocks": [
+      {"kind":"details","rows":[["Emergency services","Call option"],["Prototype","Calls are disabled"]]}
+    ],
+    "actions": [
+      {"label":"Call emergency"},
+      {"label":"Not urgent","href":"/patient/log?step=any-symptoms"}
+    ],
+    "more": [
+      {"label":"Urgent support","href":"/patient/log?step=urgent-support","alternate":true},
+      {"label":"Body","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Reports","href":"/patient/twin?step=lab-reports"},
+      {"label":"Plans","href":"/patient/plans?step=active-plans"},
+      {"label":"Family","href":"/patient/family?step=family-2"},
+      {"label":"Today","href":"/patient/today?step=today-4"},
+      {"label":"Care","href":"/patient/account?step=care-team"},
+      {"label":"You","href":"/patient/account?step=you-2"}
+    ]
+  },
+  "health-trends": {
+    "key": "S0586",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "QUICK LOG",
+    "title": "Health trends",
+    "subtitle": "Compare your latest readings with the last two weeks.",
+    "blocks": [
+      {"kind":"choices","text":"Choose a day","items":[{"label":"Su","href":"/patient/today?step=browse-daily-history"},{"label":"Mo","href":"/patient/today?step=browse-daily-history"},{"label":"Tu","href":"/patient/today?step=browse-daily-history"},{"label":"We","href":"/patient/today?step=browse-daily-history"},{"label":"Th","href":"/patient/today?step=browse-daily-history"},{"label":"Fr","href":"/patient/today?step=browse-daily-history"},{"label":"Sa","href":"/patient/today?step=browse-daily-history"}]},
+      {"kind":"details","rows":[["Sleep last night","7 h 40 m"],["Comparison","14 days"]]}
+    ],
+    "actions": [
+      {"label":"Log your food","href":"/patient/log?step=log-a-meal"},
+      {"label":"Muscle Age 34","href":"/patient/today?step=muscle-age"},
+      {"label":"Twin Age 56","href":"/patient/twin?step=biological-age"},
+      {"label":"Chat","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Voice","href":"/patient/ask?step=listening-3"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/patient/today?step=explore-predict"},
+      {"label":"Today","href":"/patient/today?step=today-3"},
+      {"label":"Twin","href":"/patient/twin?step=your-body-systems-3"},
+      {"label":"Ask PREDICT","href":"/patient/ask?step=ask-predict-2"},
+      {"label":"Choose what to log","href":"/patient/log?step=quick-log","alternate":true}
+    ]
+  }
+}

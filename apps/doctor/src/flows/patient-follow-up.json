@@ -1,0 +1,432 @@
+{
+  "index": {
+    "key": "H01",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Sort 5 cards by shape",
+    "subtitle": "Follow the fictional character. No physical activity is needed.",
+    "blocks": [
+      {"kind":"shapes","text":"●   ◆   ■"},
+      {"kind":"details","rows":[["Morning","5 cards · Version 1"],["Kit","2 demo bands"]]}
+    ],
+    "actions": [
+      {"label":"No symptoms in this demo","href":"/patient/follow-up?step=sort-the-first-card","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=sort-the-first-card"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice remains on hold. Review the stop first."}]]]}]},
+      {"label":"Kit setup","href":"/patient/follow-up?step=check-your-kit","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=check-your-kit"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Report a symptom and stop","href":"/patient/follow-up?step=visit-paused","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up?step=visit-paused"}]},
+      {"label":"Review kit status","href":"/patient/follow-up?step=check-your-kit","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=check-your-kit"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/review?step=kit-handover"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"My exercise programme","href":"/patient/plans?step=exercise-programme"},
+      {"label":"Exercise plan","href":"/patient/plan?step=your-exercise-plan"},
+      {"label":"Progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Review access","href":"/patient/follow-up?step=review-sharing"}
+    ]
+  },
+  "check-your-kit": {
+    "key": "H02",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Check your kit",
+    "subtitle": "Check both demo bands before trying a count.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Band A","Demo check passed"],["Band B","Demo check passed"]]}
+    ],
+    "actions": [
+      {"label":"Try one demo count","href":"/patient/follow-up?step=demo-count-ready","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=demo-count-ready"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "more": [
+      {"label":"Simulate a failed check","href":"/patient/follow-up?step=check-the-connection","alternate":true},
+      {"label":"Back","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Band lost contact","href":"/patient/practice?step=check-your-kit-again","alternate":true}
+    ]
+  },
+  "sort-the-first-card": {
+    "key": "H03",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Sort the first card",
+    "subtitle": "Choose the pile for the fictional character’s card.",
+    "blocks": [
+      {"kind":"shapes","text":"●   ◆   ■"},
+      {"kind":"details","rows":[["Circle","1 of 5 cards"]]}
+    ],
+    "actions": [
+      {"label":"Sort into circle pile","href":"/patient/follow-up?step=one-card-sorted","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=one-card-sorted"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice remains on hold. Review the stop first."}]]]}]},
+      {"label":"Report a symptom","href":"/patient/follow-up?step=visit-paused","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up?step=visit-paused"}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Band lost contact","href":"/patient/practice?step=check-your-kit-again","alternate":true}
+    ]
+  },
+  "one-card-sorted": {
+    "key": "H04",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "One card sorted",
+    "subtitle": "Continue or save a partial entry for today.",
+    "blocks": [
+      {"kind":"shapes","text":"●   ◆   ■"},
+      {"kind":"details","rows":[["Done","1 of 5 cards"],["Plan","Version 1"]]}
+    ],
+    "actions": [
+      {"label":"Continue to next card","href":"/patient/follow-up?step=sort-the-next-card","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=sort-the-next-card"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice remains on hold. Review the stop first."}]]]}]},
+      {"label":"End for today","href":"/patient/follow-up?step=how-did-it-feel"},
+      {"label":"Report a symptom","href":"/patient/follow-up?step=visit-paused","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up?step=visit-paused"}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=sort-the-first-card","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=sort-the-first-card"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Band lost contact","href":"/patient/practice?step=check-your-kit-again","alternate":true}
+    ]
+  },
+  "how-did-it-feel": {
+    "key": "H05",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "How did it feel?",
+    "subtitle": "Review the partial entry before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Completed","1 of 5 cards"],["Response","Too hard"],["Plan","Version 1"]]}
+    ],
+    "actions": [
+      {"label":"Save this entry","href":"/patient/follow-up?step=todays-entry-is-saved"}
+    ],
+    "more": [
+      {"label":"Simulate save failure","href":"/patient/follow-up?step=entry-not-saved","alternate":true},
+      {"label":"Back","href":"/patient/follow-up?step=one-card-sorted","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=one-card-sorted"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"No connection","href":"/patient/practice?step=your-entry-is-waiting","alternate":true},
+      {"label":"Entry found","href":"/patient/practice?step=an-entry-already-exists","alternate":true}
+    ]
+  },
+  "log-a-previous-day": {
+    "key": "H06",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Log a previous day",
+    "subtitle": "This manual entry is separate from today’s guided session.",
+    "blocks": [
+      {"kind":"details","rows":[["Yesterday","2 cards · Manual entry"],["Response","About right"]]}
+    ],
+    "actions": [
+      {"label":"Log this session","href":"/patient/follow-up?step=your-progress"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=todays-entry-is-saved"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Day already logged","href":"/patient/practice?step=an-entry-already-exists","alternate":true}
+    ]
+  },
+  "your-progress": {
+    "key": "H07",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Your progress",
+    "subtitle": "Past seven days · Two partial entries",
+    "blocks": [
+      {"kind":"week","text":"Week of 14 December"},
+      {"kind":"details","rows":[["Today","1 card · Too hard"],["Yesterday","2 cards · About right"],["Plan","Version 1"]]}
+    ],
+    "actions": [
+      {"label":"Weekly check-in","href":"/patient/follow-up?step=weekly-check-in"},
+      {"label":"Calendar preview","href":"/patient/follow-up?step=calendar-preview"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=log-a-previous-day"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Current plan","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"View history","href":"/patient/progress"}
+    ]
+  },
+  "weekly-check-in": {
+    "key": "H08",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Weekly check-in",
+    "subtitle": "Review your update. Sending a request will not change your current plan.",
+    "blocks": [
+      {"kind":"details","rows":[["This week","Difficult"],["Request","Fewer steps"],["Follow-up","Request a retest"]]}
+    ],
+    "actions": [
+      {"label":"Send demo request","href":"/follow-up"}
+    ],
+    "notes": [
+      "Next view · Doctor app"
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=your-progress"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review sent request","href":"/patient/practice?step=your-request-is-with-the-clinic"}
+    ]
+  },
+  "sharing-is-off": {
+    "key": "H10",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Sharing is off",
+    "subtitle": "The doctor can no longer open this shared visit. Its report and plan are hidden in the walkthrough.",
+    "blocks": [
+      {"kind":"details","rows":[["New visit","A new sharing decision is required."]]}
+    ],
+    "actions": [
+      {"label":"Start a new visit","href":"/patient/sharing"},
+      {"label":"Open Predict X","href":"/predict-x"}
+    ],
+    "more": [
+      {"label":"Back","href":"/journeys"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Check closed workspace","href":"/appointments?step=visit-access-closed"},
+      {"label":"Return to Care","href":"/patient/account"}
+    ]
+  },
+  "visit-paused": {
+    "key": "H11",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Visit paused",
+    "subtitle": "The session stopped. The doctor needs to review this stop before a new check-in.",
+    "blocks": [
+      {"kind":"details","rows":[["Home practice","Paused"],["Messages","The demo sends no messages."]]}
+    ],
+    "actions": [
+      {"label":"Open doctor review","href":"/follow-up?step=review-the-stop","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/follow-up?step=review-the-stop"}]}
+    ],
+    "notes": [
+      "Next view · Doctor app"
+    ],
+    "more": [
+      {"label":"Back","href":"/journeys","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/journeys"}]},
+      {"label":"All journeys","href":"/journeys","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/journeys"}]}
+    ]
+  },
+  "demo-count-ready": {
+    "key": "H12",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Demo count ready",
+    "subtitle": "This check stays separate from your practice log.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["1","Simulated count"]]}
+    ],
+    "actions": [
+      {"label":"Go to today’s plan","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=check-your-kit","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=check-your-kit"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "check-the-connection": {
+    "key": "H13",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Check the connection",
+    "subtitle": "Check both bands before trying another demonstration count.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Kit check","Incomplete"],["New count","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"Retry setup","href":"/patient/follow-up?step=check-your-kit","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=check-your-kit"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Return to plan","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=check-your-kit","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=check-your-kit"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "sort-the-next-card": {
+    "key": "H14",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Sort the next card",
+    "subtitle": "End this example early to review a partial entry.",
+    "blocks": [
+      {"kind":"shapes","text":"●   ◆   ■"},
+      {"kind":"details","rows":[["Square","2 of 5 cards"]]}
+    ],
+    "actions": [
+      {"label":"End for today","href":"/patient/follow-up?step=how-did-it-feel"},
+      {"label":"Report a symptom","href":"/patient/follow-up?step=visit-paused","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up?step=visit-paused"}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=one-card-sorted","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=one-card-sorted"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "todays-entry-is-saved": {
+    "key": "H15",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Today’s entry is saved",
+    "subtitle": "Your plan is unchanged. You can log a previous day or ask for a change.",
+    "blocks": [
+      {"kind":"details","rows":[["1 of 5","Cards sorted · Too hard"]]}
+    ],
+    "actions": [
+      {"label":"Review my progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Log a previous day","href":"/patient/follow-up?step=log-a-previous-day"},
+      {"label":"Request a change","href":"/patient/follow-up?step=weekly-check-in"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=how-did-it-feel"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "entry-not-saved": {
+    "key": "H16",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Entry not saved",
+    "subtitle": "The example entry is still here. Retry to save it once.",
+    "blocks": [
+      {"kind":"notice","text":"Entry not saved","note":"The example entry is still here. Retry to save it once."}
+    ],
+    "actions": [
+      {"label":"Retry save","href":"/patient/follow-up?step=todays-entry-is-saved"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=how-did-it-feel"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Still offline","href":"/patient/practice?step=your-entry-is-waiting","alternate":true}
+    ]
+  },
+  "calendar-preview": {
+    "key": "H17",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Calendar preview",
+    "subtitle": "Choose a day for one all-day event. The exported file contains no exercise, patient or clinic details.",
+    "blocks": [
+      {"kind":"details","rows":[["Practice reminder (demo)","All day · Import manually"]]}
+    ],
+    "actions": [
+      {"label":"Return to progress","href":"/patient/follow-up?step=your-progress"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=your-progress"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "your-doctor-replied": {
+    "key": "H18",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Your doctor replied",
+    "subtitle": "“We can review the plan together.”",
+    "blocks": [
+      {"kind":"details","rows":[["Retest offered","Choose whether to request a visit."]]}
+    ],
+    "actions": [
+      {"label":"Accept retest offer","href":"/patient/follow-up?step=retest-requested"},
+      {"label":"Return to progress","href":"/patient/follow-up?step=your-progress"}
+    ],
+    "more": [
+      {"label":"Back","href":"/follow-up"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "sort-3-cards-by-shape": {
+    "key": "H20",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Sort 3 cards by shape",
+    "subtitle": "Your earlier entries stay with version 1.",
+    "blocks": [
+      {"kind":"shapes","text":"●   ◆   ■"},
+      {"kind":"details","rows":[["Today","3 cards"],["Plan","Version 2 · Approved"]]}
+    ],
+    "actions": [
+      {"label":"Progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Review sharing","href":"/patient/follow-up?step=review-sharing"}
+    ],
+    "more": [
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Back","href":"/follow-up?step=review-the-revised-plan"},
+      {"label":"Earlier entry waiting to sync","href":"/patient/practice?step=your-plan-has-changed","alternate":true}
+    ]
+  },
+  "retest-requested": {
+    "key": "H22",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Retest requested",
+    "subtitle": "The request is recorded. No time has been booked.",
+    "blocks": [
+      {"kind":"notice","text":"Retest requested","note":"The request is recorded. No time has been booked."}
+    ],
+    "actions": [
+      {"label":"Back to progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Open plan review","href":"/follow-up?step=review-the-revised-plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=your-doctor-replied"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "review-sharing": {
+    "key": "H23",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Review sharing",
+    "subtitle": "The doctor can currently open this visit. You can withdraw access here.",
+    "blocks": [
+      {"kind":"details","rows":[["Visit access","On"],["Includes","Shared visit and practice updates"]]}
+    ],
+    "actions": [
+      {"label":"Review before stopping","href":"/patient/privacy"},
+      {"label":"Stop sharing","href":"/patient/follow-up?step=sharing-is-off"},
+      {"label":"Keep sharing","href":"/patient/follow-up?step=sort-3-cards-by-shape","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=sort-3-cards-by-shape"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/patient/follow-up?step=sort-3-cards-by-shape","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=sort-3-cards-by-shape"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "check-in-again": {
+    "key": "H24",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PRACTICE & FOLLOW-UP",
+    "title": "Check in again",
+    "subtitle": "Give a fresh response before returning to home practice.",
+    "blocks": [
+      {"kind":"details","rows":[["Doctor review","Complete"],["Home practice","Waiting for a new check-in"]]}
+    ],
+    "actions": [
+      {"label":"No symptoms in this demo","href":"/patient/follow-up","effects":[{"set":"hold","value":false},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up"}]},
+      {"label":"Report another warning","href":"/patient/follow-up?step=visit-paused","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up?step=visit-paused"}]}
+    ],
+    "more": [
+      {"label":"Back","href":"/follow-up?step=review-the-stop"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "messaging-is-unavailable": {
+    "key": "S0371",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Messaging is unavailable",
+    "subtitle": "This patient has not agreed to messages with Mehta Health.",
+    "blocks": [
+      {"kind":"details","rows":[["Messaging permission","Off"],["Conversation","No messages"]]}
+    ],
+    "actions": [
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"},
+      {"label":"More for Rohan K.","href":"/patients/overview?step=patient-options"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Messages"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"}
+    ]
+  },
+  "index": {
+    "key": "S0384",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient messages",
+    "subtitle": "This example requires patient permission. If permission is off, messages remain unavailable.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Messaging","Permission required"]]}
+    ],
+    "actions": [
+      {"label":"More for Rohan K.","href":"/patients/overview?step=patient-options"},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Messages"},
+      {"label":"Ask PREDICT"},
+      {"label":"Add"},
+      {"label":"Message"},
+      {"label":"Send"},
+      {"label":"Back","href":"/patients/overview"},
+      {"label":"Message not sent","href":"/patients/messages?step=message-not-sent","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages?step=message-not-sent"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}],"alternate":true},
+      {"label":"Messages not agreed","href":"/patients/messages?step=messaging-is-unavailable","alternate":true}
+    ]
+  },
+  "message-not-sent": {
+    "key": "S0385",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Message not sent",
+    "subtitle": "Review your unsent reply and retry when connected.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Connection","Offline"]]}
+    ],
+    "actions": [
+      {"label":"Send","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"More for Rohan K.","href":"/patients/overview?step=patient-options"},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Data","href":"/patients/data"}
+    ],
+    "more": [
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Let us talk about this on Thu, 3 Dec."},
+      {"label":"Ask PREDICT"},
+      {"label":"Add"},
+      {"label":"Message"},
+      {"label":"Back","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  }
+}

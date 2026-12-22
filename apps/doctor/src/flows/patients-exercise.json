@@ -1,0 +1,140 @@
+{
+  "index": {
+    "key": "S0406",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Exercise programme",
+    "subtitle": "Review the assigned movements and what is complete this week.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Squat","3 × 8 · Done"],["Row","3 × 10 · Done"],["Plank","3 × 40 s · Open"]]}
+    ],
+    "actions": [
+      {"label":"Assign exercise","href":"/patients/exercise?step=choose-an-exercise"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Squat 3 x 8. Done Stop"},
+      {"label":"Row 3 x 10. Done Stop"},
+      {"label":"Plank 3 x 40 s. Not ticked Stop"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/plan"},
+      {"label":"Exercises","href":"/patients/dashboard?step=assigned-exercises","alternate":true}
+    ]
+  },
+  "choose-an-exercise": {
+    "key": "S0407",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Choose an exercise",
+    "subtitle": "Select a signed exercise or a previous programme.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Library","Signed exercises only"],["Previous programme","Squat, row and plank"]]}
+    ],
+    "actions": [
+      {"label":"Squat Sets and reps Add","href":"/patients/exercise?step=set-up-the-squat"},
+      {"label":"Repeat last programme Squat, Row, Plank","href":"/patients/exercise?step=exercise-draft"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Search the library"},
+      {"label":"Clinic sets Saved by Mehta Health"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Row Sets and reps Add"},
+      {"label":"Plank Sets and hold Add"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/exercise","effects":[{"branches":[[{"ref":"show_exercise"},[{"go":"/patients/exercise"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  },
+  "set-up-the-squat": {
+    "key": "S0408",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Set up the squat",
+    "subtitle": "Review the schedule and instructions before adding the exercise.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Exercise","Squat"],["Plan","Sets, reps and days"],["Instructions","Optional"]]}
+    ],
+    "actions": [
+      {"label":"Add to draft","href":"/patients/exercise?step=exercise-draft"},
+      {"label":"Remove Squat","href":"/patients/exercise?step=choose-an-exercise"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Sets"},
+      {"label":"Reps"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Time"},
+      {"label":"Mon"},
+      {"label":"Tue"},
+      {"label":"Wed"},
+      {"label":"Thu"},
+      {"label":"Fri"},
+      {"label":"Sat"},
+      {"label":"Sun"},
+      {"label":"Instructions for the patient (optional)"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/exercise?step=choose-an-exercise"}
+    ]
+  },
+  "exercise-draft": {
+    "key": "S0409",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Exercise draft",
+    "subtitle": "Review the schedule before issuing it to Rohan.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Squat","3 × 10"],["Days","Mon, Wed and Fri"],["Patient access","After issue"]]}
+    ],
+    "actions": [
+      {"label":"Issue to patient","href":"/patients/exercise?step=programme-issued"},
+      {"label":"Squat 3 x 10, Mon, Wed, Fri Edit","href":"/patients/exercise?step=set-up-the-squat"},
+      {"label":"Add another","href":"/patients/exercise?step=choose-an-exercise"},
+      {"label":"Save draft","href":"/patients/exercise","effects":[{"branches":[[{"ref":"show_exercise"},[{"go":"/patients/exercise"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Note for the patient (optional)"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/exercise","effects":[{"branches":[[{"ref":"show_exercise"},[{"go":"/patients/exercise"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  },
+  "programme-issued": {
+    "key": "S0410",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Programme issued",
+    "subtitle": "The patient can now see the exercise programme with your name.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Patient","Rohan K."],["Status","Issued"]]}
+    ],
+    "actions": [
+      {"label":"Assign exercise","href":"/patients/exercise?step=choose-an-exercise"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Squat 3 x 8. Done Stop","effects":[{"branches":[[{"ref":"show_exercise"},[{"set":"Selection","value":"Squat 3 x 8. Done Stop"},{"set":"Result","value":"Review the stop or withdrawal in this view. Nothing is sent or changed."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Row 3 x 10. Done Stop","effects":[{"branches":[[{"ref":"show_exercise"},[{"set":"Selection","value":"Row 3 x 10. Done Stop"},{"set":"Result","value":"Review the stop or withdrawal in this view. Nothing is sent or changed."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Plank 3 x 40 s. Not ticked Stop","effects":[{"branches":[[{"ref":"show_exercise"},[{"set":"Selection","value":"Plank 3 x 40 s. Not ticked Stop"},{"set":"Result","value":"Review the stop or withdrawal in this view. Nothing is sent or changed."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/plan"}
+    ]
+  }
+}

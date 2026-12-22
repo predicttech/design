@@ -1,0 +1,563 @@
+{
+  "index": {
+    "key": "P024",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Log a past session",
+    "subtitle": "Record what you did without starting a live session.",
+    "blocks": [
+      {"kind":"details","rows":[["16 December","Session A"],["Quad set","2 sets"],["Heel slide","2 sets"]]}
+    ],
+    "actions": [
+      {"label":"Log this session","href":"/patient/practice?step=what-did-you-do"},
+      {"label":"I didn’t do it","href":"/patient/practice?step=skip-a-session"},
+      {"label":"Today","href":"/patient/plan"},
+      {"label":"Already logged","href":"/patient/plan?step=session-unavailable"}
+    ],
+    "more": [
+      {"label":"15 Dec"},
+      {"label":"16 Dec"},
+      {"label":"17 Dec"},
+      {"label":"Completed"},
+      {"label":"Skipped"},
+      {"label":"Note for your doctor"}
+    ]
+  },
+  "what-did-you-do": {
+    "key": "P025",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "What did you do?",
+    "subtitle": "Wednesday 16 December · Past session",
+    "blocks": [
+      {"kind":"details","rows":[["Quad set","Completed"],["Effort","About right"],["Pain score","2 of 10"],["Heel slide","Not done"]]}
+    ],
+    "actions": [
+      {"label":"Log this session","href":"/patient/plan"},
+      {"label":"I didn’t do any of it","href":"/patient/practice?step=skip-a-session"}
+    ],
+    "more": [
+      {"label":"I did it"},
+      {"label":"Not done"},
+      {"label":"Too easy"},
+      {"label":"About right"},
+      {"label":"Too hard"},
+      {"label":"Pain · 0"},
+      {"label":"Pain · 1"},
+      {"label":"Pain · 2"},
+      {"label":"Pain · 3"},
+      {"label":"Pain · 4"},
+      {"label":"Pain · 5"},
+      {"label":"Pain · 6"},
+      {"label":"Pain · 7"},
+      {"label":"Pain · 8"},
+      {"label":"Pain · 9"},
+      {"label":"Pain · 10"},
+      {"label":"Back","href":"/patient/practice"},
+      {"label":"Save failed","href":"/patient/practice?step=log-not-saved","alternate":true},
+      {"label":"15 Dec"},
+      {"label":"16 Dec"},
+      {"label":"17 Dec"},
+      {"label":"Completed"},
+      {"label":"Skipped"},
+      {"label":"Note for your doctor"}
+    ]
+  },
+  "skip-a-session": {
+    "key": "P026",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Skip a session",
+    "subtitle": "Choose the reason that fits best.",
+    "blocks": [
+      {"kind":"details","rows":[["Reason","No time today"],["Anything else?","Optional"]]}
+    ],
+    "actions": [
+      {"label":"Skip today","href":"/patient/plan"},
+      {"label":"Log it as skipped","href":"/patient/plan"},
+      {"label":"Back · today","href":"/patient/plan?step=todays-session","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/plan?step=todays-session"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Back · past day","href":"/patient/practice"}
+    ],
+    "more": [
+      {"label":"No time today"},
+      {"label":"I’m in pain"},
+      {"label":"I feel unwell"},
+      {"label":"I’m away"},
+      {"label":"Something else"},
+      {"label":"Anything else?"}
+    ]
+  },
+  "quad-set": {
+    "key": "P027",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Quad set",
+    "subtitle": "Exercise 1 of 2 · Set 1 of 2",
+    "blocks": [
+      {"kind":"image","text":"knees"},
+      {"kind":"details","rows":[["Standard session","10 repetitions"],["Hold","10 seconds"],["Rest","30 seconds"]]}
+    ],
+    "actions": [
+      {"label":"Next","href":"/patient/practice?step=time-to-rest","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=time-to-rest"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Skip this one","href":"/patient/practice?step=skip-this-exercise"},
+      {"label":"Something wrong?","href":"/patient/practice?step=something-wrong"},
+      {"label":"End for today","href":"/patient/practice?step=finish-your-session"},
+      {"label":"Timed task","href":"/patient/practice?step=get-ready","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=get-ready"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "more": [
+      {"label":"Last set","href":"/patient/practice?step=how-did-that-feel"},
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Watch how"},
+      {"label":"Written steps"},
+      {"label":"Connection interrupted","href":"/patient/practice?step=check-your-kit-again","alternate":true}
+    ]
+  },
+  "get-ready": {
+    "key": "P028",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Get ready",
+    "subtitle": "Quad set · Set 1 of 2",
+    "blocks": [
+      {"kind":"timer","text":"Get ready","note":"Demo timer"},
+      {"kind":"details","rows":[["Get ready","5 s"],["Exercise","1 of 2"],["Next up","Quad set · Set 2"]]}
+    ],
+    "actions": [
+      {"label":"Start now · continue timer","href":"/patient/practice?step=quad-set-2","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set-2"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Pause","href":"/patient/practice?step=session-paused"},
+      {"label":"Skip this one","href":"/patient/practice?step=skip-this-exercise"},
+      {"label":"Something wrong?","href":"/patient/practice?step=something-wrong"},
+      {"label":"End for today","href":"/patient/practice?step=finish-your-session"}
+    ],
+    "more": [
+      {"label":"Timer / Subtract 5 seconds"},
+      {"label":"Timer / Add 5 seconds"},
+      {"label":"Voice on"},
+      {"label":"Voice off"},
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Watch how"},
+      {"label":"Written steps"}
+    ]
+  },
+  "quad-set-2": {
+    "key": "P029",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Quad set",
+    "subtitle": "Exercise 1 of 2 · Timed hold",
+    "blocks": [
+      {"kind":"timer","text":"Hold","note":"Demo timer"},
+      {"kind":"details","rows":[["Hold","10 s"],["Set","1 of 2"],["Next up","Quad set · Set 2"]]}
+    ],
+    "actions": [
+      {"label":"Pause","href":"/patient/practice?step=session-paused"},
+      {"label":"Done early","href":"/patient/practice?step=time-to-rest","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=time-to-rest"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Skip this one","href":"/patient/practice?step=skip-this-exercise"},
+      {"label":"Something wrong?","href":"/patient/practice?step=something-wrong"},
+      {"label":"End for today","href":"/patient/practice?step=finish-your-session"}
+    ],
+    "more": [
+      {"label":"Timer / Subtract 5 seconds"},
+      {"label":"Timer / Add 5 seconds"},
+      {"label":"Voice on"},
+      {"label":"Voice off"},
+      {"label":"Set completes","href":"/patient/practice?step=how-did-that-feel"},
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Watch how"},
+      {"label":"Written steps"}
+    ]
+  },
+  "session-paused": {
+    "key": "P030",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Session paused",
+    "subtitle": "Your place is saved in this session.",
+    "blocks": [
+      {"kind":"timer","text":"Paused at","note":"Demo timer"},
+      {"kind":"details","rows":[["Paused at","00:07"],["Exercise","Quad set"],["Set","1 of 2"]]}
+    ],
+    "actions": [
+      {"label":"Resume · exercise","href":"/patient/practice?step=quad-set-2","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set-2"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Resume · rest","href":"/patient/practice?step=time-to-rest","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=time-to-rest"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Something wrong?","href":"/patient/practice?step=something-wrong"},
+      {"label":"End for today","href":"/patient/practice?step=finish-your-session"}
+    ],
+    "more": [
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Watch how"},
+      {"label":"Written steps"}
+    ]
+  },
+  "time-to-rest": {
+    "key": "P031",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Time to rest",
+    "subtitle": "Quad set · Between sets",
+    "blocks": [
+      {"kind":"timer","text":"Rest","note":"Demo timer"},
+      {"kind":"details","rows":[["Rest","30 s"],["Next up","Quad set · Set 2"],["Exercise","1 of 2"]]}
+    ],
+    "actions": [
+      {"label":"Pause","href":"/patient/practice?step=session-paused"},
+      {"label":"Skip rest","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Skip this one","href":"/patient/practice?step=skip-this-exercise"},
+      {"label":"Something wrong?","href":"/patient/practice?step=something-wrong"},
+      {"label":"End for today","href":"/patient/practice?step=finish-your-session"}
+    ],
+    "more": [
+      {"label":"Timer / Subtract 5 seconds"},
+      {"label":"Timer / Add 5 seconds"},
+      {"label":"Last set","href":"/patient/practice?step=how-did-that-feel"},
+      {"label":"On"},
+      {"label":"Off"},
+      {"label":"Watch how"},
+      {"label":"Written steps"}
+    ]
+  },
+  "skip-this-exercise": {
+    "key": "P032",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Skip this exercise?",
+    "subtitle": "Choose a reason for skipping the quad set.",
+    "blocks": [
+      {"kind":"details","rows":[["Reason","No time"],["Note","Optional"]]}
+    ],
+    "actions": [
+      {"label":"Choose reason · next exercise","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Last exercise","href":"/patient/practice?step=finish-your-session"}
+    ],
+    "more": [
+      {"label":"No time"},
+      {"label":"I don’t have the equipment"},
+      {"label":"It hurts"},
+      {"label":"I don’t like it"},
+      {"label":"I feel unwell"},
+      {"label":"Back","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"No equipment"},
+      {"label":"Note"}
+    ]
+  },
+  "how-did-that-feel": {
+    "key": "P033",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "How did that feel?",
+    "subtitle": "Quad set · After your last set",
+    "blocks": [
+      {"kind":"details","rows":[["Effort","About right"],["Pain score","2 of 10"],["Set 1","10 reps"],["Set 2","10 reps"]]}
+    ],
+    "actions": [
+      {"label":"Continue · next exercise","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Complete last exercise","href":"/patient/practice?step=finish-your-session"},
+      {"label":"Something wrong?","href":"/patient/practice?step=something-wrong"},
+      {"label":"Pain stop","href":"/patient/practice?step=stop-for-today"}
+    ],
+    "more": [
+      {"label":"Too easy"},
+      {"label":"About right"},
+      {"label":"Too hard"},
+      {"label":"Pain · 0"},
+      {"label":"Pain · 1"},
+      {"label":"Pain · 2"},
+      {"label":"Pain · 3"},
+      {"label":"Pain · 4"},
+      {"label":"Pain · 5"},
+      {"label":"Pain · 6"},
+      {"label":"Pain · 7"},
+      {"label":"Pain · 8"},
+      {"label":"Pain · 9"},
+      {"label":"Pain · 10"},
+      {"label":"−"},
+      {"label":"+"}
+    ]
+  },
+  "stop-for-today": {
+    "key": "P034",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Stop for today",
+    "subtitle": "You’ve reached the stop rule in your plan.",
+    "blocks": [
+      {"kind":"details","rows":[["Session stopping","Follow your care team’s instructions."],["Stop and call 112","If you get chest pain, feel faint or suddenly very short of breath, stop and call 112 now."]]}
+    ],
+    "actions": [
+      {"label":"Stop for today","href":"/patient/practice?step=finish-your-session"}
+    ],
+    "more": [
+      {"label":"Report a symptom","href":"/patient/practice?step=something-wrong"}
+    ]
+  },
+  "something-wrong": {
+    "key": "P035",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Something wrong?",
+    "subtitle": "Your session is paused.",
+    "blocks": [
+      {"kind":"details","rows":[["What happened?","Choose a symptom."],["Stop and call 112","If you get chest pain, feel faint or suddenly very short of breath, stop and call 112 now."]]}
+    ],
+    "actions": [
+      {"label":"Choose a symptom","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]}
+    ],
+    "more": [
+      {"label":"I fell"},
+      {"label":"I feel dizzy or light-headed"},
+      {"label":"My knee gave way"},
+      {"label":"My knee has swollen up"},
+      {"label":"Back","href":"/patient/practice?step=quad-set","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/practice?step=quad-set"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Report / Chest pain or tightness","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / I feel faint or I fainted","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / Suddenly very short of breath","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / Sudden weakness on one side, a drooping face or slurred speech","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / New pain or swelling in my calf","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / My wound is hot, red or leaking, or I have a fever","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / My knee is stuck and will not straighten","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / I feel dizzy or light-headed","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / Other new weakness in my arm or leg","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / My knee gave way","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / My knee caught or locked, then freed","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / My knee has swollen up","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]},
+      {"label":"Report / I fell","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]}
+    ]
+  },
+  "session-stopped": {
+    "key": "P036",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Session stopped",
+    "subtitle": "Stop for today.",
+    "blocks": [
+      {"kind":"details","rows":[["If you fell","If you are hurt, hit your head or cannot get up, call 112."],["Emergency","Call 112."]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/plan","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/plan"}]}
+    ],
+    "more": [
+      {"label":"Save failed","href":"/patient/practice?step=stop-not-saved","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=stop-not-saved"}],"alternate":true},
+      {"label":"Doctor reviews the stop","href":"/follow-up?step=review-the-stop","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/follow-up?step=review-the-stop"}]}
+    ]
+  },
+  "stop-not-saved": {
+    "key": "P037",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Stop not saved",
+    "subtitle": "Your exercise has stopped. Keep this screen open and try saving again.",
+    "blocks": [
+      {"kind":"details","rows":[["If you fell","If you are hurt, hit your head or cannot get up, call 112."],["Emergency","Call 112."]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/practice?step=session-stopped","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/practice?step=session-stopped"}]}
+    ],
+    "more": []
+  },
+  "finish-your-session": {
+    "key": "P038",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Finish your session",
+    "subtitle": "Review today’s log before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Quad set","Recorded"],["Heel slide","Recorded"],["Effort","About right"],["Pain score","2 of 10"]]}
+    ],
+    "actions": [
+      {"label":"Save and finish","href":"/patient/practice?step=session-saved"},
+      {"label":"Could not save","href":"/patient/practice?step=log-not-saved"}
+    ],
+    "more": [
+      {"label":"Anything to tell your doctor?"}
+    ]
+  },
+  "log-not-saved": {
+    "key": "P039",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Log not saved",
+    "subtitle": "Your answers are still here. Keep the session open and try saving again.",
+    "blocks": [
+      {"kind":"details","rows":[["Session","A"],["Exercises","2"],["Sets","4"],["Time","10 minutes"]]}
+    ],
+    "actions": [
+      {"label":"Try again · current session","href":"/patient/practice?step=session-saved"},
+      {"label":"Try again · previous day","href":"/patient/plan"}
+    ],
+    "more": [
+      {"label":"Review progress","href":"/patient/progress"},
+      {"label":"Offline","href":"/patient/practice?step=your-entry-is-waiting","alternate":true}
+    ]
+  },
+  "session-saved": {
+    "key": "P040",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Session saved",
+    "subtitle": "Your progress is up to date.",
+    "blocks": [
+      {"kind":"details","rows":[["18 December","Session A"],["Exercises","2"],["Sets","4"],["Time","10 minutes"]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/plan"}
+    ],
+    "more": [
+      {"label":"Review progress","href":"/patient/progress"},
+      {"label":"View my report","href":"/patient/reports"},
+      {"label":"Open my plan","href":"/patient/plan?step=your-exercise-plan"}
+    ]
+  },
+  "your-entry-is-waiting": {
+    "key": "N33",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Your entry is waiting",
+    "subtitle": "This example is offline. Your saved response stays in this tab until the connection returns.",
+    "blocks": [
+      {"kind":"details","rows":[["Today","Partial · 1 of 5 cards"],["Plan","Version 1"],["Doctor update","Not sent"]]}
+    ],
+    "actions": [
+      {"label":"Try again","href":"/patient/practice?step=entry-synced"},
+      {"label":"Review entry","href":"/patient/follow-up?step=how-did-it-feel"}
+    ],
+    "more": [
+      {"label":"A new plan arrived","href":"/patient/practice?step=your-plan-has-changed","alternate":true}
+    ]
+  },
+  "entry-synced": {
+    "key": "N34",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Entry synced",
+    "subtitle": "Your earlier entry was saved once. It still belongs to the plan you used.",
+    "blocks": [
+      {"kind":"details","rows":[["Today","1 of 5 cards"],["Plan","Version 1"],["Feedback","Too hard"]]}
+    ],
+    "actions": [
+      {"label":"View progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Request a change","href":"/patient/follow-up?step=weekly-check-in"}
+    ],
+    "more": []
+  },
+  "your-plan-has-changed": {
+    "key": "N35",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Your plan has changed",
+    "subtitle": "Keep this entry with the version you used. Read the new plan before your next practice.",
+    "blocks": [
+      {"kind":"details","rows":[["Saved activity","1 of 5 cards · Version 1"],["New plan","3 cards · Version 2"]]}
+    ],
+    "actions": [
+      {"label":"Save to version 1","href":"/patient/practice?step=entry-synced"},
+      {"label":"View version 2","href":"/patient/follow-up?step=sort-3-cards-by-shape","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=sort-3-cards-by-shape"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]}
+    ],
+    "more": []
+  },
+  "an-entry-already-exists": {
+    "key": "N36",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "An entry already exists",
+    "subtitle": "Review today’s entry before logging again. Nothing was overwritten.",
+    "blocks": [
+      {"kind":"details","rows":[["Today","Partial · 1 card"],["Plan","Version 1"]]}
+    ],
+    "actions": [
+      {"label":"Review progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Log another day","href":"/patient/follow-up?step=log-a-previous-day"}
+    ],
+    "more": []
+  },
+  "check-your-kit-again": {
+    "key": "N37",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Check your kit again",
+    "subtitle": "The count stopped when a band lost contact. Your earlier entry is still available.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["Band A","Connected"],["Band B","Check contact"],["New counts","Paused"]]}
+    ],
+    "actions": [
+      {"label":"Check both bands","href":"/patient/follow-up?step=check-your-kit","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up?step=check-your-kit"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"End and review","href":"/patient/follow-up?step=how-did-it-feel"},
+      {"label":"Report a symptom","href":"/patient/follow-up?step=visit-paused","effects":[{"set":"hold","value":true},{"set":"symptomPending","value":false},{"set":"symptomSelected","value":false},{"set":"noSymptoms","value":false},{"set":"pain","value":false},{"set":"score","value":"Choose a score"},{"go":"/patient/follow-up?step=visit-paused"}]}
+    ],
+    "more": []
+  },
+  "your-request-is-with-the-clinic": {
+    "key": "N38",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Your request is with the clinic",
+    "subtitle": "Your current plan stays in place while the doctor reviews your request.",
+    "blocks": [
+      {"kind":"details","rows":[["Requested","Fewer steps"],["Current plan","Version 1"],["Next","Doctor review"]]}
+    ],
+    "actions": [
+      {"label":"View progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Review request as doctor","href":"/follow-up"}
+    ],
+    "more": []
+  },
+  "your-doctor-replied": {
+    "key": "N40",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Your doctor replied",
+    "subtitle": "Let’s review this together at the next visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Plan","Version 1 · unchanged"],["Request","Reviewed"]]}
+    ],
+    "actions": [
+      {"label":"Open progress","href":"/patient/follow-up?step=your-progress"},
+      {"label":"Request a visit","href":"/patient/sharing?step=book-a-visit"}
+    ],
+    "more": []
+  },
+  "check-your-phone-settings": {
+    "key": "N41",
+    "role": "PATIENT APP",
+    "icon": "today",
+    "section": "HOME PRACTICE",
+    "title": "Check your phone settings",
+    "subtitle": "Notifications are off. You can still see your plan and check-ins in the app.",
+    "blocks": [
+      {"kind":"details","rows":[["Reminders","Off"],["Other devices","Unchanged"]]}
+    ],
+    "actions": [
+      {"label":"Try permission again","href":"/patient/settings?step=allow-notifications"},
+      {"label":"Keep reminders off","href":"/patient/settings"}
+    ],
+    "more": []
+  }
+}

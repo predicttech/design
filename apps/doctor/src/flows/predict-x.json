@@ -1,0 +1,530 @@
+{
+  "index": {
+    "key": "X01",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Four bands, both legs",
+    "subtitle": "A fictional running session. One signal was withheld.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Movement","Thighs and calves"],["Replay","Six steady minutes"]]}
+    ],
+    "actions": [
+      {"label":"See your run","href":"/predict-x?step=session-complete"},
+      {"label":"Original Runner prototype","href":"/runner"}
+    ],
+    "more": [
+      {"label":"Back","href":"/journeys"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Change session","href":"/predict-x?step=choose-your-session"},
+      {"label":"Missing signal","href":"/predict-x?step=one-signal-is-missing","alternate":true}
+    ]
+  },
+  "session-complete": {
+    "key": "X02",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Session complete",
+    "subtitle": "Four bands followed this fictional run.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Replay","Six steady minutes"],["One missing signal","Left hamstring · Input limit"]]}
+    ],
+    "actions": [
+      {"label":"Replay the run","href":"/predict-x?step=minute-1-of-6"},
+      {"label":"Open measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Review sharing options","href":"/predict-x?step=share-a-run-summary"},
+      {"label":"Missing signal","href":"/predict-x?step=one-signal-is-missing","alternate":true}
+    ]
+  },
+  "what-stood-out": {
+    "key": "X04",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "What stood out",
+    "subtitle": "A single example cannot explain the change.",
+    "blocks": [
+      {"kind":"chart","text":"Muscle activity per stride · percentage change"},
+      {"kind":"details","rows":[["Activity per stride","+12.9% · Minute 6 vs 1"],["Estimated range","6.1% to 19.6%"],["Status","Experimental"]]}
+    ],
+    "actions": [
+      {"label":"See the measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=minute-6-of-6"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "what-it-found": {
+    "key": "X05",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "What it found",
+    "subtitle": "Review each group and its limitations.",
+    "blocks": [
+      {"kind":"details","rows":[["Power","Hops and push-off"],["Economy","Step rhythm"],["Symmetry","Left and right"],["Durability","Change over six minutes"]]}
+    ],
+    "actions": [
+      {"label":"Power","href":"/predict-x?step=power"},
+      {"label":"Economy","href":"/predict-x?step=economy"},
+      {"label":"Symmetry","href":"/predict-x?step=symmetry"},
+      {"label":"Durability","href":"/predict-x?step=durability"},
+      {"label":"Your muscles","href":"/predict-x?step=your-muscles"}
+    ],
+    "more": [
+      {"label":"Plan","href":"/predict-x?step=plan"},
+      {"label":"Back","href":"/predict-x?step=what-stood-out"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Signal availability","href":"/predict-x?step=one-signal-is-missing"}
+    ]
+  },
+  "power": {
+    "key": "X06",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Power",
+    "subtitle": "This example uses hop flight time. Lab jump norms don’t apply.",
+    "blocks": [
+      {"kind":"details","rows":[["31.4 cm","Spring height · Middle of three estimates"],["Ground contact time","214 ms · Experimental"],["Calf peak after contact","92 ms · With a limit"]]}
+    ],
+    "actions": [
+      {"label":"Calf peak after contact","href":"/predict-x?step=calf-peak-after-contact"},
+      {"label":"Next · Economy","href":"/predict-x?step=economy"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=what-it-found"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "economy": {
+    "key": "X07",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Economy",
+    "subtitle": "Example session",
+    "blocks": [
+      {"kind":"details","rows":[["174.8 spm","Cadence · Steps per minute"],["Stride rhythm variation","1.9% · With a limit"],["Calf activity before contact","41 ms · With a limit"]]}
+    ],
+    "actions": [
+      {"label":"Next · Symmetry","href":"/predict-x?step=symmetry"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=power"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "symmetry": {
+    "key": "X08",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Symmetry",
+    "subtitle": "The left hamstring signal reached the input limit for 41% of this block. A combined score is withheld.",
+    "blocks": [
+      {"kind":"details","rows":[["Not available","Combined symmetry"],["Step time difference","4.6% · With a limit"]]}
+    ],
+    "actions": [
+      {"label":"Next · Durability","href":"/predict-x?step=durability"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=economy"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "durability": {
+    "key": "X09",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Durability",
+    "subtitle": "Change in activity per stride from the first minute.",
+    "blocks": [
+      {"kind":"details","rows":[["Minute 6 vs 1","+12.9% · Experimental"],["Impact drift","3.1% · Experimental"],["First muscle to change","Not available"]]}
+    ],
+    "actions": [
+      {"label":"Next · Your muscles","href":"/predict-x?step=your-muscles"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=symmetry"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "calf-peak-after-contact": {
+    "key": "X10",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Calf peak after contact",
+    "subtitle": "This is the example time from contact to peak calf activity. It describes one fictional session.",
+    "blocks": [
+      {"kind":"details","rows":[["92 ms","Milliseconds · With a limit"]]}
+    ],
+    "actions": [
+      {"label":"Back to Power","href":"/predict-x?step=power"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=power"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "your-muscles": {
+    "key": "X11",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Your muscles",
+    "subtitle": "Choose a region to review which measures are available.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Left outer shin","No usable measure"],["Right thigh","View coverage"],["Right calf","View measure"]]}
+    ],
+    "actions": [
+      {"label":"See right calf","href":"/predict-x?step=right-calf"},
+      {"label":"Left outer shin","href":"/predict-x?step=left-outer-shin"},
+      {"label":"Right thigh","href":"/predict-x?step=right-thigh"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=durability"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Four-band placement","href":"/predict-x?step=check-the-four-positions"}
+    ]
+  },
+  "right-calf": {
+    "key": "X12",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Right calf",
+    "subtitle": "Back view",
+    "blocks": [
+      {"kind":"image","text":"right-calf-back"},
+      {"kind":"details","rows":[["Peak after contact","92 ms · With a limit"]]}
+    ],
+    "actions": [
+      {"label":"Peak after contact","href":"/predict-x?step=calf-peak-after-contact"},
+      {"label":"See plan","href":"/predict-x?step=plan"},
+      {"label":"Front view","href":"/predict-x?step=your-muscles"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=your-muscles"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "left-outer-shin": {
+    "key": "X13",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Left outer shin",
+    "subtitle": "The example does not show an individual value for this muscle.",
+    "blocks": [
+      {"kind":"image","text":"left-lower-leg"}
+    ],
+    "actions": [
+      {"label":"See right calf","href":"/predict-x?step=right-calf"},
+      {"label":"Front view","href":"/predict-x?step=your-muscles"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=your-muscles"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "right-thigh": {
+    "key": "X14",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Right thigh",
+    "subtitle": "An individual value cannot replace the missing left hamstring channel.",
+    "blocks": [
+      {"kind":"image","text":"right-thigh"}
+    ],
+    "actions": [
+      {"label":"See plan","href":"/predict-x?step=plan"},
+      {"label":"All muscles","href":"/predict-x?step=your-muscles"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=your-muscles"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "plan": {
+    "key": "X15",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Plan",
+    "subtitle": "A combined comparison needs a usable left hamstring signal. This session cannot set a training target.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Left hamstring","Signal withheld"],["Compare like sessions","Keep the measurement method consistent."]]}
+    ],
+    "actions": [
+      {"label":"What the next session adds","href":"/predict-x?step=what-the-next-session-adds"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=your-muscles"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "what-the-next-session-adds": {
+    "key": "X16",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "What the next session adds",
+    "subtitle": "Another recording can show whether the same pattern repeats.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Soleus","Unmeasured"],["Fictional report","No personal exercise recommendation"]]}
+    ],
+    "actions": [
+      {"label":"Fine print","href":"/predict-x?step=fine-print"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=plan"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "fine-print": {
+    "key": "X17",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Fine print",
+    "subtitle": "The numbers describe a synthetic session on a loop with cones 12 m apart. They cannot establish a diagnosis or readiness to run.",
+    "blocks": [
+      {"kind":"details","rows":[["Original anatomy artwork","Z-Anatomy, based on BodyParts3D · CC BY-SA 4.0"]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/journeys"},
+      {"label":"Replay","href":"/predict-x"},
+      {"label":"View the source prototype","href":"/runner"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=what-the-next-session-adds"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "minute-1-of-6": {
+    "key": "X21",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Minute 1 of 6",
+    "subtitle": "Minute 1 is the reference for the other five minutes.",
+    "blocks": [
+      {"kind":"chart","text":"Muscle activity per stride · percentage change"},
+      {"kind":"details","rows":[["Activity per stride vs minute 1","0%"],["Status","Experimental"]]}
+    ],
+    "actions": [
+      {"label":"Next minute","href":"/predict-x?step=minute-2-of-6"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=session-complete"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "minute-2-of-6": {
+    "key": "X22",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Minute 2 of 6",
+    "subtitle": "Estimated range from −3% to 7.2%.",
+    "blocks": [
+      {"kind":"chart","text":"Muscle activity per stride · percentage change"},
+      {"kind":"details","rows":[["Activity per stride vs minute 1","+2.1%"],["Status","Experimental"]]}
+    ],
+    "actions": [
+      {"label":"Next minute","href":"/predict-x?step=minute-3-of-6"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=minute-1-of-6"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "minute-3-of-6": {
+    "key": "X23",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Minute 3 of 6",
+    "subtitle": "Estimated range from −1.2% to 9.4%.",
+    "blocks": [
+      {"kind":"chart","text":"Muscle activity per stride · percentage change"},
+      {"kind":"details","rows":[["Activity per stride vs minute 1","+4%"],["Status","Experimental"]]}
+    ],
+    "actions": [
+      {"label":"Next minute","href":"/predict-x?step=minute-4-of-6"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=minute-2-of-6"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "minute-4-of-6": {
+    "key": "X24",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Minute 4 of 6",
+    "subtitle": "Estimated range from 1.5% to 12.8%.",
+    "blocks": [
+      {"kind":"chart","text":"Muscle activity per stride · percentage change"},
+      {"kind":"details","rows":[["Activity per stride vs minute 1","+7.2%"],["Status","Experimental"]]}
+    ],
+    "actions": [
+      {"label":"Next minute","href":"/predict-x?step=minute-5-of-6"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=minute-3-of-6"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "minute-5-of-6": {
+    "key": "X25",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Minute 5 of 6",
+    "subtitle": "Estimated range from 5% to 17.9%.",
+    "blocks": [
+      {"kind":"chart","text":"Muscle activity per stride · percentage change"},
+      {"kind":"details","rows":[["Activity per stride vs minute 1","+11.4%"],["Status","Experimental"]]}
+    ],
+    "actions": [
+      {"label":"Next minute","href":"/predict-x?step=minute-6-of-6"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=minute-4-of-6"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "minute-6-of-6": {
+    "key": "X26",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Minute 6 of 6",
+    "subtitle": "Estimated range from 6.1% to 19.6%.",
+    "blocks": [
+      {"kind":"chart","text":"Muscle activity per stride · percentage change"},
+      {"kind":"details","rows":[["Activity per stride vs minute 1","+12.9%"],["Status","Experimental"]]}
+    ],
+    "actions": [
+      {"label":"What stood out","href":"/predict-x?step=what-stood-out"},
+      {"label":"All measures","href":"/predict-x?step=what-it-found"}
+    ],
+    "more": [
+      {"label":"Back","href":"/predict-x?step=minute-5-of-6"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "choose-your-session": {
+    "key": "N42",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Choose your session",
+    "subtitle": "Explore a fictional four-band session. A clinic account is optional.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Everyday","Explore the movement example"],["Active","Explore a recorded run"],["Athlete","Compare the four measures"]]}
+    ],
+    "actions": [
+      {"label":"Open Runner","href":"/predict-x"},
+      {"label":"Explore body map","href":"/predict-x?step=your-muscles"},
+      {"label":"View run history","href":"/runner"},
+      {"label":"Return to Today","href":"/patient/today"}
+    ],
+    "more": []
+  },
+  "one-signal-is-missing": {
+    "key": "N43",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "One signal is missing",
+    "subtitle": "The left hamstring signal reached the input limit. Measures that depend on it stay unavailable.",
+    "blocks": [
+      {"kind":"image","text":"left-thigh-back"},
+      {"kind":"details","rows":[["Left thigh","Hamstring signal withheld"],["Dependent measures","Unavailable"]]}
+    ],
+    "actions": [
+      {"label":"See available measures","href":"/predict-x?step=what-it-found"},
+      {"label":"Review placement","href":"/predict-x?step=check-the-four-positions"},
+      {"label":"Return to session","href":"/predict-x"}
+    ],
+    "more": []
+  },
+  "check-the-four-positions": {
+    "key": "N44",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Check the four positions",
+    "subtitle": "A clipped or missing signal stays out of the comparison. The original run does not change.",
+    "blocks": [
+      {"kind":"image","text":"paired-thigh-placement"},
+      {"kind":"details","rows":[["Left thigh","Hamstring signal withheld"],["Right thigh","Band position"],["Left calf","Band position"],["Right calf","Band position"]]}
+    ],
+    "actions": [
+      {"label":"View next session","href":"/predict-x?step=what-the-next-session-adds"},
+      {"label":"Back to this run","href":"/predict-x?step=one-signal-is-missing"}
+    ],
+    "more": []
+  },
+  "share-a-run-summary": {
+    "key": "N45",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Share a run summary?",
+    "subtitle": "Nothing leaves this example. Select a recipient and review exactly what they would receive.",
+    "blocks": [
+      {"kind":"details","rows":[["Recipient","No one selected"],["Included","Run summary only"],["Excluded","Raw signals and clinic records"]]}
+    ],
+    "actions": [
+      {"label":"Preview summary","href":"/predict-x?step=summary-preview"},
+      {"label":"Keep private","href":"/predict-x?step=session-complete"}
+    ],
+    "more": []
+  },
+  "summary-preview": {
+    "key": "N46",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "PREDICT X",
+    "title": "Summary preview",
+    "subtitle": "Only the selected run would be included. This example cannot send a message.",
+    "blocks": [
+      {"kind":"details","rows":[["Session","Four bands · Demo run"],["Missing measure","Shown as unavailable"],["Access","Private"]]}
+    ],
+    "actions": [
+      {"label":"Finish preview","href":"/predict-x?step=session-complete"},
+      {"label":"Change selection","href":"/predict-x?step=share-a-run-summary"}
+    ],
+    "more": []
+  }
+}

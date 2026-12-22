@@ -1,0 +1,272 @@
+{
+  "index": {
+    "key": "D078",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Task Library",
+    "subtitle": "Find a task for this patient.",
+    "blocks": [
+      {"kind":"details","rows":[["Region","Knee"],["Knee bend","Range of motion"],["Quad set","Activation"],["Balance hold","Control"]]}
+    ],
+    "actions": [
+      {"label":"Details","href":"/protocols?step=knee-bend"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Body map","href":"/body-map"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"},
+      {"label":"Visits and reports","href":"/reports"}
+    ],
+    "more": [
+      {"label":"Knee"},
+      {"label":"Arms"},
+      {"label":"Whole body"},
+      {"label":"Search tasks"},
+      {"label":"All"},
+      {"label":"Shoulder"},
+      {"label":"Range of motion"},
+      {"label":"Strength"},
+      {"label":"Balance"},
+      {"label":"Clear filters"},
+      {"label":"Task evidence","href":"/protocols?step=knee-bend"},
+      {"label":"Prescriptions","href":"/prescriptions"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Profile history","href":"/visits?step=profile-history"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"}
+    ]
+  },
+  "knee-bend": {
+    "key": "D079",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Knee bend",
+    "subtitle": "Review the task setup and band positions with the patient.",
+    "blocks": [
+      {"kind":"details","rows":[["Measurement","Knee angle"],["Unit","Degrees"],["Recording side","Both sides"]]}
+    ],
+    "actions": [
+      {"label":"Close","href":"/protocols"}
+    ],
+    "more": [
+      {"label":"Both sides"},
+      {"label":"Left"},
+      {"label":"Right"},
+      {"label":"Build a protocol","href":"/protocols?step=patient-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=patient-protocol"}]}
+    ]
+  },
+  "protocol-library": {
+    "key": "D080",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Protocol Library",
+    "subtitle": "Browse or build a protocol for the current visit.",
+    "blocks": [
+      {"kind":"details","rows":[["Protocol","Knee assessment"],["Tasks","2"],["Sides","2"],["Protocol type","Ready-made"]]}
+    ],
+    "actions": [
+      {"label":"View","href":"/protocols?step=protocol-details"},
+      {"label":"Start","href":"/protocols?step=run-preview"},
+      {"label":"New protocol","href":"/protocols?step=new-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=new-protocol"}]},
+      {"label":"Hide ready-made protocol","href":"/protocols?step=hidden-protocols"},
+      {"label":"Patients","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Knee"},
+      {"label":"Arms"},
+      {"label":"Whole body"},
+      {"label":"All"},
+      {"label":"Shoulder"},
+      {"label":"Strength"},
+      {"label":"Balance"},
+      {"label":"Any patient"},
+      {"label":"For a patient"},
+      {"label":"Build a protocol","href":"/protocols?step=new-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=new-protocol"}]},
+      {"label":"Body map","href":"/body-map"},
+      {"label":"Task Library","href":"/protocols"},
+      {"label":"Visits and reports","href":"/reports"},
+      {"label":"Prescriptions","href":"/prescriptions"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Profile history","href":"/visits?step=profile-history"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"}
+    ]
+  },
+  "new-protocol": {
+    "key": "D081",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "New protocol",
+    "subtitle": "Choose the area for this protocol.",
+    "blocks": [
+      {"kind":"image","text":"region"},
+      {"kind":"details","rows":[["Body area","$draftArea"],["Scope","$draftAudience"],["Order","$draftOrder"]]},
+      {"kind":"heading","text":"Choose a body area"},
+      {"kind":"choices","text":"Choose a body area","items":[{"label":"Shoulders","effects":[{"set":"region_shoulders","value":true},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":false},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Shoulders"},{"set":"draftMeasure","value":"Choose a task"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"}]},{"label":"Arms","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":true},{"set":"region_thighs","value":false},{"set":"region_knees","value":false},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Arms"},{"set":"draftMeasure","value":"Choose a task"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"}]},{"label":"Thighs","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":true},{"set":"region_knees","value":false},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Quads and hams"},{"set":"draftMeasure","value":"Choose a task"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"}]}]},
+      {"kind":"choices","text":"Choose a body area","items":[{"label":"Knees","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"}]},{"label":"Lower leg","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":false},{"set":"region_calves","value":true},{"set":"region_overview","value":false},{"set":"draftArea","value":"Lower leg"},{"set":"draftMeasure","value":"Choose a task"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"}]},{"label":"Whole body","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":false},{"set":"region_calves","value":false},{"set":"region_overview","value":true},{"set":"draftArea","value":"Whole body"},{"set":"draftMeasure","value":"Choose a task"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"}]}]},
+      {"kind":"heading","text":"Scope"},
+      {"kind":"choices","text":"Scope","items":[{"label":"This patient only","effects":[{"set":"draftAudience","value":"This patient only"}]},{"label":"Any patient","effects":[{"set":"draftAudience","value":"Any patient"}]}]},
+      {"kind":"heading","text":"Task order"},
+      {"kind":"choices","text":"Task order","items":[{"label":"Auto-order","effects":[{"set":"draftOrder","value":"Auto-order"}]},{"label":"Manual","effects":[{"set":"draftOrder","value":"Manual"}]}]}
+    ],
+    "actions": [
+      {"label":"Pick a region","href":"/protocols?step=patient-protocol"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"}
+    ],
+    "more": [
+      {"label":"Build starting protocol","href":"/protocols?step=patient-protocol"}
+    ]
+  },
+  "choose-a-protocol": {
+    "key": "D082",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Choose a protocol",
+    "subtitle": "Review available protocols for the selected region.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Selected area","$draftArea"],["Measurement","$draftMeasure"],["Template","Saved knee example"]]}
+    ],
+    "actions": [
+      {"label":"View","href":"/protocols?step=protocol-details"},
+      {"label":"Start this protocol","href":"/protocols?step=run-preview"},
+      {"label":"Build a new protocol","href":"/protocols?step=patient-protocol","effects":[{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"go":"/protocols?step=patient-protocol"}]},
+      {"label":"Hide","href":"/protocols?step=hidden-protocols"},
+      {"label":"Show hidden ready-made protocols","href":"/protocols?step=hidden-protocols"}
+    ],
+    "more": [
+      {"label":"All"},
+      {"label":"Knee"},
+      {"label":"Shoulder"},
+      {"label":"Strength"},
+      {"label":"Balance"},
+      {"label":"Any patient"},
+      {"label":"For a patient"},
+      {"label":"Build a protocol","href":"/protocols?step=new-protocol","effects":[{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"go":"/protocols?step=new-protocol"}]},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Body map","href":"/body-map"},
+      {"label":"Task Library","href":"/protocols"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"},
+      {"label":"Visits and reports","href":"/reports"},
+      {"label":"Prescriptions","href":"/prescriptions"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Profile history","href":"/visits?step=profile-history"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"}
+    ]
+  },
+  "hidden-protocols": {
+    "key": "D083",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Hidden protocols",
+    "subtitle": "Review the templates hidden from this list.",
+    "blocks": [
+      {"kind":"details","rows":[["Knee assessment","Hidden"],["Type","Ready-made"],["Scope","This library"]]}
+    ],
+    "actions": [
+      {"label":"Show again","href":"/protocols?step=choose-a-protocol"},
+      {"label":"Hide the list","href":"/protocols?step=choose-a-protocol"}
+    ],
+    "more": []
+  },
+  "protocol-details": {
+    "key": "D084",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Protocol details",
+    "subtitle": "Knee assessment · v1",
+    "blocks": [
+      {"kind":"details","rows":[["01 · Both sides","Knee range"],["02 · Both sides","Quad set"]]}
+    ],
+    "actions": [
+      {"label":"Start this protocol","href":"/protocols?step=run-preview"},
+      {"label":"Download protocol JSON","href":"/protocols?step=protocol-download"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"},
+      {"label":"Back to recommendations","href":"/protocols?step=choose-a-protocol"}
+    ],
+    "more": [
+      {"label":"Edit","href":"/protocols?step=patient-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=patient-protocol"}]},
+      {"label":"Duplicate","href":"/protocols?step=new-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=new-protocol"}]},
+      {"label":"Hide ready-made protocol","href":"/protocols?step=hidden-protocols"},
+      {"label":"Delete custom protocol","href":"/library?step=delete-base-protocol"},
+      {"label":"Download JSON","href":"/protocols?step=protocol-download"}
+    ]
+  },
+  "protocol-download": {
+    "key": "D085",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Protocol download",
+    "subtitle": "Only the protocol definition is included.",
+    "blocks": [
+      {"kind":"details","rows":[["Protocol","Knee assessment"],["File","knee-assessment.json"],["Format","JSON"]]}
+    ],
+    "actions": [
+      {"label":"Return to details","href":"/protocols?step=protocol-details"}
+    ],
+    "more": []
+  },
+  "patient-protocol": {
+    "key": "D086",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Patient protocol",
+    "subtitle": "Asha Menon · Changes apply to this visit only.",
+    "blocks": [
+      {"kind":"image","text":"region"},
+      {"kind":"details","rows":[["Body area","$draftArea"],["Measurement","$draftMeasure"],["Tasks","$draftTasks"],["Recording side","$draftSide"]]},
+      {"kind":"heading","text":"Tasks"},
+      {"kind":"choices","text":"Tasks","items":[{"label":"Add a task","effects":[{"set":"draftTasks","value":"3 tasks selected · Balance hold added"}]},{"label":"Remove a task","effects":[{"set":"draftTasks","value":"2 tasks selected"}]},{"label":"Suggest tasks","effects":[{"set":"draftTasks","value":"3 suggested · Balance hold included"}]}]},
+      {"kind":"heading","text":"Recording side"},
+      {"kind":"choices","text":"Recording side","items":[{"label":"Both · other first","effects":[{"set":"draftSide","value":"Both sides · other side first"}]},{"label":"Both together","effects":[{"set":"draftSide","value":"Both together"}]}]},
+      {"kind":"choices","text":"Recording side","items":[{"label":"Left","effects":[{"set":"draftSide","value":"Left side"}]},{"label":"Right","effects":[{"set":"draftSide","value":"Right side"}]}]},
+      {"kind":"choices","text":"Recording side","items":[{"label":"Complaint side","effects":[{"set":"draftSide","value":"Complaint side"}]},{"label":"Other side","effects":[{"set":"draftSide","value":"Other side"}]}]},
+      {"kind":"heading","text":"Review run opens a saved knee example. It does not change this draft."}
+    ],
+    "actions": [
+      {"label":"Review run","href":"/protocols?step=run-preview"},
+      {"label":"Edit side","effects":[{"set":"draftSide","value":"Right side"}]},
+      {"label":"Save protocol","href":"/protocols?step=choose-a-protocol"},
+      {"label":"Show task details"},
+      {"label":"Back to protocols","href":"/protocols?step=choose-a-protocol"}
+    ],
+    "more": [
+      {"label":"Required task missing"},
+      {"label":"This patient only","effects":[{"set":"draftAudience","value":"This patient only"}]},
+      {"label":"Any patient","effects":[{"set":"draftAudience","value":"Any patient"}]},
+      {"label":"Auto-order","effects":[{"set":"draftOrder","value":"Auto-order"}]},
+      {"label":"Move up"},
+      {"label":"Move down"},
+      {"label":"Keep"},
+      {"label":"Remove"},
+      {"label":"Open on another device","href":"/appointments?step=resume-the-visit","alternate":true}
+    ]
+  },
+  "run-preview": {
+    "key": "D089",
+    "role": "DOCTOR APP",
+    "icon": "pulse",
+    "section": "TASKS & PROTOCOLS",
+    "title": "Run preview",
+    "subtitle": "This preview uses the saved knee example. Review the sides and task order before setup.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","Knee assessment"],["01 · Both sides","Knee range of motion"],["02 · Both sides","Quadriceps activation"],["Scope","For this patient"]]}
+    ],
+    "actions": [
+      {"label":"Start setup","href":"/bands"},
+      {"label":"Edit protocol","href":"/protocols?step=patient-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=patient-protocol"}]},
+      {"label":"Back to protocols","href":"/protocols?step=choose-a-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=choose-a-protocol"}]},
+      {"label":"Interrupted session","href":"/assessment?step=interrupted-session"}
+    ],
+    "more": [
+      {"label":"For this patient"},
+      {"label":"Any patient"},
+      {"label":"Save as my protocol","href":"/protocols?step=choose-a-protocol","effects":[{"set":"region_shoulders","value":false},{"set":"region_arms","value":false},{"set":"region_thighs","value":false},{"set":"region_knees","value":true},{"set":"region_calves","value":false},{"set":"region_overview","value":false},{"set":"draftArea","value":"Knees"},{"set":"draftMeasure","value":"Range of motion"},{"set":"draftSide","value":"Both sides"},{"set":"draftTasks","value":"2 example tasks"},{"set":"draftAudience","value":"This patient only"},{"set":"draftOrder","value":"Auto-order"},{"go":"/protocols?step=choose-a-protocol"}]},
+      {"label":"Start protocol","href":"/bands"}
+    ]
+  }
+}

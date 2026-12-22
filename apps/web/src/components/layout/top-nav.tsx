@@ -284,7 +284,9 @@ export function TopNav() {
         </div>
 
         {/* Phone: audience toggle gets its own full-width row */}
-        <div className="flex sm:hidden [&>*]:w-full">{audienceTabs}</div>
+        <div className="flex sm:hidden [&>*]:w-full [&_[role=radio]]:flex-1 [&_[role=radio]]:px-1">
+          {audienceTabs}
+        </div>
 
         {/* Bottom Row: Main Menu */}
         <nav

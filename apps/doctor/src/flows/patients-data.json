@@ -1,0 +1,82 @@
+{
+  "index": {
+    "key": "S0368",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Patient measurements",
+    "subtitle": "Review the readings Rohan has shared with the clinic.",
+    "blocks": [
+      {"kind":"details","rows":[["Resting heart rate","58 bpm"],["Steps yesterday","8,420"],["Latest report","12 Nov"]]}
+    ],
+    "actions": [
+      {"label":"Resting heart rate Inside their usual so far 58 bpm","href":"/patients/data?step=resting-heart-rate","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/data?step=resting-heart-rate"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Overview","href":"/patients/overview"},
+      {"label":"Plan","href":"/patients/plan"},
+      {"label":"Messages","href":"/patients/messages","effects":[{"branches":[[{"ref":"show_messages"},[{"go":"/patients/messages"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"More for Rohan K.","href":"/patients/overview?step=patient-options"}
+    ],
+    "more": [
+      {"label":"Reports Newest 12 Nov","href":"/patients/overview?step=review-the-blood-report","effects":[{"branches":[[{"ref":"show_reports"},[{"go":"/patients/overview?step=review-the-blood-report"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Data"},
+      {"label":"HRV, SDNN Inside their usual so far 62 ms","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"HRV, SDNN Inside their usual so far 62 ms"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Sleep 40 min under their usual 7 h 40 m","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Sleep 40 min under their usual 7 h 40 m"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Steps Yesterday 8,420","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Steps Yesterday 8,420"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Devices Apple Watch, synced today. Garmin Forerunner, synced tod…","effects":[{"branches":[[{"ref":"show_wearables"},[{"set":"Selection","value":"Devices Apple Watch, synced today. Garmin Forerunner, synced tod…"},{"set":"Result","value":"Inspect this patient’s selected reading and device. Keep the source and measurement method together."}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/overview"},
+      {"label":"Wearable sharing stops","href":"/patients/overview?step=wearable-sharing-stopped","alternate":true},
+      {"label":"Patient wearable metrics list","href":"/patients/dashboard?step=wearable-readings","effects":[{"branches":[[{"ref":"show_wearables"},[{"go":"/patients/dashboard?step=wearable-readings"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}],"alternate":true},
+      {"label":"Device status","href":"/patients/dashboard?step=device-status","alternate":true}
+    ]
+  },
+  "resting-heart-rate": {
+    "key": "S0369",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Resting heart rate",
+    "subtitle": "Compare the latest reading with the patient’s range so far.",
+    "blocks": [
+      {"kind":"details","rows":[["Last night","58 bpm"],["Usual range","55 to 62 bpm"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/patients/data"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Thin data","href":"/patients/data?step=resting-heart-rate-2","alternate":true},
+      {"label":"Metric detail with trend","href":"/patients/dashboard?step=resting-heart-rate","alternate":true},
+      {"label":"Source comparison","href":"/patients/dashboard?step=compare-sources","alternate":true},
+      {"label":"Comparison with patient baseline","href":"/patients/dashboard?step=compared-with-baseline","alternate":true}
+    ]
+  },
+  "resting-heart-rate-2": {
+    "key": "S0380",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Resting heart rate",
+    "subtitle": "Review Anita’s wearable reading and the available history.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Anita D."],["Last night","58 bpm"],["Source","Apple Watch"]]}
+    ],
+    "actions": [
+      {"label":"Message Anita"},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"Today","href":"/patients?step=clinic-today"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients"},
+      {"label":"Data quality and coverage","href":"/patients/dashboard?step=data-quality","alternate":true}
+    ]
+  }
+}

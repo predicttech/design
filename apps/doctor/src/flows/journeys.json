@@ -1,0 +1,29 @@
+{
+  "index": {
+    "key": "V00",
+    "role": "PREDICT",
+    "icon": "calendar",
+    "section": "CONNECTED VISIT",
+    "title": "Choose a journey",
+    "subtitle": "Follow a fictional visit or explore a run without a clinic.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Patient","Visit, reports and home practice"],["Doctor","Clinic, assessment and review"],["Predict X","Independent session"]]}
+    ],
+    "actions": [
+      {"label":"Clinic access and booking","href":"/patient/sharing"},
+      {"label":"Assessment and live display","href":"/live"},
+      {"label":"Reports and treatment","href":"/review"},
+      {"label":"Home and follow-up","href":"/patient/follow-up","effects":[{"branches":[[["AND",["NOT",{"ref":"hold"}],["NOT",{"ref":"symptomPending"}]],[{"go":"/patient/follow-up"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Practice is paused. Review the stop or selected symptom before starting another session."}]]]}]},
+      {"label":"Open Runner","href":"/predict-x"}
+    ],
+    "more": [
+      {"label":"Open all doctor and patient screens","href":"/clinic"},
+      {"label":"Patient app","href":"/patient/today"},
+      {"label":"Doctor app","href":"/patients"},
+      {"label":"Home exercises","href":"/patient/plan"},
+      {"label":"Clinic console","href":"/clinic"},
+      {"label":"Predict X","href":"/predict-x?step=choose-your-session"}
+    ]
+  }
+}

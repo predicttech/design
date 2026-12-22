@@ -1,0 +1,407 @@
+{
+  "index": {
+    "key": "D154",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Treatment plan",
+    "subtitle": "Start from the assessment or write a plan for this patient.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Visit check","Complete"],["Assessment","Available"]]}
+    ],
+    "actions": [
+      {"label":"Generate treatment plan","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Write a plan without an assessment","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Recommend more examinations","href":"/prescriptions?step=write-a-prescription","effects":[{"set":"signedRetry","value":false},{"set":"channelChoice","value":false},{"set":"channelConsent","value":false},{"set":"resendConsent","value":false},{"set":"orderReviewed","value":false},{"set":"orderIdentity","value":false},{"set":"channel","value":"Email"},{"set":"recipient","value":"patient@example.com"},{"go":"/prescriptions?step=write-a-prescription"}]},
+      {"label":"Approved plan","href":"/treatment?step=approved-plan"},
+      {"label":"Plan cannot be drafted","href":"/treatment?step=plan-unavailable"}
+    ],
+    "more": [
+      {"label":"Current report"},
+      {"label":"My template"},
+      {"label":"Own plan"},
+      {"label":"Not recorded"},
+      {"label":"Requested"},
+      {"label":"Received"},
+      {"label":"Knee movement"},
+      {"label":"Strength"},
+      {"label":"Balance"},
+      {"label":"Review goals","href":"/treatment?step=goals-and-follow-up"},
+      {"label":"Current pathway"},
+      {"label":"Review pathway"},
+      {"label":"Add from exercise library","href":"/library?step=exercise-library"},
+      {"label":"Review plan issues","href":"/treatment?step=review-plan-issues","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=review-plan-issues"}]},
+      {"label":"Patient preview","href":"/treatment?step=patient-preview"},
+      {"label":"Save as my template","href":"/treatment?step=save-as-template"},
+      {"label":"Patients","href":"/clinic"},
+      {"label":"Body map","href":"/body-map"},
+      {"label":"Task Library","href":"/protocols"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"},
+      {"label":"Visits and reports","href":"/reports"},
+      {"label":"Prescriptions","href":"/prescriptions"},
+      {"label":"Profile history","href":"/visits?step=profile-history"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"},
+      {"label":"Review draft issues","href":"/treatment?step=review-plan-issues","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=review-plan-issues"}]}
+    ]
+  },
+  "treatment-draft": {
+    "key": "D155",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Treatment draft",
+    "subtitle": "The previous approved version stays available until signing.",
+    "blocks": [
+      {"kind":"heading","text":"Treatment plan"},
+      {"kind":"choices","text":"Treatment plan","items":[{"label":"Goals","href":"/treatment?step=goals-and-follow-up","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=goals-and-follow-up"}]},{"label":"Exercises","href":"/treatment?step=exercises-and-dose","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=exercises-and-dose"}]},{"label":"Schedule","href":"/treatment?step=weekly-schedule","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=weekly-schedule"}]}]},
+      {"kind":"heading","text":"Before approval"},
+      {"kind":"choices","text":"Before approval","items":[{"label":"Review issues","href":"/treatment?step=review-plan-issues","effects":[{"set":"planReason","value":false},{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"go":"/treatment?step=review-plan-issues"}]},{"label":"Verify demo identity","effects":[{"set":"planIdentity","value":true}]}]},
+      {"kind":"details","rows":[["Quad set","2 × 10"],["Heel slide","2 × 10"],["Version","Draft"]]}
+    ],
+    "actions": [
+      {"label":"Approve and sign","href":"/treatment?step=approved-plan","effects":[{"branches":[[["AND",{"ref":"planReviewed"},{"ref":"planIdentity"}],[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=approved-plan"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Resolve the outstanding issue and verify the demo identity."}]]]}]},
+      {"label":"Save draft","href":"/treatment?step=draft-saved","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=draft-saved"}]},
+      {"label":"Patient preview","href":"/treatment?step=patient-preview","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=patient-preview"}]},
+      {"label":"Save as template","href":"/treatment?step=save-as-template","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=save-as-template"}]},
+      {"label":"Discard draft","href":"/treatment?step=draft-discarded","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=draft-discarded"}]}
+    ],
+    "checks": [
+      ["planReviewed","Issues reviewed"],
+      ["planIdentity","ID checked"]
+    ],
+    "more": [
+      {"label":"Day 14","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Day 15","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Day 16","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Day 17","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Day 18","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Day 19","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Day 20","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Approval failed","href":"/treatment?step=approval-failed","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=approval-failed"}],"alternate":true},
+      {"label":"Plan blocked","href":"/treatment?step=plan-unavailable","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=plan-unavailable"}],"alternate":true},
+      {"label":"Current report","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"My template","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Own plan","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Not recorded","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Requested","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Received","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Knee movement","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Strength","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Balance","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false}]},
+      {"label":"Review goals","href":"/treatment?step=goals-and-follow-up","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=goals-and-follow-up"}]},
+      {"label":"Current pathway","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false}]},
+      {"label":"Review pathway","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false}]},
+      {"label":"Add from exercise library","href":"/library?step=exercise-library","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false},{"go":"/library?step=exercise-library"}]},
+      {"label":"Review plan issues","href":"/treatment?step=review-plan-issues","effects":[{"set":"planReviewed","value":false},{"set":"planIdentity","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=review-plan-issues"}]},
+      {"label":"Save as my template","href":"/treatment?step=save-as-template","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=save-as-template"}]},
+      {"label":"Patients","href":"/clinic","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/clinic"}]},
+      {"label":"Body map","href":"/body-map","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/body-map"}]},
+      {"label":"Task Library","href":"/protocols","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/protocols"}]},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/protocols?step=protocol-library"}]},
+      {"label":"Visits and reports","href":"/reports","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/reports"}]},
+      {"label":"Prescriptions","href":"/prescriptions","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/prescriptions"}]},
+      {"label":"Treatment plan","href":"/treatment","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment"}]},
+      {"label":"Profile history","href":"/visits?step=profile-history","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/visits?step=profile-history"}]},
+      {"label":"Update profile","href":"/visits?step=edit-profile","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/visits?step=edit-profile"}]}
+    ]
+  },
+  "goals-and-follow-up": {
+    "key": "D156",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Goals and follow-up",
+    "subtitle": "Asha Menon · Treatment draft",
+    "blocks": [
+      {"kind":"details","rows":[["Patient’s goal","Return to usual activity"],["Selected date","Friday 18 December"],["Target","Add a measurable target."],["Review","Next visit"]]}
+    ],
+    "actions": [
+      {"label":"Return to draft","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]}
+    ],
+    "more": [
+      {"label":"Day 14"},
+      {"label":"Day 15"},
+      {"label":"Day 16"},
+      {"label":"Day 17"},
+      {"label":"Day 18"},
+      {"label":"Day 19"},
+      {"label":"Day 20"},
+      {"label":"Next visit"},
+      {"label":"Re-test"}
+    ]
+  },
+  "exercises-and-dose": {
+    "key": "D157",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Exercises and dose",
+    "subtitle": "Knee follow-up · Working copy",
+    "blocks": [
+      {"kind":"details","rows":[["Exercise 1 of 2","Quad set"],["Dose","2 sets × 10 repetitions"],["Hold","10 s"],["Rest","30 s"]]}
+    ],
+    "actions": [
+      {"label":"Easier or harder","href":"/treatment?step=record-your-reason"},
+      {"label":"Lock or unlock","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Add to plan","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Remove optional exercise","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Record reason","href":"/treatment?step=record-your-reason"}
+    ],
+    "more": [
+      {"label":"1 set"},
+      {"label":"2 sets"},
+      {"label":"3 sets"},
+      {"label":"Easier"},
+      {"label":"Harder"},
+      {"label":"Return to draft","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Swap"},
+      {"label":"Lock"},
+      {"label":"Unlock"}
+    ]
+  },
+  "record-your-reason": {
+    "key": "D158",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Record your reason",
+    "subtitle": "Document the reason for changing this exercise.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Exercise","Quad set"],["Reason","Patient request"],["Explanation","Required"]]}
+    ],
+    "actions": [
+      {"label":"Record reason","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]}
+    ],
+    "more": [
+      {"label":"Patient request"},
+      {"label":"Equipment"},
+      {"label":"Other"}
+    ]
+  },
+  "weekly-schedule": {
+    "key": "D159",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Weekly schedule",
+    "subtitle": "Knee follow-up · Training days",
+    "blocks": [
+      {"kind":"details","rows":[["Week","14–20 December"],["Friday 18","Session A"],["Session A","Quad set"],["Session B","Heel slide"]]}
+    ],
+    "actions": [
+      {"label":"Return to draft","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]}
+    ],
+    "more": [
+      {"label":"Day 14"},
+      {"label":"Day 15"},
+      {"label":"Day 16"},
+      {"label":"Day 17"},
+      {"label":"Day 18"},
+      {"label":"Day 19"},
+      {"label":"Day 20"},
+      {"label":"Session A"},
+      {"label":"Session B"},
+      {"label":"Rest"},
+      {"label":"Toggle Monday"},
+      {"label":"Toggle Tuesday"},
+      {"label":"Toggle Wednesday"},
+      {"label":"Toggle Thursday"},
+      {"label":"Toggle Friday"},
+      {"label":"Toggle Saturday"},
+      {"label":"Toggle Sunday"},
+      {"label":"A"},
+      {"label":"B"}
+    ]
+  },
+  "patient-preview": {
+    "key": "D160",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Patient preview",
+    "subtitle": "Review what the patient will see before signing. This draft hasn’t been shared.",
+    "blocks": [
+      {"kind":"details","rows":[["Friday 18","2 exercises"],["Session A","Quad set · 2 sets of 10"],["Session B","Heel slide"],["Next check-up","17 January"]]}
+    ],
+    "actions": [
+      {"label":"Close","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]}
+    ],
+    "more": [
+      {"label":"Day 14"},
+      {"label":"Day 15"},
+      {"label":"Day 16"},
+      {"label":"Day 17"},
+      {"label":"Day 18"},
+      {"label":"Day 19"},
+      {"label":"Day 20"}
+    ]
+  },
+  "review-plan-issues": {
+    "key": "D161",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Review plan issues",
+    "subtitle": "Resolve outstanding items before approval. Each decision applies only to the selected item.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Patient request","Dose change"],["Decisions left","1"]]},
+      {"kind":"heading","text":"Decision"},
+      {"kind":"choices","text":"Decision","items":[{"label":"Include example reason","effects":[{"set":"planReason","value":true}]}]}
+    ],
+    "actions": [
+      {"label":"Acknowledge","href":"/treatment?step=treatment-draft","effects":[{"branches":[[{"ref":"planReason"},[{"set":"planReviewed","value":true},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Include the reason for your decision."}]]]}]},
+      {"label":"Add the patient’s change","href":"/treatment?step=treatment-draft","effects":[{"branches":[[{"ref":"planReason"},[{"set":"planReviewed","value":true},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Include the reason for your decision."}]]]}]},
+      {"label":"Review exercises","href":"/treatment?step=exercises-and-dose","effects":[{"set":"planReason","value":false},{"set":"planIdentity","value":false},{"go":"/treatment?step=exercises-and-dose"}]}
+    ],
+    "more": [
+      {"label":"Review hold","href":"/updates?step=review-a-hold","effects":[{"set":"planReason","value":false},{"set":"planIdentity","value":false},{"go":"/updates?step=review-a-hold"}]},
+      {"label":"Add patient request","href":"/treatment?step=treatment-draft","effects":[{"branches":[[{"ref":"planReason"},[{"set":"planReviewed","value":true},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Include the reason for your decision."}]]]}]}
+    ]
+  },
+  "draft-saved": {
+    "key": "D162",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Draft saved",
+    "subtitle": "Knee follow-up / Working copy",
+    "blocks": [
+      {"kind":"details","rows":[["Saved locally","The approved plan has not changed."],["Edited today","Dr Priya Shah"],["Exercises","2"]]}
+    ],
+    "actions": [
+      {"label":"Continue editing","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Discard draft","href":"/treatment?step=draft-discarded"}
+    ],
+    "more": []
+  },
+  "draft-discarded": {
+    "key": "D163",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Draft discarded",
+    "subtitle": "The working copy has been removed.",
+    "blocks": [
+      {"kind":"details","rows":[["Changes discarded","The most recent approved version remains available if one exists."],["Asha Menon","PR-DEMO1"],["Draft status","Removed"]]}
+    ],
+    "actions": [
+      {"label":"Approved plan exists","href":"/treatment?step=approved-plan"}
+    ],
+    "more": [
+      {"label":"No approved plan","href":"/treatment","alternate":true}
+    ]
+  },
+  "approval-failed": {
+    "key": "D164",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Approval failed",
+    "subtitle": "The plan is still a draft. Review the latest version and outstanding items before retrying.",
+    "blocks": [
+      {"kind":"details","rows":[["Signature","Failed"],["Published","No"]]}
+    ],
+    "actions": [
+      {"label":"Review draft","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Newer version available","href":"/treatment?step=approved-plan"}
+    ],
+    "more": [
+      {"label":"Review issues","href":"/treatment?step=review-plan-issues","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=review-plan-issues"}]},
+      {"label":"Review hold","href":"/updates?step=review-a-hold"}
+    ]
+  },
+  "save-as-template": {
+    "key": "D165",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Save as template",
+    "subtitle": "Check the dose and schedule for each patient.",
+    "blocks": [
+      {"kind":"details","rows":[["Exercise count","2"],["Schedule","Weekly"],["Scope","No patient record"],["Template note","Optional"]]}
+    ],
+    "actions": [
+      {"label":"Save template","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]}
+    ],
+    "more": [
+      {"label":"Open template builder","href":"/library?step=edit-template"}
+    ]
+  },
+  "plan-unavailable": {
+    "key": "D166",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Plan unavailable",
+    "subtitle": "Review the recorded reason and current restrictions before proceeding.",
+    "blocks": [
+      {"kind":"details","rows":[["Asha Menon","PR-DEMO1"],["Plan","On hold"],["Generation","Blocked"]]}
+    ],
+    "actions": [
+      {"label":"Review hold","href":"/updates?step=review-a-hold"},
+      {"label":"Body map","href":"/body-map"},
+      {"label":"End plan offered","href":"/treatment?step=end-the-active-plan"}
+    ],
+    "more": [
+      {"label":"Review issues","href":"/treatment?step=review-plan-issues","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=review-plan-issues"}]}
+    ]
+  },
+  "approved-plan": {
+    "key": "D167",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "Approved plan",
+    "subtitle": "The patient can see this version.",
+    "blocks": [
+      {"kind":"week","text":"Week of 14 December"},
+      {"kind":"details","rows":[["Quad set","2 × 10"],["Heel slide","2 × 10"],["Signed by","Dr Priya Shah"]]}
+    ],
+    "actions": [
+      {"label":"Edit as a new draft","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Re-draft from the current report","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Draft the re-test plan","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"End plan","href":"/treatment?step=end-the-active-plan"},
+      {"label":"Patients","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Day 14"},
+      {"label":"Day 15"},
+      {"label":"Day 16"},
+      {"label":"Day 17"},
+      {"label":"Day 18"},
+      {"label":"Day 19"},
+      {"label":"Day 20"},
+      {"label":"Re-draft from current report","href":"/treatment?step=treatment-draft","effects":[{"set":"planIdentity","value":false},{"set":"planReviewed","value":false},{"set":"planReason","value":false},{"go":"/treatment?step=treatment-draft"}]},
+      {"label":"Body map","href":"/body-map"},
+      {"label":"Task Library","href":"/protocols"},
+      {"label":"Protocol Library","href":"/protocols?step=protocol-library"},
+      {"label":"Visits and reports","href":"/reports"},
+      {"label":"Prescriptions","href":"/prescriptions"},
+      {"label":"Treatment plan","href":"/treatment"},
+      {"label":"Profile history","href":"/visits?step=profile-history"},
+      {"label":"Update profile","href":"/visits?step=edit-profile"},
+      {"label":"Assign a kit","href":"/equipment?step=confirm-the-loan"},
+      {"label":"Patient plan available","href":"/patient/plan?step=your-exercise-plan"}
+    ]
+  },
+  "end-the-active-plan": {
+    "key": "D168",
+    "role": "DOCTOR APP",
+    "icon": "report",
+    "section": "TREATMENT PLANS",
+    "title": "End the active plan?",
+    "subtitle": "Review the active plan and record the reason before confirming.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Asha Menon"],["Knee follow-up","Active · Approved v1"],["Clinician","Dr Priya Shah"],["Reason to end","$endReasonText"]]},
+      {"kind":"heading","text":"Reason for ending"},
+      {"kind":"choices","text":"Reason for ending","items":[{"label":"Patient chose to stop","effects":[{"set":"endReason","value":true},{"set":"endReasonText","value":"Patient chose to stop"}]}]}
+    ],
+    "actions": [
+      {"label":"Keep the current plan","href":"/treatment?step=approved-plan","effects":[{"set":"endReason","value":false},{"set":"endReasonText","value":"Required"},{"go":"/treatment?step=approved-plan"}]},
+      {"label":"Return without ending","href":"/treatment?step=approved-plan","effects":[{"set":"endReason","value":false},{"set":"endReasonText","value":"Required"},{"go":"/treatment?step=approved-plan"}]},
+      {"label":"End plan","href":"/treatment","effects":[{"branches":[[{"ref":"endReason"},[{"set":"endReason","value":false},{"set":"endReasonText","value":"Required"},{"go":"/treatment"}]],[true,[{"set":"Selection","value":"One more check"},{"set":"Result","value":"Include an example reason before ending the plan."}]]]}]}
+    ],
+    "more": []
+  }
+}

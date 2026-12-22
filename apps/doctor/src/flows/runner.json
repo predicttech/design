@@ -1,0 +1,422 @@
+{
+  "index": {
+    "key": "R00",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Your run",
+    "subtitle": "31 minutes · Four bands",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Session","Friday 11 December"],["Next","Review the recorded run"]]}
+    ],
+    "actions": [
+      {"label":"See your run","href":"/runner?step=reading-your-run"},
+      {"label":"Card/Your run","href":"/runner?step=reading-your-run"}
+    ],
+    "more": [
+      {"label":"Open Predict X","href":"/predict-x?step=choose-your-session"}
+    ]
+  },
+  "reading-your-run": {
+    "key": "R01",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Reading your run",
+    "subtitle": "Comparing the band clocks and counting turns.",
+    "blocks": [
+      {"kind":"details","rows":[["Bands","4"]]}
+    ],
+    "actions": [
+      {"label":"01 · Loading reveal","href":"/runner?step=session-complete"}
+    ],
+    "more": [
+      {"label":"Reveal number"}
+    ]
+  },
+  "session-complete": {
+    "key": "R02",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Session complete",
+    "subtitle": "About 2.5 steps every second during the six-minute block.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Session","31 minutes"]]}
+    ],
+    "actions": [
+      {"label":"See what it found","href":"/runner?step=your-run-replayed"},
+      {"label":"Later","href":"/runner"}
+    ],
+    "more": []
+  },
+  "your-run-replayed": {
+    "key": "R03",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Your run, replayed",
+    "subtitle": "Explore the six phases of the fictional recording.",
+    "blocks": [
+      {"kind":"image","text":"run-aura"},
+      {"kind":"details","rows":[["Starting phase","Calibration"],["Next phase","Warm-up"]]}
+    ],
+    "actions": [
+      {"label":"Next: what stood out","href":"/runner?step=impacts-rose-across-six-minutes"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"},
+      {"label":"Calibration"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Warm-up"},
+      {"label":"Holds"},
+      {"label":"Hops"},
+      {"label":"Holds, hops"},
+      {"label":"Strength"}
+    ]
+  },
+  "impacts-rose-across-six-minutes": {
+    "key": "R04",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Impacts rose across six minutes",
+    "subtitle": "Cadence and lap rate held steady. One session cannot say why impacts rose.",
+    "blocks": [
+      {"kind":"details","rows":[["Left shank","+5.8% a minute"],["Right shank","+3.1% a minute"],["Left · Minute 1 to 6","4.79 g to 6.34 g"],["Right · Minute 1 to 6","4.96 g to 5.59 g"]]}
+    ],
+    "actions": [
+      {"label":"See all 20 measures","href":"/runner?step=measures"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Impact chart"},
+      {"label":"Open Durability","href":"/runner?step=durability"}
+    ]
+  },
+  "measures": {
+    "key": "R05",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Measures",
+    "subtitle": "A fictional example across four groups. Open a group to see the measurement limits.",
+    "blocks": [
+      {"kind":"details","rows":[["Power","Hops"],["Economy","Step rhythm"],["Symmetry","Left and right"],["Durability","Steady run"]]}
+    ],
+    "actions": [
+      {"label":"Power","href":"/runner?step=power"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"},
+      {"label":"Economy","href":"/runner?step=economy"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Symmetry","href":"/runner?step=symmetry"},
+      {"label":"Durability","href":"/runner?step=durability"},
+      {"label":"Pressed card","href":"/runner?step=measures-hub","alternate":true}
+    ]
+  },
+  "power": {
+    "key": "R06",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Power",
+    "subtitle": "The middle of three two-foot hops before the run. Lab jump norms don’t apply.",
+    "blocks": [
+      {"kind":"details","rows":[["Spring height","25.9 cm"],["Hop 1","30.9 cm"],["Hop 2","25.9 cm"],["Hop 3","24 cm"],["After the run","Withheld after a failed check"]]}
+    ],
+    "actions": [
+      {"label":"Calf peak after contact","href":"/runner?step=calf-peak-after-contact"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner?step=measures"},
+      {"label":"Next: Economy","href":"/runner?step=economy"}
+    ]
+  },
+  "economy": {
+    "key": "R07",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Economy",
+    "subtitle": "Cadence in the steady block",
+    "blocks": [
+      {"kind":"details","rows":[["Steps per minute","151.5"],["Minute range","150.1 to 152.8 steps per minute"],["Turns per minute","9.5"],["Course","10.8 m"],["Mean lap speed","1.7 m/s"]]}
+    ],
+    "actions": [
+      {"label":"Next: Symmetry","href":"/runner?step=symmetry"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner?step=measures"}
+    ]
+  },
+  "symmetry": {
+    "key": "R08",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Symmetry",
+    "subtitle": "Running impact at the band on each leg.",
+    "blocks": [
+      {"kind":"details","rows":[["Left","5.42 g"],["Right","5.45 g"],["Step time difference","0.3% · Below the 3.5% the bands can resolve"]]}
+    ],
+    "actions": [
+      {"label":"Next: Durability","href":"/runner?step=durability"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner?step=measures"},
+      {"label":"Quadriceps strength, left and right","href":"/runner?step=what-the-next-session-adds"}
+    ]
+  },
+  "durability": {
+    "key": "R09",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Durability",
+    "subtitle": "Cadence held near 152 steps a minute while impacts rose. One session cannot say why.",
+    "blocks": [
+      {"kind":"details","rows":[["Left shank","+5.8% a minute"],["Left range","4.1 to 7.5% a minute"],["Right shank","+3.1% a minute"],["Right range","1.3 to 4.9% a minute"]]}
+    ],
+    "actions": [
+      {"label":"Next: your muscles","href":"/runner?step=your-muscles"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner?step=measures"}
+    ]
+  },
+  "your-muscles": {
+    "key": "R11",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Your muscles",
+    "subtitle": "Explore the muscle channels used in this run.",
+    "blocks": [
+      {"kind":"image","text":"overview"},
+      {"kind":"details","rows":[["Both legs","12 muscle channels"],["Thigh","Vastus lateralis, biceps femoris and rectus femoris"],["Shank","Peroneus longus, gastrocnemius and tibialis anterior"]]}
+    ],
+    "actions": [
+      {"label":"See the right calf","href":"/runner?step=right-calf"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Plan","href":"/runner?step=plan"},
+      {"label":"R VL","href":"/runner?step=right-thigh"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Back","href":"/runner?step=right-calf"},
+      {"label":"L PL","href":"/runner?step=left-outer-shin"}
+    ]
+  },
+  "right-calf": {
+    "key": "R12",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Right calf",
+    "subtitle": "Gastrocnemius · Lateral head",
+    "blocks": [
+      {"kind":"image","text":"right-calf-back"},
+      {"kind":"details","rows":[["Coverage","4 measures use this muscle."]]}
+    ],
+    "actions": [
+      {"label":"Calf peak after contact","href":"/runner?step=calf-peak-after-contact"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Front","href":"/runner?step=your-muscles"},
+      {"label":"L GL","href":"/runner?step=calf-peak-after-contact"},
+      {"label":"Calf push-off activity","href":"/runner?step=power"},
+      {"label":"Calf switches on before contact","href":"/runner?step=economy"}
+    ]
+  },
+  "right-thigh": {
+    "key": "R14",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Right thigh",
+    "subtitle": "Vastus lateralis · Right",
+    "blocks": [
+      {"kind":"image","text":"right-thigh"},
+      {"kind":"details","rows":[["Coverage","2 measures use this muscle."],["Next session","1 measure is still waiting."]]}
+    ],
+    "actions": [
+      {"label":"Quadriceps strength","href":"/runner?step=what-the-next-session-adds"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Front","href":"/runner?step=your-muscles"},
+      {"label":"Back","href":"/runner?step=right-calf"},
+      {"label":"L PL","href":"/runner?step=left-outer-shin"},
+      {"label":"R PL","href":"/runner?step=right-calf"}
+    ]
+  },
+  "plan": {
+    "key": "R15",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Plan",
+    "subtitle": "Examples a coach might set. Stop any drill or run that causes pain.",
+    "blocks": [
+      {"kind":"image","text":"training"},
+      {"kind":"details","rows":[["Compare sessions","Use the same shoes and surface to check whether the rise returns."],["Cool down","Easy walking for a few minutes."],["If pain continues","See a physiotherapist or doctor."]]}
+    ],
+    "actions": [
+      {"label":"What the next session adds","href":"/runner?step=what-the-next-session-adds"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"See whether the impact rise returns","href":"/runner?step=impacts-rose-across-six-minutes"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Single-leg heel raise, with support","href":"/runner?step=power"},
+      {"label":"Split squat","href":"/runner?step=economy"},
+      {"label":"Single-leg stance, eyes open and closed","href":"/runner?step=symmetry"},
+      {"label":"Tap all four bands together","href":"/runner?step=symmetry"},
+      {"label":"Hang still, load the ankle more","href":"/runner?step=what-the-next-session-adds"}
+    ]
+  },
+  "what-the-next-session-adds": {
+    "key": "R16",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "What the next session adds",
+    "subtitle": "Four measures have no number yet.",
+    "blocks": [
+      {"kind":"image","text":"device"},
+      {"kind":"details","rows":[["Quadriceps strength","The hanging reference moved and the right thigh signal was unusable."],["Stride rhythm variation","Needs longer uninterrupted straights."],["Reactive strength","Needs repeated rebound hops."],["Ground contact time","Needs a gyroscope or foot sensor."]]}
+    ],
+    "actions": [
+      {"label":"Done","href":"/runner"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner?step=plan"},
+      {"label":"Fine print","href":"/runner?step=fine-print"}
+    ]
+  },
+  "fine-print": {
+    "key": "R17",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Fine print",
+    "subtitle": "This describes one session and cannot establish a diagnosis.",
+    "blocks": [
+      {"kind":"details","rows":[["Course used in report","10.8 m · Measured loop"],["Session","31.4 minutes"],["Sensors","4 bands · Both thighs and shanks"],["Band clock difference","17 to 33 ms against a 12 ms limit"]]}
+    ],
+    "actions": [
+      {"label":"Back","href":"/runner?step=what-the-next-session-adds"}
+    ],
+    "more": []
+  },
+  "left-outer-shin": {
+    "key": "R13",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Left outer shin",
+    "subtitle": "Peroneus longus · Left",
+    "blocks": [
+      {"kind":"image","text":"left-lower-leg"},
+      {"kind":"details","rows":[["Coverage","No measure uses this muscle yet."],["Right side","Calf peak and calf push-off in Power"]]}
+    ],
+    "actions": [
+      {"label":"See the right side","href":"/runner?step=right-calf"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Measures","href":"/runner?step=measures"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Front","href":"/runner?step=your-muscles"},
+      {"label":"Back","href":"/runner?step=right-calf"},
+      {"label":"R VL","href":"/runner?step=right-thigh"},
+      {"label":"R PL","href":"/runner?step=right-calf"}
+    ]
+  },
+  "calf-peak-after-contact": {
+    "key": "R10",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Calf peak after contact",
+    "subtitle": "A fictional run, with timing uncertainty.",
+    "blocks": [
+      {"kind":"image","text":"right-calf-back"},
+      {"kind":"details","rows":[["Recorded estimate","112 ms"],["Timing limit","About 25 ms either way"]]}
+    ],
+    "actions": [
+      {"label":"Close","href":"/runner?step=power"},
+      {"label":"Dim","href":"/runner?step=power"}
+    ],
+    "more": []
+  },
+  "measures-hub": {
+    "key": "R05b",
+    "role": "PATIENT APP",
+    "icon": "pulse",
+    "section": "RUNNER",
+    "title": "Measures hub",
+    "subtitle": "A steady 151.5 steps a minute, a 25.9 cm hop, and shank impacts that rose across six minutes. Four measures have no number yet, and each says why.",
+    "blocks": [
+      {"kind":"notice","text":"Measures hub · card pressed (state)","note":"A steady 151.5 steps a minute, a 25.9 cm hop, and shank impacts that rose across six minutes. Four measures have no number yet, and each says why."}
+    ],
+    "actions": [
+      {"label":"Power","href":"/runner?step=power"},
+      {"label":"Story","href":"/runner?step=your-run-replayed"},
+      {"label":"Body","href":"/runner?step=your-muscles"},
+      {"label":"Plan","href":"/runner?step=plan"},
+      {"label":"Economy","href":"/runner?step=economy"}
+    ],
+    "more": [
+      {"label":"Back","href":"/runner"},
+      {"label":"Symmetry","href":"/runner?step=symmetry"},
+      {"label":"Durability","href":"/runner?step=durability"}
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "index": {
+    "key": "M01",
+    "role": "PATIENT DISPLAY",
+    "icon": "person",
+    "section": "PATIENT DISPLAY",
+    "title": "Connect display",
+    "subtitle": "Enter the eight digits shown on the doctor’s screen.",
+    "blocks": [
+      {"kind":"code","text":"48206015"}
+    ],
+    "actions": [
+      {"label":"Connect display","href":"/live?step=start-block"}
+    ],
+    "notes": [
+      "Next view · Doctor app"
+    ],
+    "more": [
+      {"label":"Try an expired code","href":"/display?step=display-cleared","alternate":true},
+      {"label":"Back","href":"/live?step=patient-screen"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Code already used","href":"/display?step=code-no-longer-works","alternate":true}
+    ]
+  },
+  "knee-extension": {
+    "key": "M02",
+    "role": "PATIENT DISPLAY",
+    "icon": "person",
+    "section": "PATIENT DISPLAY",
+    "title": "Knee extension",
+    "subtitle": "Fictional count · Follow the cue on this display.",
+    "blocks": [
+      {"kind":"timer","text":"1 / 2","note":"Simulated repetitions"}
+    ],
+    "actions": [
+      {"label":"Disconnect display","href":"/display?step=display-cleared"},
+      {"label":"Return to doctor view","href":"/live?step=recording"}
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=recording"},
+      {"label":"All journeys","href":"/journeys"},
+      {"label":"Recording ended","href":"/display?step=session-ended","alternate":true}
+    ]
+  },
+  "display-cleared": {
+    "key": "M03",
+    "role": "PATIENT DISPLAY",
+    "icon": "person",
+    "section": "PATIENT DISPLAY",
+    "title": "Display cleared",
+    "subtitle": "Ask for a fresh code to reconnect.",
+    "blocks": [
+      {"kind":"notice","text":"Display cleared","note":"Ask for a fresh code to reconnect."}
+    ],
+    "actions": [
+      {"label":"Return to setup","href":"/live?step=safety-before-placement"}
+    ],
+    "notes": [
+      "Next view · Doctor app"
+    ],
+    "more": [
+      {"label":"Back","href":"/live?step=safety-before-placement"},
+      {"label":"All journeys","href":"/journeys"}
+    ]
+  },
+  "code-no-longer-works": {
+    "key": "N23",
+    "role": "PATIENT DISPLAY",
+    "icon": "person",
+    "section": "PATIENT DISPLAY",
+    "title": "Code no longer works",
+    "subtitle": "This display is clear. Ask the doctor for a new code.",
+    "blocks": [
+      {"kind":"details","rows":[["Code","Used or expired"],["Display","No active session"]]}
+    ],
+    "actions": [
+      {"label":"Enter new code","href":"/display"},
+      {"label":"Create a code on the console","href":"/live?step=patient-screen"}
+    ],
+    "more": []
+  },
+  "session-ended": {
+    "key": "N24",
+    "role": "PATIENT DISPLAY",
+    "icon": "person",
+    "section": "PATIENT DISPLAY",
+    "title": "Session ended",
+    "subtitle": "The demonstration has ended. This display has no active pairing.",
+    "blocks": [
+      {"kind":"details","rows":[["Connection","Closed"],["Previous count","Cleared"]]}
+    ],
+    "actions": [
+      {"label":"Pair with a new code","href":"/display"},
+      {"label":"Return to the console","href":"/live?step=save-the-session"}
+    ],
+    "more": []
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "index": {
+    "key": "N49",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Message my care team",
+    "subtitle": "Your choice applies to messages with Mehta Health. Nothing will be sent until you review the draft.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected","Let me message my care team"],["Change later","You · Consent"],["Outgoing messages","None"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/ask?step=review-your-message"},
+      {"label":"Clear selection","href":"/patient/ask?step=allow-care-team-messages"},
+      {"label":"Not now","href":"/patient/account"}
+    ],
+    "more": []
+  },
+  "review-ai-access": {
+    "key": "N50",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Review AI access",
+    "subtitle": "In this example, you chose to allow access for this conversation. Your question is still waiting.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected","Predict AI can read my record"],["Scope","Relevant reports, logs and wearable data"],["Message","Not sent yet"]]}
+    ],
+    "actions": [
+      {"label":"Continue","href":"/patient/ask?step=reading-your-record"},
+      {"label":"Review details or turn off","href":"/patient/ask?step=allow-access-to-your-record"},
+      {"label":"Not now","href":"/patient/today"}
+    ],
+    "more": []
+  },
+  "review-the-printed-unit": {
+    "key": "N51",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Review the printed unit",
+    "subtitle": "Check that your selection matches the original report before you save.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Ferritin · sample report"],["Selected","ng/mL or µg/L"],["Reading","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Save unit","href":"/patient/consent?step=review-your-report"},
+      {"label":"Choose another unit","href":"/patient/twin?step=check-the-ferritin-unit"}
+    ],
+    "more": []
+  },
+  "leave-the-unit-unconfirmed": {
+    "key": "N54",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Leave the unit unconfirmed",
+    "subtitle": "This entry will stay out of results until the lab confirms the unit.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Ferritin · sample report"],["Selected","Not printed"],["Reading","Withheld"]]}
+    ],
+    "actions": [
+      {"label":"Leave unconfirmed","href":"/patient/twin?step=review-your-report"},
+      {"label":"Choose another unit","href":"/patient/twin?step=check-the-ferritin-unit"}
+    ],
+    "more": []
+  },
+  "review-the-printed-unit-2": {
+    "key": "N55",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Review the printed unit",
+    "subtitle": "Check that your selection matches the original report before you save.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Ferritin · sample report"],["Selected","pmol/L"],["Reading","Awaiting confirmation"]]}
+    ],
+    "actions": [
+      {"label":"Save unit","href":"/patient/consent?step=review-your-report-2"},
+      {"label":"Choose another unit","href":"/patient/twin?step=check-the-ferritin-unit"}
+    ],
+    "more": []
+  },
+  "confirm-the-entry": {
+    "key": "N52",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Confirm the entry",
+    "subtitle": "Check the drink and serving before returning to your log.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected","Tea with milk"],["Serving","Small cup"],["Status","Not yet logged"]]}
+    ],
+    "actions": [
+      {"label":"Pick one","href":"/patient/consent?step=review-this-drink"},
+      {"label":"Change choice","href":"/patient/log?step=which-tea-did-you-have"}
+    ],
+    "more": []
+  },
+  "confirm-the-entry-2": {
+    "key": "N53",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Confirm the entry",
+    "subtitle": "Check the drink and serving before returning to your log.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected","Tea without milk"],["Serving","Small cup"],["Status","Not yet logged"]]}
+    ],
+    "actions": [
+      {"label":"Pick one","href":"/patient/consent?step=review-this-drink-2"},
+      {"label":"Change choice","href":"/patient/log?step=which-tea-did-you-have"}
+    ],
+    "more": []
+  },
+  "review-this-drink": {
+    "key": "N56",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Review this drink",
+    "subtitle": "Check the serving before saving it to the example day.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected","Tea with milk"],["Serving","Small cup"],["Status","Draft"]]}
+    ],
+    "actions": [
+      {"label":"Save entry","href":"/patient/consent?step=entry-saved"},
+      {"label":"Change choice","href":"/patient/log?step=which-tea-did-you-have"}
+    ],
+    "more": []
+  },
+  "entry-saved": {
+    "key": "N58",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Entry saved",
+    "subtitle": "The drink is on your example log.",
+    "blocks": [
+      {"kind":"details","rows":[["Today","Tea with milk"],["Serving","Small cup"]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/today"},
+      {"label":"Review entry","href":"/patient/consent?step=review-this-drink"}
+    ],
+    "more": []
+  },
+  "review-this-drink-2": {
+    "key": "N57",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Review this drink",
+    "subtitle": "Check the serving before saving it to the example day.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected","Tea without milk"],["Serving","Small cup"],["Status","Draft"]]}
+    ],
+    "actions": [
+      {"label":"Save entry","href":"/patient/consent?step=entry-saved-2"},
+      {"label":"Change choice","href":"/patient/log?step=which-tea-did-you-have"}
+    ],
+    "more": []
+  },
+  "entry-saved-2": {
+    "key": "N59",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Entry saved",
+    "subtitle": "The drink is on your example log.",
+    "blocks": [
+      {"kind":"details","rows":[["Today","Tea without milk"],["Serving","Small cup"]]}
+    ],
+    "actions": [
+      {"label":"Back to Today","href":"/patient/today"},
+      {"label":"Review entry","href":"/patient/consent?step=review-this-drink-2"}
+    ],
+    "more": []
+  },
+  "review-your-report": {
+    "key": "N60",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Review your report",
+    "subtitle": "The printed unit is recorded in your draft. The marker still needs review before you can use it.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Ferritin · example report"],["Printed unit","ng/mL or µg/L"],["Status","Waiting for review"]]}
+    ],
+    "actions": [
+      {"label":"Confirm","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Recheck unit","href":"/patient/twin?step=check-the-ferritin-unit"}
+    ],
+    "more": []
+  },
+  "review-your-report-2": {
+    "key": "N61",
+    "role": "PATIENT APP",
+    "icon": "lock",
+    "section": "CONSENT & CHOICES",
+    "title": "Review your report",
+    "subtitle": "The printed unit is recorded in your draft. The marker still needs review before you can use it.",
+    "blocks": [
+      {"kind":"details","rows":[["Marker","Ferritin · example report"],["Printed unit","pmol/L"],["Status","Waiting for review"]]}
+    ],
+    "actions": [
+      {"label":"Confirm","href":"/patient/twin?step=your-blood-report"},
+      {"label":"Recheck unit","href":"/patient/twin?step=check-the-ferritin-unit"}
+    ],
+    "more": []
+  }
+}

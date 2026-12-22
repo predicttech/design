@@ -1,0 +1,69 @@
+{
+  "index": {
+    "key": "N07",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "VISIT MANAGEMENT",
+    "title": "Review time change",
+    "subtitle": "The original slot stays reserved until you confirm the new one.",
+    "blocks": [
+      {"kind":"details","rows":[["Original day","$visitDay"],["Original time · IST","$visitTime"],["New request","Mon 21 Dec · 2 pm"],["Doctor","$visitDoctor"],["Clinic","$visitClinic"]]}
+    ],
+    "actions": [
+      {"label":"Confirm new time","href":"/appointments?step=time-updated","effects":[{"set":"visitDay","value":"Mon 21 Dec"},{"set":"visitTime","value":"2 pm"},{"set":"savedVisit","value":true},{"set":"savedAsha","value":false},{"set":"savedDay","value":"Mon 21 Dec"},{"set":"savedTime","value":"2 pm"},{"set":"savedDoctor","value":{"ref":"visitDoctor"}},{"set":"savedClinic","value":{"ref":"visitClinic"}},{"go":"/appointments?step=time-updated"}]},
+      {"label":"Keep original time","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Another booking took this time","href":"/requests?step=request-unavailable","alternate":true}
+    ]
+  },
+  "time-updated": {
+    "key": "N09",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "VISIT MANAGEMENT",
+    "title": "Time updated",
+    "subtitle": "The patient can see the new visit time. No visit answers are included in the schedule.",
+    "blocks": [
+      {"kind":"details","rows":[["Mon 21 Dec","2 pm IST"],["Clinic","$visitClinic"],["Original time","Released"]]}
+    ],
+    "actions": [
+      {"label":"Return to clinic","href":"/clinic","effects":[{"set":"visitDay","value":"Mon 21 Dec"},{"set":"visitTime","value":"2 pm"},{"go":"/clinic"}]},
+      {"label":"View patient confirmation","href":"/patient/booking?step=your-new-time","effects":[{"set":"visitDay","value":"Mon 21 Dec"},{"set":"visitTime","value":"2 pm"},{"go":"/patient/booking?step=your-new-time"}]}
+    ],
+    "more": []
+  },
+  "visit-access-closed": {
+    "key": "N12",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "VISIT MANAGEMENT",
+    "title": "Visit access closed",
+    "subtitle": "The patient stopped sharing. Records and live controls are unavailable. Request fresh permission before continuing.",
+    "blocks": [
+      {"kind":"details","rows":[["Access","Withdrawn"],["Second screen","Cleared"],["Recording","Closed"]]}
+    ],
+    "actions": [
+      {"label":"Return to clinic","href":"/clinic"},
+      {"label":"Review sharing as patient","href":"/patient/sharing?step=sharing-is-off"}
+    ],
+    "more": []
+  },
+  "resume-the-visit": {
+    "key": "N48",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "VISIT MANAGEMENT",
+    "title": "Resume the visit",
+    "subtitle": "Reopen the selected visit and confirm the last saved step. Pairing and safety checks must be repeated on this device.",
+    "blocks": [
+      {"kind":"details","rows":[["Saved","Knee protocol"],["Recording","Not started"],["Pairing","Check again"]]}
+    ],
+    "actions": [
+      {"label":"Review safety","href":"/live?step=safety-before-placement"},
+      {"label":"Edit protocol","href":"/live"},
+      {"label":"Back to clinic","href":"/clinic"}
+    ],
+    "more": []
+  }
+}

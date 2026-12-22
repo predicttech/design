@@ -1,0 +1,282 @@
+{
+  "index": {
+    "key": "S0396",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Medicines and supplements",
+    "subtitle": "Review the in-app list and check allergies before making changes.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Drug allergies","None recorded here"]]}
+    ],
+    "actions": [
+      {"label":"New prescription","href":"/patients/medicines?step=find-a-medicine"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Vitamin D 60,000 IU weekly, prescribed by Dr. Mehta Stop"}
+    ],
+    "more": [
+      {"label":"Drug allergies None recorded here. Ask, other clinics too. Add","href":"/patients/medicines?step=record-a-drug-allergy","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines?step=record-a-drug-allergy"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/plan"},
+      {"label":"Prescriptions","href":"/patients/dashboard?step=prescriptions","alternate":true}
+    ]
+  },
+  "find-a-medicine": {
+    "key": "S0397",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Find a medicine",
+    "subtitle": "Select a checked name or review a typed entry before adding it.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Prescription","Private draft"]]}
+    ],
+    "actions": [
+      {"label":"Vitamin B12 Supplement, checked list Add","href":"/patients/medicines?step=dose-and-timing"},
+      {"label":"Repeat last for Rohan Vitamin D, 60,000 IU weekly","href":"/patients/medicines?step=review-the-draft","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines?step=review-the-draft"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Add \"vita\" as typed Not in the checked list Add","href":"/patients/medicines?step=add-a-typed-name"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Search medicines"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Clinic sets Saved by Mehta Health"},
+      {"label":"Vitamin D3 Supplement, checked list Add"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  },
+  "dose-and-timing": {
+    "key": "S0398",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Dose and timing",
+    "subtitle": "Check the dose, form and schedule before adding this item.",
+    "blocks": [
+      {"kind":"details","rows":[["Item","Vitamin B12"],["Category","Supplement"],["Schedule","Review frequency and days"]]}
+    ],
+    "actions": [
+      {"label":"Add to draft","href":"/patients/medicines?step=review-the-draft"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Dose"},
+      {"label":"Unit"},
+      {"label":"Form"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Every day"},
+      {"label":"Set days"},
+      {"label":"When needed"},
+      {"label":"Mon"},
+      {"label":"Tue"},
+      {"label":"Wed"},
+      {"label":"Thu"},
+      {"label":"Fri"},
+      {"label":"Sat"},
+      {"label":"Sun"},
+      {"label":"Dose 1"},
+      {"label":"Time"},
+      {"label":"Course, days"},
+      {"label":"Instructions"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/medicines?step=find-a-medicine"},
+      {"label":"Dose needs fixing","href":"/patients/medicines?step=dose-and-timing-2","alternate":true}
+    ]
+  },
+  "review-the-draft": {
+    "key": "S0399",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Review the draft",
+    "subtitle": "The patient can see this list only after it is issued.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Item","Vitamin B12"],["Allergies","Check before issue"]]}
+    ],
+    "actions": [
+      {"label":"Issue to patient","href":"/patients/medicines?step=medicine-list-issued"},
+      {"label":"Vitamin B12 Dose as entered, Sun, 08:30, ongoing Edit","href":"/patients/medicines?step=dose-and-timing"},
+      {"label":"Add another","href":"/patients/medicines?step=find-a-medicine"},
+      {"label":"Save draft","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Patient","href":"/patients"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Asked about allergies Including ones recorded at other clinics"},
+      {"label":"Note for the patient (optional)"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"A newer draft exists","href":"/patients/medicines?step=a-newer-draft-is-available","alternate":true}
+    ]
+  },
+  "medicine-list-issued": {
+    "key": "S0400",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Medicine list issued",
+    "subtitle": "The issued items now appear in the patient’s record with your name.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Item added","Vitamin B12"]]}
+    ],
+    "actions": [
+      {"label":"Vitamin D 60,000 IU weekly, prescribed by Dr. Mehta Stop","href":"/patients/medicines?step=stop-vitamin-d","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines?step=stop-vitamin-d"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"New prescription","href":"/patients/medicines?step=find-a-medicine"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Vitamin B12 Sun, ongoing. By you Stop"}
+    ],
+    "more": [
+      {"label":"Drug allergies None recorded here. Ask, other clinics too. Add","href":"/patients/medicines?step=record-a-drug-allergy","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines?step=record-a-drug-allergy"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/plan"}
+    ]
+  },
+  "add-a-typed-name": {
+    "key": "S0401",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Add a typed name",
+    "subtitle": "Check the spelling and category. The entry will be marked unchecked.",
+    "blocks": [
+      {"kind":"details","rows":[["Name","Entered manually"],["Category","Medicine or supplement"]]}
+    ],
+    "actions": [
+      {"label":"Continue"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Name"},
+      {"label":"Medicine"},
+      {"label":"Supplement"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/medicines?step=find-a-medicine"}
+    ]
+  },
+  "dose-and-timing-2": {
+    "key": "S0402",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Dose and timing",
+    "subtitle": "Check the dose, form and schedule before adding this item.",
+    "blocks": [
+      {"kind":"details","rows":[["Item","Vitamin B12"],["Category","Supplement"],["Schedule","Review frequency and days"]]}
+    ],
+    "actions": [
+      {"label":"Add to draft","href":"/patients/medicines?step=review-the-draft"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Dose"},
+      {"label":"Unit"},
+      {"label":"Form"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Every day"},
+      {"label":"Set days"},
+      {"label":"When needed"},
+      {"label":"Mon"},
+      {"label":"Tue"},
+      {"label":"Wed"},
+      {"label":"Thu"},
+      {"label":"Fri"},
+      {"label":"Sat"},
+      {"label":"Sun"},
+      {"label":"Dose 1"},
+      {"label":"Time"},
+      {"label":"Add a dose time"},
+      {"label":"Course, days"},
+      {"label":"Instructions"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/medicines?step=find-a-medicine"}
+    ]
+  },
+  "a-newer-draft-is-available": {
+    "key": "S0403",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "A newer draft is available",
+    "subtitle": "Open the latest version before editing or issuing this list.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Your edits","Not saved"],["Draft","Reloaded"]]}
+    ],
+    "actions": [
+      {"label":"See the new draft","href":"/patients/medicines?step=review-the-draft"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Vitamin B12 Dose as entered, Sun, 08:30, ongoing Edit"},
+      {"label":"Add another"},
+      {"label":"Note for the patient (optional)"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Asked about allergies Including ones recorded at other clinics"},
+      {"label":"Issue to patient"},
+      {"label":"Save draft"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  },
+  "stop-vitamin-d": {
+    "key": "S0404",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Stop Vitamin D?",
+    "subtitle": "Review the selected item before removing it from the patient’s list.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Selected item","Vitamin D"],["If stopped","Removed today"]]}
+    ],
+    "actions": [
+      {"label":"Keep","href":"/patients/medicines?step=medicine-list-issued"},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Vitamin D 60,000 IU weekly, prescribed by Dr. Mehta Stop"},
+      {"label":"Vitamin B12 Sun, ongoing. By you Stop"},
+      {"label":"New prescription"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Drug allergies None recorded here. Ask, other clinics too. Add"},
+      {"label":"Ask PREDICT"},
+      {"label":"Stop"},
+      {"label":"Back","href":"/patients/medicines?step=medicine-list-issued"}
+    ]
+  },
+  "record-a-drug-allergy": {
+    "key": "S0405",
+    "role": "DOCTOR APP",
+    "icon": "person",
+    "section": "DOCTOR",
+    "title": "Record a drug allergy",
+    "subtitle": "Check the allergy history with the patient before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Patient","Rohan K."],["Medicine","Name required"],["Reaction","Optional"]]}
+    ],
+    "actions": [
+      {"label":"Record allergy","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"No known drug allergies","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]},
+      {"label":"Patient","href":"/patients"},
+      {"label":"Medicine"},
+      {"label":"Reaction (optional)"}
+    ],
+    "more": [
+      {"label":"Everything","href":"/profile"},
+      {"label":"History","href":"/patients?step=find-a-patient"},
+      {"label":"Ask PREDICT"},
+      {"label":"Back","href":"/patients/medicines","effects":[{"branches":[[{"ref":"show_medicines"},[{"go":"/patients/medicines"}]],[true,[{"set":"Selection","value":"Sharing is off"},{"set":"Result","value":"Rohan has switched this category off. Visit pages and existing reviews stay available."}]]]}]}
+    ]
+  }
+}

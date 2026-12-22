@@ -1,0 +1,99 @@
+{
+  "index": {
+    "key": "D015",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Clinic settings",
+    "subtitle": "Predict Test Clinic",
+    "blocks": [
+      {"kind":"details","rows":[["Monday to Friday","09:00 to 17:00"],["Saturday","09:00 to 13:00"],["Sunday","Closed"],["Clinician","Dr Priya Shah"]]}
+    ],
+    "actions": [
+      {"label":"Save clinic settings","href":"/clinic"},
+      {"label":"Add hours or change closures","href":"/settings?step=clinic-availability"},
+      {"label":"Cancel","href":"/clinic"},
+      {"label":"Invite a colleague","href":"/settings?step=invite-a-colleague"},
+      {"label":"Join with a code · unlinked doctor","href":"/settings?step=join-your-clinic"}
+    ],
+    "more": [
+      {"label":"Opening hours","href":"/settings?step=clinic-availability"},
+      {"label":"Manage invitations","href":"/assignments?step=invite-a-colleague"}
+    ]
+  },
+  "clinic-availability": {
+    "key": "D016",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Clinic availability",
+    "subtitle": "Check working hours against closed days before saving.",
+    "blocks": [
+      {"kind":"details","rows":[["Selected day","Friday 18 December"],["Working days","Mon–Fri"],["Visit length","15 minutes"],["Closed date","25 December 2026"]]}
+    ],
+    "actions": [
+      {"label":"Save clinic settings","href":"/clinic"},
+      {"label":"Review hours","href":"/settings"},
+      {"label":"Cancel","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Day 14"},
+      {"label":"Day 15"},
+      {"label":"Day 16"},
+      {"label":"Day 17"},
+      {"label":"Day 18"},
+      {"label":"Day 19"},
+      {"label":"Day 20"},
+      {"label":"15"},
+      {"label":"20"},
+      {"label":"30"},
+      {"label":"45"},
+      {"label":"60"},
+      {"label":"Mon–Fri"},
+      {"label":"Saturday"},
+      {"label":"Sunday"},
+      {"label":"Add hours"},
+      {"label":"Remove hours"},
+      {"label":"Add date"},
+      {"label":"Remove date"}
+    ]
+  },
+  "invite-a-colleague": {
+    "key": "D017",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Invite a colleague",
+    "subtitle": "Share this code with a clinician on your team. Patients need a separate invitation.",
+    "blocks": [
+      {"kind":"details","rows":[["Clinic","Predict Test Clinic"],["Staff invitation","CL7K9M"],["Use","Single use"],["Expires","After seven days"]]}
+    ],
+    "actions": [
+      {"label":"Return to settings","href":"/settings"}
+    ],
+    "more": [
+      {"label":"Copy code"},
+      {"label":"Copied"},
+      {"label":"Back to clinic settings","href":"/settings"}
+    ]
+  },
+  "join-your-clinic": {
+    "key": "D018",
+    "role": "DOCTOR APP",
+    "icon": "calendar",
+    "section": "CLINIC & BOOKINGS",
+    "title": "Join your clinic",
+    "subtitle": "Confirm the clinic name with your team before joining.",
+    "blocks": [
+      {"kind":"details","rows":[["Staff invitation","CL7K9M"],["If it has expired","Ask your clinic for another invite."]]}
+    ],
+    "actions": [
+      {"label":"Join with this code","href":"/clinic"},
+      {"label":"Cancel","href":"/clinic"}
+    ],
+    "more": [
+      {"label":"Invalid invitation","href":"/settings","alternate":true},
+      {"label":"Return to clinic settings","href":"/settings"}
+    ]
+  }
+}
