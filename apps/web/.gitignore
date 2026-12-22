@@ -1,1 +1,5 @@
 .originkit/
+
+# Generated from apps/design/public by next.config.ts
+/public/app/
+/public/figure/
