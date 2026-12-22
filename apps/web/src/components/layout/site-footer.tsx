@@ -75,6 +75,9 @@ export function SiteFooter() {
               <Link href="/science#muscle-intelligence" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
                 Muscle Intelligence
               </Link>
+              <Link href="/organisation" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
+                For Organisations
+              </Link>
               <Link href="/research" className="text-[15px] text-[var(--pn-text-strong)] hover:underline">
                 Studies
               </Link>

@@ -1,0 +1,28 @@
+.dial {
+  position: absolute;
+  inset: 5% -6% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--brand) 0 0.25deg,
+    transparent 0.25deg 3deg
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent 89%,
+    black 89% 99%,
+    transparent 100%
+  );
+  opacity: 0.3;
+}
+.portrait {
+  position: absolute;
+  width: 77%;
+  left: 11%;
+  top: 14%;
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(black 55%, transparent 88%),
+    linear-gradient(90deg, transparent, black 15% 86%, transparent);
+  mask-composite: intersect;
+}

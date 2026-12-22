@@ -385,7 +385,7 @@ export default function DevicePage() {
                 Select Colour — {color}
               </span>
               <div className="flex flex-wrap gap-2.5">
-                {(["Black", "Purple", "White"] as DeviceColor[]).map((c) => {
+                {(["Black", "Purple", "Grey"] as DeviceColor[]).map((c) => {
                   const selected = color === c
                   return (
                     <Button
@@ -406,7 +406,7 @@ export default function DevicePage() {
                               ? "#18181b"
                               : c === "Purple"
                                 ? "#6b35d9"
-                                : "#f4f4f0",
+                                : "#92979d",
                         }}
                       />
                       {c}

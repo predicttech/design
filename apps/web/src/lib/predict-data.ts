@@ -284,7 +284,7 @@ export const MEGA_MENUS: Record<
     title: "Research",
     links: [
       { label: "For Clinicians", href: "/research#clinicians", description: "Clinical biomarker panels & protocols" },
-      { label: "For Organisations", href: "/research#organisations", description: "Population & team longevity" },
+      { label: "For Organisations", href: "/organisation", description: "Explore the Predict member experience" },
       { label: "For Independent Researchers", href: "/research#independent", description: "Open dataset collaborations" },
     ],
     featured: [

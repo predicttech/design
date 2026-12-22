@@ -48,6 +48,7 @@ const FOR_PROVIDERS_NAV: {
     { key: "collaboration", label: "Collaboration", href: "/collaboration" },
     { key: "predict-lab", label: "Predict Lab", href: "/predict-lab" },
     { label: "Predict Care", href: "/predict-care" },
+    { label: "Organisation", href: "/organisation" },
     { label: "Join Waitlist", href: "/waitlist", external: true },
   ]
 
@@ -74,6 +75,7 @@ export function TopNav() {
       pathname.startsWith("/research") ||
       pathname.startsWith("/collaboration") ||
       pathname.startsWith("/predict-lab") ||
+      pathname.startsWith("/organisation") ||
       pathname.startsWith("/predict-care")
     ) {
       setAudience("for-providers")
@@ -287,7 +289,7 @@ export function TopNav() {
         {/* Bottom Row: Main Menu */}
         <nav
           aria-label="Main navigation"
-          className="-mx-4 no-scrollbar flex items-center justify-start gap-6 overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0"
+          className="-mx-4 no-scrollbar flex items-center justify-start gap-6 overflow-x-auto px-4 sm:mx-0 sm:justify-center-safe sm:px-0"
         >
           {navItems.map((item) => {
             const isActive = item.key

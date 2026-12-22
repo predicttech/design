@@ -1,4 +1,5 @@
 @import "@workspace/ui/globals.css";
+@source "../../../design/src/components/screens";
 
 :root {
   --pn-bg: #fffffc;

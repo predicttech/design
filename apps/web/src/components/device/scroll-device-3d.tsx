@@ -6,12 +6,12 @@ import { Center, ContactShadows, Environment } from "@react-three/drei"
 import * as THREE from "three"
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js"
 
-export type DeviceColor = "Black" | "Purple" | "White"
+export type DeviceColor = "Black" | "Purple" | "Grey"
 
 const COLOR_MAP: Record<DeviceColor, string> = {
   Black: "#1e2429",
   Purple: "#6b35d9",
-  White: "#f0f2f4",
+  Grey: "#92979d",
 }
 
 function getScrollProgress(): number {
