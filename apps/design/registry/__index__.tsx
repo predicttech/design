@@ -7,6 +7,24 @@ import * as React from "react"
 
 // biome-ignore lint/suspicious/noExplicitAny: Auto-generated registry index with dynamic component types
 export const Index: Record<string, any> = {
+  "day-gauge-demo": {
+    name: "day-gauge-demo",
+    description: "Interactive day gauge",
+    type: "registry:block",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/predict/ui/day-gauge/day-gauge-demo.tsx",
+      type: "registry:block",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/predict/ui/day-gauge/day-gauge-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
   "bio-clock-demo": {
     name: "bio-clock-demo",
     description: "Basic",

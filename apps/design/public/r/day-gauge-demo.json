@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-gauge-demo",
+  "type": "registry:block",
+  "description": "Interactive day gauge",
+  "files": [
+    {
+      "path": "registry/predict/ui/day-gauge/day-gauge-demo.tsx",
+      "content": "\"use client\"\n\nimport { DayGauge, type DayGaugeDay } from \"@workspace/ui/predict/day-gauge\"\n\nfunction log(\n  day: string,\n  date: number,\n  score: number,\n  morning: number,\n  snack: string,\n  evening: number\n): DayGaugeDay {\n  return {\n    day,\n    date: `${date} December, 2026`,\n    score,\n    entries: [\n      { label: \"Walk\", value: `${morning} Min` },\n      { label: \"Snack\", value: snack },\n      { label: \"Walk\", value: `${evening} Min` },\n    ],\n  }\n}\n\nconst week = [\n  log(\"Sunday\", 20, 72, 35, \"Apple\", 20),\n  log(\"Monday\", 21, 64, 25, \"Almonds\", 30),\n  log(\"Tuesday\", 22, 81, 40, \"Yogurt\", 25),\n  log(\"Wednesday\", 23, 25, 40, \"Roasted Chana\", 40),\n  log(\"Thursday\", 24, 58, 20, \"Banana\", 35),\n  log(\"Friday\", 25, 76, 45, \"Walnuts\", 30),\n  log(\"Saturday\", 26, 92, 50, \"Orange\", 40),\n]\n\nexport function DayGaugeDemo() {\n  return <DayGauge days={week} defaultIndex={4} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

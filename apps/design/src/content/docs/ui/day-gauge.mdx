@@ -1,0 +1,44 @@
+---
+title: Day Gauge
+description: Pick a day on the arc to see its score and activity log.
+---
+
+<ComponentPreview name="day-gauge-demo" />
+
+[Open the standalone preview](/view/day-gauge)
+
+## Interaction
+
+Select any day to bring it to the centre and open its card. Swipe left or right, use the arrow keys, or select a neighbouring card to change days. Select the centre day again or press Escape to close the card.
+
+## Usage
+
+```tsx
+import { DayGauge } from "@workspace/ui/predict/day-gauge"
+
+<DayGauge days={week} defaultIndex={3} defaultOpen />
+```
+
+Pass seven consecutive days in display order. Each day has a full weekday name, a formatted date, a score out of 100 and up to three short activity entries.
+
+```tsx
+const wednesday = {
+  day: "Wednesday",
+  date: "23 December, 2026",
+  score: 25,
+  entries: [
+    { label: "Walk", value: "40 Min" },
+    { label: "Snack", value: "Roasted Chana" },
+    { label: "Walk", value: "40 Min" },
+  ],
+}
+```
+
+## Options
+
+| Prop | Behaviour |
+| --- | --- |
+| `defaultIndex` | Zero-based index of the day at the top of the arc. Defaults to 3. |
+| `defaultOpen` | Opens the selected card on first render. Defaults to false. |
+| `onDayChange` | Receives the selected day and its index when the day changes. |
+| `className` | Adds styles to the responsive wrapper. |

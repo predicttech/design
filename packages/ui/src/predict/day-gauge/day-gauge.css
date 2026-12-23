@@ -1,0 +1,42 @@
+/* The Figma dial rotates under a stationary fade. */
+.day-gauge-track {
+  left: -48.95px;
+  top: 11.6px;
+  width: 501.95px;
+  height: 376.987px;
+  overflow: clip;
+  mask-image: linear-gradient(black, transparent);
+}
+.day-gauge-ticks {
+  position: absolute;
+  left: -2.051px;
+  top: 23.152px;
+  width: 505px;
+  height: 505px;
+  background: var(--brand);
+  mask: url("./dial.svg") no-repeat;
+}
+.day-gauge-score {
+  background:
+    url("./segments.svg") top center no-repeat,
+    url("./score.svg") center 15.5px no-repeat;
+}
+.day-gauge-score::before,
+.day-gauge-score::after {
+  content: "";
+  position: absolute;
+  background-color: var(--lavender);
+}
+.day-gauge-score::before {
+  inset: 0;
+  transform: rotate(180deg);
+  mask:
+    url("./segments.svg") top center no-repeat,
+    url("./score.svg") center 15.5px no-repeat;
+  z-index: -1;
+}
+.day-gauge-score::after {
+  inset: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 10px 20px rgb(255 255 255 / 25%);
+}

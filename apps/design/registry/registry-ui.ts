@@ -2,6 +2,17 @@ import type { Registry } from "shadcn/schema"
 
 export const ui: Registry["items"] = [
   {
+    name: "day-gauge-demo",
+    description: "Interactive day gauge",
+    type: "registry:block",
+    files: [
+      {
+        path: "ui/day-gauge/day-gauge-demo.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
     name: "bio-clock-demo",
     description: "Basic",
     type: "registry:block",
