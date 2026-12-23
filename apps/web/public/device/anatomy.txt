@@ -1,0 +1,51 @@
+calf.glb is adapted by Predict from scene-lod2.glb. Left lower-limb geometry isolated and cropped, rest pose baked, muscles grouped, vertex attributes reduced and meshes recompressed. Materials, colour and movement for the illustration are new. Distributed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+## Anatomy model
+
+Files: scene-lod0.glb, scene-lod1.glb, scene-lod2.glb, vocabulary.json.
+
+- **"Z-Anatomy - The libre 3D atlas of anatomy"** by Gauthier Kervyn & Marcin Zielinski, https://github.com/Z-Anatomy/Models-of-human-anatomy, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  - Source: https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/Z-Anatomy.zip (Models-of-human-anatomy master, Z-Anatomy.zip git blob f43cabc6f366b2a6058dd2ed4a2b3c7b9b2492cb); zip sha256 e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736; Z-Anatomy/Startup.blend sha256 9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd.
+- **"BodyParts3D - The Database Center for Life Science - CC BY-SA 2.1 Japan"** (https://creativecommons.org/licenses/by-sa/2.1/jp/; source https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html). Z-Anatomy is based on it: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan".
+- **Modified: yes.** Smoothed, decimated, merged, rigged, retextured. In detail: limb and girdle muscles, tendons and bones of both sides are kept, plus the major trunk and neck muscles, the linea alba, the posterior thoracolumbar fascia, the sternum and the hyoid as unlabelled context, and every other structure is dropped; object transforms are applied and mirrored left-side winding is fixed; both biceps brachii heads are merged into one muscle and the first dorsal interosseous is split from the other dorsal interossei of the hand; the trunk and neck muscles and LOD1 and LOD2 are decimated; a new skin is made by voxelising the skin-region surfaces (hair left out, the urogenital region smoothed to a neutral shape), kept 4 mm outside the muscles and bones, separated where a limb touched the trunk or another limb, and smoothed with volume-preserving Taubin smoothing; the head, and the trunk and neck apart from those muscles, are exported only as that skin; a 50-bone landmark rig with smooth skin weights, fibre-direction UVs, tangents, baked ambient occlusion, cavity and tendon masks, anatomical anchor points, procedural detail normals and pose-space corrective shapes (morph targets driven by joint angle) are added.
+- The adapted model may be copied and adapted under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); see ASSETS-LICENSE.md.
+- Not included: "Brainder" and "White matter" (University of Washington); "Cranial Nerves and Foramina" (University of Dundee, CAHID, CC BY 4.0); "Anatomy of the Inner Ear" (University of Dundee School of Medicine, CC BY-NC-SA 4.0); "Kidney" (Lissie Cowley, CC BY-NC 4.0); Wikipedia definitions (CC BY-SA 3.0). Z-Anatomy's licence names these upstream models; no structure derived from them, no brain, white-matter or cranial-nerve model and no definition text is in these files.
+
+**Disclaimer of warranties (CC BY-SA 4.0, section 5a).** Unless otherwise separately undertaken by the Licensor, to the extent possible, the Licensor offers the Licensed Material as-is and as-available, and makes no representations or warranties of any kind concerning the Licensed Material, whether express, implied, statutory, or other. This includes, without limitation, warranties of title, merchantability, fitness for a particular purpose, non-infringement, absence of latent or other defects, accuracy, or the presence or absence of errors, whether or not known or discoverable. Where disclaimers of warranties are not allowed in full or in part, this disclaimer may not apply to You.
+
+Z-Anatomy's own credits, verbatim (text block `1.Licence` in Startup.blend):
+
+```
+This file is a mixed and modified version of several open source files. 
+Most of it comes from two different files made by "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan"
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+
+
+With regard to this database, you are licensed to:
+
+    freely access part or whole of this database, and acquire data;
+    freely redistribute part or whole of the data from this database; and
+    freely create and distribute database and other derivative works based on part or whole of the data from this database,
+
+under the license, as long as you comply with the following conditions:
+
+    You must attribute this database in the manner specified by the author or licensor when distributing part or whole of this database or any derivative work.
+    You must distribute any derivative work based on part or whole of the data from this database under the license.
+    You need to contact the Licensor shown below to request a license for use of this database or any part thereof not licensed under the license.
+
+The contribution of 'Z-anatomy' has been to
+-repair the meshes (they should all be 'watertight')
+-reduce the weight of the files (cleaning; cloning symmetrical structures)
+-rename and organize the anatomical structures according to the 'Terminologia Anatomica-2d edition(2019)'
+-integrate the structures of the 1st model into the second, when they were missing 
+-Add materials
+-Add the muscular insertions (of the appendicular skeleton,so far)
+-Create a shortcut that gives access to collection through a double Left-clic
+---
+
+If you use, share, sell, mix, fix or modify these files; 
+please be sure attribute these files as follows:
+"BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan"
+mixed and modified by 'Z-anatomy.com'
+```
+
+

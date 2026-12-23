@@ -1,0 +1,142 @@
+.parts,
+.concepts {
+  display: grid;
+  isolation: isolate;
+}
+
+/* Share the first grid cell with the button so the moving highlight always
+   inherits the row height, even when the controls switch to a compact grid. */
+.parts::before,
+.concepts::before,
+.parts > button:first-child,
+.concepts > button:first-child {
+  grid-area: 1 / 1;
+}
+.parts::before,
+.concepts::before {
+  content: "";
+  pointer-events: none;
+  z-index: -1;
+  border-radius: var(--radius);
+  transition: transform var(--t-3, 420ms) var(--motion);
+}
+.parts::before {
+  background: linear-gradient(
+    112deg,
+    rgb(var(--tint) / 0.16),
+    rgb(var(--tint) / 0.065)
+  );
+  box-shadow: inset 0 0 0 1px rgb(var(--tint) / 0.12);
+}
+.parts:has(> button:nth-child(2)[aria-pressed="true"])::before {
+  transform: translateY(100%);
+}
+.parts:has(> button:nth-child(3)[aria-pressed="true"])::before {
+  transform: translateY(200%);
+}
+.parts > button[aria-pressed="true"]:enabled,
+.concepts > button[aria-pressed="true"]:enabled {
+  background: transparent;
+}
+.concepts > button[aria-pressed="true"]:enabled {
+  color: var(--ink);
+  font-weight: 600;
+}
+.parts > button > svg,
+.concepts > button {
+  transition:
+    transform var(--t-2, 240ms) var(--motion),
+    color var(--t-2, 240ms);
+}
+.parts > button[aria-pressed="true"] > svg:last-child {
+  transform: translateX(3px);
+}
+.concepts::before {
+  background: rgb(var(--tint) / 0.16);
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    0 3px 10px rgb(var(--tint) / 0.12);
+}
+.concepts {
+  --jump: calc(100% + 7px);
+}
+.concepts:has(> button:nth-child(2)[aria-pressed="true"])::before {
+  transform: translateX(var(--jump));
+}
+.concepts:has(> button:nth-child(3)[aria-pressed="true"])::before {
+  transform: translateY(var(--jump));
+}
+.concepts:has(> button:nth-child(4)[aria-pressed="true"])::before {
+  transform: translate(var(--jump), var(--jump));
+}
+@media (max-width: 819px) and (max-height: 820px),
+  (min-width: 820px) and (max-height: 690px) {
+  .parts:has(> button:nth-child(2)[aria-pressed="true"])::before {
+    transform: translateX(calc(100% + 4px));
+  }
+  .parts:has(> button:nth-child(3)[aria-pressed="true"])::before {
+    transform: translateY(calc(100% + 4px));
+  }
+}
+
+.playback {
+  font-variant-numeric: tabular-nums;
+}
+.plot {
+  position: relative;
+  contain: layout;
+}
+.plot svg {
+  width: 100%;
+  height: 100%;
+}
+.plot path,
+.wave path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.cursor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  background: currentColor;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, currentColor 14%, transparent),
+    0 2px 8px rgb(var(--tint) / 0.28);
+}
+.controls > button svg,
+.total {
+  animation: settle var(--t-2, 240ms) var(--motion);
+}
+.total {
+  display: inline-block;
+}
+.mealCard button svg {
+  transition: transform var(--t-2, 240ms) var(--motion);
+}
+.mealCard button:active svg,
+.controls button:active svg {
+  transform: scale(0.87);
+}
+@keyframes settle {
+  from {
+    opacity: 0.56;
+    transform: translateY(2px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: hover) {
+  .parts > button:hover > svg:first-child,
+  .mealCard button:enabled:hover svg {
+    transform: scale(1.1);
+  }
+  .controls > button:hover {
+    box-shadow: 0 0 0 5px rgb(var(--tint) / 0.12);
+  }
+}
