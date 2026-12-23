@@ -1,0 +1,717 @@
+/* Fit the clinic to the space left by the header. Other workflows stay document-sized. */
+.clinic-dashboard {
+  container: clinic / size;
+  overflow: clip;
+  --space: clamp(12px, 2.4dvh, 30px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space);
+  flex: 1;
+  min-height: 0;
+  padding: clamp(4px, 1.4dvh, 20px) var(--gutter) var(--gutter);
+  padding-bottom: clamp(16px, 3.5dvh, 48px);
+}
+.clinic-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+.clinic-title h1 {
+  font-size: clamp(32px, 5dvh, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+.clinic-title p {
+  font-size: clamp(13px, 1.8dvh, 16px);
+  white-space: nowrap;
+}
+.clinic-actions {
+  grid-area: 1 / 2 / 3 / 3;
+}
+.clinic-grid {
+  --pad: clamp(16px, 3.5dvh, 42px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space);
+}
+.clinic-grid h2 {
+  font-size: clamp(21px, 3dvh, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.clinic-switch {
+  display: none;
+}
+.schedule-panel,
+.clinic-tools,
+.assessment-card {
+  border-radius: clamp(24px, 4dvh, 40px);
+  min-width: 0;
+  min-height: 0;
+}
+.clinic-tools > span[aria-hidden] {
+  opacity: 0.45;
+}
+.schedule-panel {
+  grid-row: span 2;
+  padding: var(--pad);
+  gap: clamp(10px, 2dvh, 26px);
+}
+.schedule-tabs {
+  width: 100%;
+  background: var(--tint);
+  border-radius: 24px;
+  gap: 6px;
+  padding: 5px;
+}
+.schedule-tabs [role="radio"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  height: clamp(66px, 11dvh, 126px);
+  border-radius: 20px;
+  font-weight: 500;
+  color: var(--subtle);
+}
+.schedule-tabs [data-glass-highlight] {
+  border-radius: inherit;
+  box-shadow: 0 3px 14px #42008012;
+}
+.schedule-tabs [aria-checked="true"] {
+  color: var(--brand);
+}
+.schedule-tabs [role="radio"] > span:last-child {
+  width: 100%;
+}
+.visit-metric {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 3px 8px;
+  text-align: left;
+  padding-inline: clamp(12px, 1.5vw, 26px);
+  font-size: clamp(13px, 1.05vw, 17px);
+}
+.visit-metric strong {
+  grid-column: span 2;
+  font-weight: 450;
+  font-size: clamp(26px, 4.2dvh, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.visit-metric svg {
+  color: var(--brand);
+}
+.saved-visit {
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.visit-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.visit-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(80px, 7vw, 122px) auto minmax(0, 1fr) auto 20px;
+  gap: clamp(10px, 1.3vw, 26px);
+  width: 100%;
+  padding-inline: 4px;
+  flex: 1;
+  min-height: 0;
+  max-height: clamp(72px, 12dvh, 140px);
+  text-align: left;
+}
+.visit-row:focus-visible,
+.assessment-link:focus-visible {
+  outline-offset: -3px;
+}
+.visit-row .portrait {
+  max-height: 85%;
+  height: clamp(40px, 6.4dvh, 64px);
+  width: auto;
+  aspect-ratio: 1;
+}
+.visit-time {
+  font-size: clamp(15px, 1.25vw, 20px);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.visit-name {
+  font-size: clamp(17px, 1.45vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.visit-arrow {
+  color: var(--subtle);
+  transition: transform 0.2s;
+}
+.visit-row:hover .visit-arrow {
+  transform: translateX(3px);
+}
+.visit-row:hover,
+.visit-row:hover .visit-arrow {
+  color: var(--brand);
+}
+.visit-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--lavender);
+  color: var(--brand);
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 500;
+  border-radius: 100px;
+  padding: 6px 11px;
+}
+.visit-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: currentColor;
+  border-radius: 100%;
+}
+.visit-status.first {
+  color: #20674b;
+  background: #dbf6e9;
+}
+.inbox-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(15px, 2.6dvh, 32px) clamp(12px, 1.4vw, 28px);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--lavender) 60%, transparent);
+  color: var(--brand);
+  font-size: clamp(15px, 1.2vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+.inbox-item:hover {
+  background: var(--lavender);
+}
+.inbox-item svg {
+  flex-shrink: 0;
+}
+.assessment-link {
+  padding: clamp(12px, 2.2dvh, 28px);
+  border-radius: inherit;
+}
+.assessment-caption {
+  padding: clamp(12px, 1.9dvh, 24px);
+}
+.assessment-name {
+  font-size: clamp(20px, 2vw, 32px);
+}
+.feature-photo {
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .feature-photo {
+    transform: scale(1.045);
+  }
+}
+.clinic-tools {
+  padding: calc(var(--pad) * 0.8) var(--pad);
+  gap: 4px;
+}
+.clinic-tools h2 {
+  margin-bottom: 5px;
+}
+.tool-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  text-align: left;
+  font-size: clamp(15px, 1.25vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.tool-link + .tool-link {
+  border-top: 1px solid var(--line);
+}
+.tool-link:hover {
+  color: var(--brand);
+}
+.tool-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  height: 74%;
+  width: clamp(56px, 5.5vw, 96px);
+  flex: none;
+  background: var(--lavender);
+}
+
+@container clinic (width < 980px) {
+  .clinic-grid {
+    --pad: 18px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+  .visit-metric {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .visit-metric svg {
+    width: 16px;
+  }
+  .visit-row {
+    grid-template-columns: auto minmax(0, 1fr) auto 14px;
+    gap: 2px 10px;
+  }
+  .visit-row .portrait {
+    max-height: 46px;
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .visit-name {
+    align-self: end;
+    grid-area: 1 / 2;
+  }
+  .visit-time {
+    grid-area: 2 / 2;
+    align-self: start;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .visit-status,
+  .visit-arrow {
+    grid-row: 1/3;
+  }
+  .visit-status {
+    font-size: 11px;
+    padding: 5px 9px;
+    gap: 5px;
+    max-width: 100px;
+  }
+  .inbox-item {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .inbox-item svg:last-child {
+    display: none;
+  }
+  .tool-link {
+    gap: 10px;
+  }
+  .assessment-open {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 767px) {
+  .clinic-dashboard {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    --space: 12px;
+  }
+}
+@container clinic (width < 700px) or ((width < 940px) and (height > 870px)) {
+  .clinic-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 3.4fr) minmax(0, 1.2fr) minmax(0, 0.95fr);
+  }
+  .assessment-card .feature-photo {
+    object-position: center 41%;
+  }
+  .schedule-panel {
+    grid-row: auto;
+    gap: clamp(8px, 1.5cqh, 16px);
+  }
+  .clinic-tools {
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px;
+  }
+  .clinic-tools h2,
+  .tool-link svg {
+    display: none;
+  }
+  .tool-link {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    line-height: 1.15;
+    font-size: clamp(12px, 3.2cqw, 16px);
+    justify-content: center;
+  }
+  .tool-link + .tool-link {
+    border: 0;
+  }
+  .tool-photo {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+  .assessment-link {
+    justify-content: flex-end;
+    padding: 12px;
+  }
+  .assessment-caption {
+    width: auto;
+    gap: 18px;
+    padding: 10px 14px;
+    border-radius: 18px;
+  }
+  .assessment-badge {
+    display: none;
+  }
+  .schedule-tabs [role="radio"] {
+    height: clamp(52px, 9cqh, 80px);
+  }
+
+  .inbox-item {
+    padding: clamp(12px, 2cqh, 20px) 10px;
+    justify-content: center;
+  }
+}
+@container clinic (width < 570px) {
+  .clinic-settings {
+    display: none;
+  }
+  .clinic-title {
+    gap: 4px;
+  }
+  .clinic-title h1 {
+    font-size: clamp(24px, 7.6cqw, 34px);
+  }
+  .clinic-actions {
+    grid-area: 1/2;
+    gap: 5px;
+  }
+  .clinic-title p {
+    grid-column: span 2;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .clinic-grid {
+    --pad: 14px;
+  }
+  .schedule-panel,
+  .clinic-tools,
+  .assessment-card {
+    border-radius: 24px;
+  }
+  .schedule-heading h2 {
+    font-size: 20px;
+  }
+  .schedule-heading > span {
+    font-size: 12px;
+  }
+  .schedule-tabs {
+    gap: 2px;
+    padding: 4px;
+    border-radius: 18px;
+  }
+  .schedule-tabs [role="radio"] {
+    border-radius: 14px;
+  }
+  .visit-metric {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1px;
+    padding: 0;
+    font-size: 12px;
+  }
+  .visit-metric strong {
+    font-size: 23px;
+  }
+  .visit-metric svg,
+  .inbox-heading,
+  .visit-arrow {
+    display: none;
+  }
+  .visit-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-inline: 1px;
+  }
+  .visit-row .portrait {
+    height: 40px;
+  }
+  .visit-name {
+    font-size: 16px;
+  }
+  .visit-time {
+    line-height: 1.25;
+  }
+  .inbox-item {
+    gap: 6px;
+    font-size: 13px;
+    padding-inline: 5px;
+    border-radius: 16px;
+  }
+  .inbox-item svg {
+    width: 17px;
+  }
+  .saved-visit {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .saved-name {
+    display: none;
+  }
+  .assessment-caption {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .assessment-caption .text-sm {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .clinic-tools {
+    padding: 10px;
+  }
+}
+@container clinic (width < 330px) {
+  .clinic-actions button {
+    height: 38px;
+  }
+  .clinic-actions button:last-child {
+    padding-inline: 12px;
+  }
+  .tool-link {
+    font-size: 11px;
+  }
+  .inbox-item svg {
+    display: none;
+  }
+  .visit-name {
+    font-size: 14px;
+  }
+}
+@container clinic (height < 570px) {
+  .clinic-grid {
+    --pad: 14px;
+  }
+  .schedule-panel {
+    gap: 8px;
+  }
+  .schedule-tabs [role="radio"] {
+    height: 55px;
+  }
+  .schedule-heading h2,
+  .clinic-tools h2 {
+    font-size: 20px;
+  }
+  .visit-metric strong {
+    font-size: 22px;
+  }
+
+  .inbox-heading {
+    display: none;
+  }
+  .inbox-item {
+    padding-block: 12px;
+  }
+}
+@container clinic ((height < 610px) and (width < 700px)) or (height < 480px) {
+  .clinic-switch {
+    display: flex;
+    grid-column: 1/-1;
+  }
+  .clinic-switch [role="radio"] {
+    flex: 1;
+  }
+  .clinic-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .schedule-panel {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .clinic-grid[data-view="Schedule"] :is(.assessment-card, .clinic-tools),
+  .clinic-grid[data-view="Clinic tools"] .schedule-panel {
+    display: none;
+  }
+  .clinic-grid[data-view="Clinic tools"] .clinic-tools {
+    flex-direction: column;
+  }
+  .tool-link {
+    flex-direction: row;
+    text-align: left;
+  }
+  .tool-photo {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .assessment-caption {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+  }
+  .assessment-name {
+    font-size: 17px;
+  }
+  .assessment-open {
+    display: none;
+  }
+}
+@container clinic (height < 700px) {
+  .saved-visit {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .saved-name {
+    display: none;
+  }
+  .visit-row .portrait {
+    max-height: 42px;
+  }
+}
+@media (max-height: 500px) and (min-width: 540px) {
+  .clinic-dashboard {
+    padding-block: 2px 8px;
+    --space: 6px;
+  }
+}
+@container clinic (height < 480px) and (width >= 480px) {
+  .clinic-title h1 {
+    font-size: 24px;
+  }
+  .clinic-title p {
+    display: none;
+  }
+  .clinic-actions {
+    grid-area: 1/2;
+  }
+  .clinic-actions button {
+    height: 36px;
+  }
+  .schedule-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 178px;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 9px 14px;
+  }
+  .schedule-heading {
+    grid-area: 1/2;
+    justify-content: center;
+  }
+  .schedule-heading h2,
+  .inbox-heading {
+    display: none;
+  }
+  .schedule-tabs {
+    grid-area: 1/1;
+    padding: 2px;
+  }
+  .schedule-tabs [role="radio"] {
+    height: 32px;
+  }
+  .visit-metric {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 0;
+    gap: 5px;
+  }
+  .visit-metric svg,
+  .visit-arrow {
+    display: none;
+  }
+  .visit-metric strong {
+    font-size: 14px;
+  }
+  .visit-list {
+    grid-area: 2/1;
+  }
+  .visit-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .visit-row .portrait {
+    grid-area: 1/1/3/2;
+    height: 34px;
+  }
+  .visit-status {
+    grid-row: 1 / 3;
+  }
+  .visit-name {
+    grid-area: 1/2;
+    align-self: end;
+    font-size: 14px;
+    line-height: 1.15;
+  }
+  .visit-time {
+    grid-area: 2/2;
+    align-self: start;
+    font-size: 12px;
+  }
+  .clinic-inbox {
+    grid-area: 2/2;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .inbox-item {
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  .saved-label {
+    display: none;
+  }
+  .saved-visit {
+    padding-inline: 6px;
+    grid-area: 1/2;
+    align-self: center;
+  }
+  .schedule-panel:has(.saved-visit) .schedule-heading > span {
+    display: none;
+  }
+  .schedule-panel:has(.schedule-heading button) .saved-visit {
+    display: none;
+  }
+  .clinic-tools {
+    padding: 8px 14px;
+  }
+  .clinic-tools h2 {
+    display: none;
+  }
+  .assessment-link {
+    justify-content: flex-end;
+  }
+  .assessment-badge {
+    display: none;
+  }
+}
+
+@container clinic (width < 480px) and (height < 460px) {
+  .clinic-title p,
+  .schedule-heading > span {
+    display: none;
+  }
+  .clinic-title {
+    height: 38px;
+  }
+  .clinic-grid {
+    gap: 6px;
+    --pad: 10px;
+  }
+  .schedule-panel {
+    gap: 5px;
+  }
+  .schedule-tabs [role="radio"] {
+    height: 40px;
+  }
+  .visit-metric {
+    flex-direction: row;
+    gap: 4px;
+  }
+  .visit-metric strong {
+    font-size: 14px;
+  }
+  .inbox-item {
+    padding-block: 8px;
+  }
+}

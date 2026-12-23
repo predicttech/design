@@ -5,6 +5,8 @@ import { useEffect, useState } from "react"
 import { Button } from "@workspace/ui/components/button"
 import { Check, ChevronRight } from "lucide-react"
 import type { Action, Block, State } from "@/src/lib/workflow"
+import { textParts } from "@/src/lib/pagination"
+import { Avatar } from "./imagery"
 import { useClinic } from "./session"
 
 export function Icon({ name }: { name: string }) {
@@ -39,14 +41,16 @@ export function Row({
       type="button"
       onClick={onClick}
       aria-pressed={checked}
-      className="flex min-h-[70px] w-full items-center gap-3 rounded-[18px] bg-tint px-3 py-2 text-left hover:bg-lavender aria-pressed:bg-lavender"
+      className="record-row flex min-h-[72px] w-full items-center gap-4 rounded-[20px] px-3 py-3 text-left transition-colors hover:bg-lavender/50 aria-pressed:bg-lavender"
     >
-      {mark.startsWith("Icon / ") ? (
+      {checked ? (
+        <span className="portrait">
+          <Check size={18} />
+        </span>
+      ) : mark.startsWith("Icon / ") ? (
         <Icon name={mark.slice(7)} />
       ) : (
-        <span className="grid size-[42px] shrink-0 place-items-center rounded-full bg-lavender text-[15px] font-semibold text-brand">
-          {checked ? <Check size={18} /> : mark}
-        </span>
+        <Avatar name={title} mark={mark} />
       )}
       <span className="min-w-0 grow">
         <span className="block text-[16px] font-medium tracking-tight lg:text-[17px]">
@@ -76,8 +80,8 @@ function Timer({ title, note }: { title: string; note?: string }) {
   const seconds =
     elapsed + Number(title.slice(-2)) + Number(title.slice(0, -3)) * 60
   return (
-    <div className="grid min-h-48 place-content-center rounded-3xl bg-lavender text-center text-brand">
-      <span className="text-5xl font-medium tracking-tight tabular-nums lg:text-[56px]">
+    <div className="dial relative grid min-h-64 place-content-center rounded-3xl text-center text-brand">
+      <span className="text-5xl tracking-[-.055em] tabular-nums lg:text-[56px]">
         {live
           ? [Math.floor(seconds / 60), seconds % 60]
               .map((t) => String(t).padStart(2, "0"))
@@ -97,7 +101,7 @@ function Figure({ name }: { name: string }) {
         .find((key) => key.startsWith("region_") && data[key])
         ?.slice(7) || "knees"
   return (
-    <div className="relative h-64 rounded-[20px] bg-tint lg:h-[316px]">
+    <div className="dial relative h-72 rounded-[24px] lg:h-[350px]">
       <Image
         src={"/" + name + ".png"}
         alt={name.replaceAll("-", " ")}
@@ -111,27 +115,33 @@ function Figure({ name }: { name: string }) {
 
 export function Details({ rows }: { rows: string[][] }) {
   return (
-    <dl className="divide-y divide-foreground/[.08]">
-      {rows.map(([label, value], i) => (
-        <div
-          key={i}
-          className={
-            "flex min-h-[43px] gap-2 py-[11px] " +
-            ((value?.length || 0) > 42 ? "flex-col" : "justify-between gap-x-4")
-          }
-        >
-          <dt>{label}</dt>
-          <dd
+    <>
+      {rows
+        .flatMap(([label, value]) =>
+          textParts(value ?? "").map((part) => [label, part])
+        )
+        .map(([label, value], i) => (
+          <dl
+            key={i}
             className={
-              "font-medium " +
-              ((value?.length || 0) > 42 ? "" : "max-w-[60%] text-right")
+              "flex min-h-12 gap-2 py-3 " +
+              ((value?.length || 0) > 42
+                ? "flex-col"
+                : "justify-between gap-x-4")
             }
           >
-            {value}
-          </dd>
-        </div>
-      ))}
-    </dl>
+            <dt className="text-subtle">{label}</dt>
+            <dd
+              className={
+                "font-medium " +
+                ((value?.length || 0) > 42 ? "" : "max-w-[60%] text-right")
+              }
+            >
+              {value}
+            </dd>
+          </dl>
+        ))}
+    </>
   )
 }
 
@@ -216,7 +226,10 @@ export function Content({ block: b, run, show, group }: Props) {
         >
           {[2, 12, 26, 46, 64, 77].map((v, i) => (
             <div key={i} className="grow text-center text-xs">
-              <div style={{ height: v }} className="mb-2 rounded bg-brand/75" />
+              <div
+                style={{ height: v }}
+                className="mb-2 rounded-t-xl bg-gradient-to-t from-brand to-brand/50"
+              />
               M{i + 1}
             </div>
           ))}

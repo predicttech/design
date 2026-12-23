@@ -4,7 +4,7 @@ import { invitations } from "@/src/lib/records"
 import { Input } from "@workspace/ui/components/input"
 import { Button } from "@workspace/ui/components/button"
 import { useClinic } from "./session"
-import type { Action, State } from "@/src/lib/workflow"
+import type { Action, Block, State } from "@/src/lib/workflow"
 import { Details, Row } from "./blocks"
 
 type Field = [label: string, key: string, initial?: string, type?: string]
@@ -166,7 +166,10 @@ export function FormFields({ id }: { id: string }) {
     return (
       <>
         {Array.from({ length: Number(data.meals ?? 4) }, (_, i) => (
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3" key={i}>
+          <div
+            className="meal-row grid grid-cols-2 gap-2 lg:grid-cols-3"
+            key={i}
+          >
             <FieldInput
               spec={[
                 "Meal",
@@ -205,17 +208,13 @@ export function FormFields({ id }: { id: string }) {
     )
   return (
     <>
-      {fields.length > 0 && (
-        <div
-          className={
-            "grid gap-3 " + (fields.length > 2 ? "lg:grid-cols-2" : "")
-          }
-        >
-          {fields.map((spec) => (
+      {Array.from({ length: Math.ceil(fields.length / 2) }, (_, i) => (
+        <div key={i} className="field-pair grid gap-2">
+          {fields.slice(2 * i, 2 * i + 2).map((spec) => (
             <FieldInput key={spec[1]} spec={spec} />
           ))}
         </div>
-      )}
+      ))}
       {["S0375", "S0378", "S0592", "D030", "D037"].includes(id) && (
         <label className="flex items-center gap-3">
           <input
@@ -259,12 +258,19 @@ export const patients = [
 export function PatientSearch({
   booking,
   run,
+  roster,
 }: {
+  roster?: Block[]
   booking: boolean
   run: (action: Action) => void
 }) {
   const { data, field } = useClinic()
   const key = booking ? "findVisit" : "findPatient"
+  const notes = new Map(
+    roster?.flatMap((b) =>
+      b.kind === "row" ? [[b.action.label, b.note] as const] : []
+    )
+  )
   const list = booking
     ? ["Asha Menon", "Ramesh Iyer"]
     : [...patients, ...invitations(data)]
@@ -283,14 +289,26 @@ export function PatientSearch({
   )
   return (
     <>
-      <FieldInput spec={["Search patients", key, "", "search"]} />
+      <Input
+        type="search"
+        aria-label="Search patients"
+        placeholder="Search by name, study ID or phone"
+        value={String(data[key] || "")}
+        onChange={(e) => field(key, e.target.value)}
+      />
       {matches.length === 0 && <p>No matching patients</p>}
       {matches.map((name) => (
         <Row
           key={name}
           title={String(data["name:" + name] || name)}
           mark={initials(name)}
-          note={booking ? "Select patient" : "Open patient chart"}
+          note={
+            booking
+              ? "Select patient"
+              : roster
+                ? notes.get(name) || "Invited"
+                : "Open patient chart"
+          }
           onClick={() => {
             field(key, "")
             run({

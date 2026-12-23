@@ -2,7 +2,7 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { transition } from "../src/lib/workflow.ts"
-import { openChart } from "../src/lib/records.ts"
+import { openChart, saveBooking, visitMinutes } from "../src/lib/records.ts"
 
 const read = (name) =>
   JSON.parse(
@@ -113,4 +113,23 @@ test("Switching charts keeps messages and issued plans with the selected patient
   openChart(state, "Rohan K.")
   assert.equal(state.messages, "Example")
   assert.equal(state.rxIssued, "Demo")
+})
+
+test("Only same-day bookings update today's schedule", () => {
+  const state = {
+    ...defaults,
+    bookingName: "Asha Menon",
+    deskDay: "Sat 19 Dec",
+    deskTime: "2:30 pm",
+  }
+  saveBooking(state)
+  assert.equal(state.savedDay, "Sat 19 Dec")
+  assert.equal(state.savedTime, "2:30 pm")
+  assert.equal(state.ashaStatus, defaults.ashaStatus)
+  state.deskDay = "Fri 18 Dec"
+  saveBooking(state)
+  assert.equal(state.ashaStatus, "2:30 pm · Check due")
+  assert.ok(visitMinutes("11:30 am") < visitMinutes("2:30 pm"))
+  assert.ok(visitMinutes("12:00 pm") < visitMinutes("2:30 pm"))
+  assert.ok(visitMinutes("—") > visitMinutes("2:30 pm"))
 })

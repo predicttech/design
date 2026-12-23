@@ -1,14 +1,35 @@
 "use client"
 
-import { openChart, invitations } from "@/src/lib/records"
+import {
+  openChart,
+  invitations,
+  saveBooking,
+  clinicDay,
+} from "@/src/lib/records"
 import { useState } from "react"
-import { useRouter } from "next/navigation"
-import { ChevronRight, Check } from "lucide-react"
+import Image from "next/image"
+import { usePathname, useRouter } from "next/navigation"
+import { ChevronRight, Check, ArrowRight, Ellipsis } from "lucide-react"
+import { textParts } from "@/src/lib/pagination"
+import { Paged } from "./paged"
+import {
+  Sheet,
+  SheetTrigger,
+  SheetTitle,
+  SheetDescription,
+  SheetContent,
+} from "@workspace/ui/components/sheet"
 import { Button } from "@workspace/ui/components/button"
-import { Card } from "@workspace/ui/components/card"
+import {
+  GlassSurfaceCard,
+  SurfaceCard,
+} from "@workspace/ui/predict/app/surface-card"
+import { PredictButton } from "@workspace/ui/predict/app/predict-button"
+import { ClinicDashboard } from "./clinic-dashboard"
+import { featurePhoto } from "./imagery"
 import { transition, type Workflow, type Action } from "@/src/lib/workflow"
 import { useClinic } from "./session"
-import { Content, Icon, Row, selected } from "./blocks"
+import { Content, Icon, selected } from "./blocks"
 import {
   FormFields,
   forms,
@@ -40,6 +61,7 @@ function download(rows: string[][], json: boolean) {
 export function Workspace({ page: p }: { page: Workflow }) {
   const { data, update, reset } = useClinic()
   const router = useRouter()
+  const [moreOpen, setMoreOpen] = useState(false)
   const [notice, setNotice] = useState("")
   const id = p.key
   const clinic = id === "D004"
@@ -48,7 +70,7 @@ export function Workspace({ page: p }: { page: Workflow }) {
   const profile = ["D030", "D037"].includes(id)
   const patient = String(data.patient || "Rohan K.")
   const visit = String(data.visit || "Asha Menon")
-  const filter = String(data["D004:Friday, 18 December"] || "All visits")
+  const photo = featurePhoto(usePathname().slice(1))
   function show(text: string) {
     if (id === "S0376" && text === p.subtitle)
       return data.permission
@@ -274,9 +296,10 @@ export function Workspace({ page: p }: { page: Workflow }) {
     }
     if (
       clinic &&
-      ["Asha Menon", "Ramesh Iyer", "Open cleared patient"].includes(label)
+      (action.href === "/visits" ||
+        ["Asha Menon", "Open cleared patient"].includes(label))
     ) {
-      next.visit = label === "Ramesh Iyer" ? label : "Asha Menon"
+      next.visit = label === "Open cleared patient" ? "Asha Menon" : label
       next.visitName = next.visit
     }
     if (id === "D006" && href === "/bookings") next.bookingName = label
@@ -287,16 +310,18 @@ export function Workspace({ page: p }: { page: Workflow }) {
       }
       next.bookingName = data.newName
     }
-    if (["D005", "D007"].includes(id) && label === "Save") {
-      next.savedVisit = true
-      next.savedDay = String(data.deskDay)
-      next.savedTime = String(data.deskTime)
-      next.savedPatient = String(next.bookingName || "Asha Menon")
-    }
-    if (id === "D005" && label === "Save" && next.savedPatient === "Asha Menon")
-      next.ashaStatus = String(data.deskTime) + " · Check due"
+    if (["D005", "D007"].includes(id) && label === "Save") saveBooking(next)
+    if (
+      ["D011", "D012"].includes(id) &&
+      href === "/clinic" &&
+      label.startsWith("Confirm")
+    )
+      next.savedPatient = "Asha Menon"
     if (id === "D010" && label === "Cancel it") {
-      if (data.savedVisit && data.savedPatient !== "Asha Menon")
+      if (
+        data.savedVisit &&
+        (data.savedPatient !== "Asha Menon" || data.savedDay !== clinicDay)
+      )
         next.ashaStatus = String(data.ashaStatus)
       next.savedVisit = false
       next.savedPatient = ""
@@ -436,8 +461,7 @@ export function Workspace({ page: p }: { page: Workflow }) {
     update(next)
     if (href) {
       router.push(href)
-      window.scrollTo(0, 0)
-    } else if (!action.effects && !group.includes(":choice"))
+    } else if (!clinic && !action.effects && !group.includes(":choice"))
       setNotice(label + " selected.")
   }
   const excluded = (a: Action) => {
@@ -481,16 +505,22 @@ export function Workspace({ page: p }: { page: Workflow }) {
   const promoted =
     /^(Save and link to visit|Save new version|Block complete|Remove)$/
   const actions = [
-    ...p.more.filter((a) => promoted.test(a.label) && a.href),
+    ...p.more.filter(
+      (a) =>
+        (promoted.test(a.label) && a.href) ||
+        (id === "S0384" && a.label === "Send")
+    ),
     ...p.actions,
   ].filter((a) => !excluded(a))
   const others = p.more.filter(
     (a) =>
       !excluded(a) &&
+      !actions.includes(a) &&
       !promoted.test(a.label) &&
       (!clinic ||
         (a.href &&
           ![
+            "Exercise library",
             "Book a patient",
             "Open visit requests",
             "Open doctor app",
@@ -502,249 +532,272 @@ export function Workspace({ page: p }: { page: Workflow }) {
   const choices = others.filter((a) => !a.href && !a.alternate)
   const links = others.filter((a) => a.href && !a.alternate)
   const alternates = others.filter((a) => a.alternate)
-  function renderLinks(items: Action[]) {
+  const canPrint = ["D129", "D136", "D150"].includes(id)
+  const hasMore = choices.length + links.length + alternates.length > 0
+  function actionButton(a: Action, primary = false, menu = false) {
     return (
-      <div className="grid gap-x-4 gap-y-2 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((a, i) => (
-          <button
-            key={i}
-            onClick={() => run(a)}
-            className="flex min-h-12 items-center justify-between gap-3 rounded-[18px] border border-[var(--line)] bg-card px-4 py-3 text-left text-[15px] hover:bg-tint hover:text-brand"
-          >
-            {show(a.label)}
-            <ChevronRight className="shrink-0 text-brand" size={16} />
-          </button>
-        ))}
-      </div>
+      <PredictButton
+        key={a.label}
+        className={
+          "action " +
+          (primary
+            ? "primary-action"
+            : "secondary-action justify-between text-left " +
+              (danger.test(a.label) ? "text-danger" : "")) +
+          (menu ? " compact-only" : "")
+        }
+        aria-pressed={
+          !a.href && !a.effects ? data[id + ":option"] === a.label : undefined
+        }
+        variant={
+          primary ? (danger.test(a.label) ? "destructive" : "primary") : "ghost"
+        }
+        onClick={() => {
+          if (menu) setMoreOpen(false)
+          run(a)
+        }}
+      >
+        <span>{show(a.label)}</span>
+        {a.href && (primary ? <ArrowRight /> : <ChevronRight size={17} />)}
+      </PredictButton>
     )
   }
+  function secondaryActions(menu: boolean) {
+    return (
+      <>
+        {canPrint && (
+          <Button
+            variant="outline"
+            className={"action" + (menu ? " compact-only" : "")}
+            onClick={() => {
+              setMoreOpen(false)
+              window.print()
+            }}
+          >
+            Print or save PDF
+          </Button>
+        )}
+        {actions.slice(1).map((a) => actionButton(a, false, menu))}
+      </>
+    )
+  }
+  function menuItems(items: Action[]) {
+    return items.map((a, i) => (
+      <Button
+        key={i}
+        variant="ghost"
+        className="action secondary-action justify-between text-left"
+        aria-pressed={a.href ? undefined : !!selected(a, data, id + ":option")}
+        onClick={() => {
+          setMoreOpen(false)
+          run(a)
+        }}
+      >
+        <span>{show(a.label)}</span>
+        {a.href && <ChevronRight size={16} />}
+      </Button>
+    ))
+  }
   return (
-    <main className="frame pt-5 pb-16 md:pt-8">
-      <div className="mb-5 flex items-center justify-between md:mb-7">
-        <span className="flex items-center gap-2.5 text-xs font-semibold tracking-widest text-brand">
-          <Icon name={p.icon} />
-          {p.role}
-        </span>
-        <span
-          title="Use fictional data only"
-          className="rounded-full bg-lavender px-3 py-1.5 text-xs font-medium text-brand"
-        >
-          Fictional data
-        </span>
-      </div>
-      <p className="text-xs font-semibold tracking-[.11em] text-brand lg:text-[13px]">
-        {p.section}
-      </p>
-      <h1 className="mt-2 text-[30px] leading-[1.14] font-medium tracking-[-.045em] md:text-[36px] lg:text-[44px]">
-        {show(p.title)}
-      </h1>
-      <p className="mt-2 max-w-[840px] text-base leading-snug text-subtle lg:text-lg">
-        {show(p.subtitle)}
-      </p>
-      <div className="workspace mt-5 grid items-start gap-4 md:mt-[26px] md:grid-cols-2 md:gap-6 lg:grid-cols-[1.24fr_1fr]">
-        <Card className="panel min-w-0">
-          {search ? (
-            <PatientSearch booking={id === "D006"} run={run} />
-          ) : (
-            p.blocks.map((b, i) => {
-              const group =
-                id +
-                ":" +
-                (b.kind === "choices" && b.text !== "Choose an option"
-                  ? b.text
-                  : "choice" + i)
-              if (b.kind === "row") {
-                if (
-                  clinic &&
-                  ((filter === "First visits" && i === 3) ||
-                    (filter === "Revisits" && i === 4))
-                )
-                  return null
-                if (list) {
-                  const action = b.action
-                  const name = action.label
-                  if (data["removed:" + name]) return null
-                  return (
-                    <Row
-                      key={i}
-                      mark={initials(String(data["name:" + name] || name))}
-                      title={String(data["name:" + name] || name)}
-                      note={b.note}
-                      onClick={() => run(action)}
-                    />
-                  )
-                }
-              }
-              if (b.kind === "heading" && b.text === p.title) return null
-              if (
-                b.kind === "details" &&
-                ["D061", "D062", "D078", "D064"].includes(id) &&
-                data.librarySearch
-              ) {
-                const rows = b.rows.filter((row) =>
-                  row
-                    .join(" ")
-                    .toLowerCase()
-                    .includes(String(data.librarySearch).toLowerCase())
-                )
-                if (!rows.length) return <p key={i}>No matching results</p>
-                b = { ...b, rows }
-              }
-              if (b.kind === "row" && b.text === "RK")
-                b = { ...b, text: initials(patient) }
-              if (id === "D001" && b.kind === "details")
-                b = { ...b, rows: b.rows.filter(([k]) => k !== "Account") }
-              return (
-                <Content
-                  key={i}
-                  block={b}
-                  group={group}
-                  run={run}
-                  show={show}
-                />
-              )
-            })
-          )}
-          {clinic && data.savedVisit && data.savedPatient !== "Asha Menon" && (
-            <Row
-              title={String(data.savedPatient)}
-              mark={initials(String(data.savedPatient))}
-              note={data.savedDay + " · " + data.savedTime}
-              onClick={() => {
-                update({
-                  visit: String(data.savedPatient),
-                  visitName: String(data.savedPatient),
-                })
-                router.push("/visits")
-              }}
-            />
-          )}
-          {list &&
-            invitations(data).map((name) => (
-              <Row
-                key={name}
-                title={String(data["name:" + name] || name)}
-                mark={initials(name)}
-                note="Invited"
-                onClick={() => run({ label: name })}
-              />
-            ))}
-          {id === "S0376" && !data.permission && (
-            <div className="rounded-2xl bg-lavender p-4 text-center text-xl tracking-widest text-brand">
-              AS7N2K
-            </div>
-          )}
-          {id === "S0384" && !!data.messages && (
-            <p className="rounded-2xl bg-tint p-4 whitespace-pre-line">
-              {data.messages}
-            </p>
-          )}
-          {id === "D057" && <p>Tasks in template · {data.taskCount || 2}</p>}
-          {["D119", "D134"].includes(id) && !!data.finding && (
-            <div className="rounded-2xl bg-tint p-4">
-              <strong>{data.finding}</strong>
-              <p>
-                {data.finding === "Range of motion"
-                  ? "Knee bend · " + (data.angle || 138) + "°"
-                  : data.finding === "Strength and power"
-                    ? "Single-leg hop · Jump height"
-                    : "Knee assessment · " + visit}
+    <main className={clinic ? "clinic-dashboard" : "workflow-page"}>
+      {clinic ? (
+        <ClinicDashboard
+          page={p}
+          show={show}
+          run={run}
+          links={links}
+          alternates={alternates}
+        />
+      ) : (
+        <>
+          <div className="page-head">
+            <div>
+              <p className="mb-3 flex items-center gap-2 text-xs font-medium tracking-wider text-brand">
+                <Icon name={p.icon} />
+                {p.section}
               </p>
+              <h1>{show(p.title)}</h1>
             </div>
-          )}
-          <FormFields id={id} />
-          <Summary id={id} />
-        </Card>
-        <aside className="controls flex min-w-0 flex-col gap-2.5 md:gap-3">
-          <h2 className="hidden py-1 text-[18px] font-medium md:block">
-            Next step
-          </h2>
-          {p.checks && (
-            <div className="flex flex-wrap gap-2">
-              {p.checks.map(([key, label]) => (
-                <span
-                  key={key}
+            {(hasMore || actions.length > 1 || canPrint) && (
+              <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
+                <SheetTrigger
+                  aria-label="More actions"
                   className={
-                    "flex items-center gap-1 rounded-full px-3 py-1.5 text-xs " +
-                    (data[key]
-                      ? "bg-lavender text-brand"
-                      : "bg-tint text-subtle")
+                    "nav-icon shrink-0 " + (hasMore ? "" : "compact-only")
                   }
+                  title="More actions"
                 >
-                  {!!data[key] && <Check size={14} />}
-                  {label}
-                </span>
-              ))}
-            </div>
-          )}
-          {["D129", "D136", "D150"].includes(id) && (
-            <Button className="action" onClick={() => window.print()}>
-              Print or save PDF
-            </Button>
-          )}
-          {actions.map((a, i) => (
-            <Button
-              key={i}
-              className={
-                "action " +
-                (!i ? "min-h-[52px] " : "") +
-                (danger.test(a.label)
-                  ? "bg-danger-soft text-danger shadow-none hover:bg-danger-soft/80"
-                  : "")
-              }
-              aria-pressed={
-                !a.href && !a.effects
-                  ? data[id + ":option"] === a.label
-                  : undefined
-              }
-              variant={i ? "secondary" : "default"}
-              onClick={() => run(a)}
-            >
-              {show(a.label)}
-            </Button>
-          ))}
-          {p.notes?.map((s) => (
-            <p className="text-sm text-subtle" key={s}>
-              {s}
-            </p>
-          ))}
-        </aside>
-      </div>
-      {choices.length > 0 && (
-        <div className="related mt-6 flex flex-wrap gap-2">
-          {choices.map((a, i) => (
-            <Button
-              variant="outline"
-              className="h-auto min-h-10 max-w-full bg-card py-2 whitespace-normal aria-pressed:bg-lavender"
-              aria-pressed={!!selected(a, data, id + ":option")}
-              key={i}
-              onClick={() => run(a)}
-            >
-              {a.label}
-            </Button>
-          ))}
-        </div>
-      )}
-      {links.length > 0 && (
-        <section className="related mt-7">
-          <h2 className="mb-3 text-xl font-medium tracking-tight">
-            Other actions
-          </h2>
-          {renderLinks(links)}
-        </section>
-      )}
-      {alternates.length > 0 && (
-        <details className="related mt-5">
-          <summary className="mb-3 text-sm font-medium text-brand">
-            Other outcomes
-          </summary>
-          {renderLinks(alternates)}
-        </details>
+                  <Ellipsis size={20} />
+                </SheetTrigger>
+                <SheetContent className="workspace-sheet w-[92%] gap-3 rounded-l-[30px] bg-white/95 p-6 backdrop-blur-xl">
+                  <SheetTitle className="text-2xl tracking-tight">
+                    More actions
+                  </SheetTitle>
+                  <SheetDescription>{show(p.title)}</SheetDescription>
+                  <Paged label="more actions">
+                    {secondaryActions(true)}
+                    {menuItems(links)}
+                    {choices.length > 0 && (
+                      <h2 className="font-medium text-brand">Options</h2>
+                    )}
+                    {menuItems(choices)}
+                    {alternates.length > 0 && (
+                      <h2 className="font-medium text-brand">Other outcomes</h2>
+                    )}
+                    {menuItems(alternates)}
+                  </Paged>
+                </SheetContent>
+              </Sheet>
+            )}
+          </div>
+          <div className="workspace">
+            <GlassSurfaceCard blur={12} tint={0.78} className="panel min-w-0">
+              <Paged label="details">
+                {p.subtitle && (
+                  <p className="workflow-intro">{show(p.subtitle)}</p>
+                )}
+                {p.checks && (
+                  <div className="flex flex-wrap gap-2">
+                    {p.checks.map(([key, label]) => (
+                      <span
+                        key={key}
+                        className={
+                          "flex items-center gap-1 rounded-full px-3 py-1.5 text-xs " +
+                          (data[key]
+                            ? "bg-lavender text-brand"
+                            : "bg-tint text-subtle")
+                        }
+                      >
+                        {!!data[key] && <Check size={14} />}
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {search ? (
+                  <PatientSearch booking={id === "D006"} run={run} />
+                ) : (
+                  p.blocks.map((b, i) => {
+                    const group =
+                      id +
+                      ":" +
+                      (b.kind === "choices" && b.text !== "Choose an option"
+                        ? b.text
+                        : "choice" + i)
+                    if (list && b.kind === "row") return null
+                    if (b.kind === "heading" && b.text === p.title) return null
+                    if (
+                      b.kind === "details" &&
+                      ["D061", "D062", "D078", "D064"].includes(id) &&
+                      data.librarySearch
+                    ) {
+                      const rows = b.rows.filter((row) =>
+                        row
+                          .join(" ")
+                          .toLowerCase()
+                          .includes(String(data.librarySearch).toLowerCase())
+                      )
+                      if (!rows.length)
+                        return <p key={i}>No matching results</p>
+                      b = { ...b, rows }
+                    }
+                    if (b.kind === "row" && b.text === "RK")
+                      b = { ...b, text: initials(patient) }
+                    if (id === "D001" && b.kind === "details")
+                      b = {
+                        ...b,
+                        rows: b.rows.filter(([k]) => k !== "Account"),
+                      }
+                    return (
+                      <Content
+                        key={i}
+                        block={b}
+                        group={group}
+                        run={run}
+                        show={show}
+                      />
+                    )
+                  })
+                )}
+                {list && (
+                  <PatientSearch booking={false} run={run} roster={p.blocks} />
+                )}
+                {id === "S0376" && !data.permission && (
+                  <div className="rounded-2xl bg-lavender p-4 text-center text-xl tracking-widest text-brand">
+                    AS7N2K
+                  </div>
+                )}
+                {id === "S0384" &&
+                  String(data.messages || "")
+                    .split("\n")
+                    .filter(Boolean)
+                    .flatMap(textParts)
+                    .map((message, i) => (
+                      <p
+                        key={i}
+                        className="rounded-2xl bg-tint p-4 whitespace-pre-line"
+                      >
+                        {message}
+                      </p>
+                    ))}
+                {id === "D057" && (
+                  <p>Tasks in template · {data.taskCount || 2}</p>
+                )}
+                {["D119", "D134"].includes(id) && !!data.finding && (
+                  <div className="rounded-2xl bg-tint p-4">
+                    <strong>{data.finding}</strong>
+                    <p>
+                      {data.finding === "Range of motion"
+                        ? "Knee bend · " + (data.angle || 138) + "°"
+                        : data.finding === "Strength and power"
+                          ? "Single-leg hop · Jump height"
+                          : "Knee assessment · " + visit}
+                    </p>
+                  </div>
+                )}
+                <FormFields id={id} />
+                <Summary id={id} />
+                {p.notes?.map((s) => (
+                  <p className="text-sm text-subtle" key={s}>
+                    {s}
+                  </p>
+                ))}
+              </Paged>
+            </GlassSurfaceCard>
+            <aside className="controls min-w-0">
+              <SurfaceCard tone="white" padding="none">
+                {photo &&
+                  !p.blocks.some(
+                    (b) => b.kind === "image" || b.kind === "twin"
+                  ) && (
+                    <div className="action-photo relative">
+                      <Image
+                        src={photo}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes="38vw"
+                      />
+                    </div>
+                  )}
+                <div className="action-body">
+                  <h2 className="text-xl font-medium tracking-tight">
+                    Next step
+                  </h2>
+                  {actions[0] && actionButton(actions[0], true)}
+                  {(actions.length > 1 || canPrint) && (
+                    <Paged label="actions">{secondaryActions(false)}</Paged>
+                  )}
+                </div>
+              </SurfaceCard>
+            </aside>
+          </div>
+        </>
       )}
       {notice && (
         <button
           role="status"
-          className="fixed inset-x-4 bottom-5 z-20 mx-auto max-w-md rounded-3xl bg-brand px-6 py-4 text-sm text-white shadow-lg"
+          className="fixed inset-x-4 top-3 z-40 mx-auto max-w-md rounded-3xl bg-brand px-6 py-4 text-sm text-white shadow-lg"
           onClick={() => setNotice("")}
         >
           {notice}

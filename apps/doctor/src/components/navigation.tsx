@@ -1,10 +1,26 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
+import { Paged } from "./paged"
+import { Fragment } from "react"
+import { PredictLogo } from "@workspace/ui/predict/logo"
+import { GlassCard } from "@workspace/ui/components/liquid-glass/glass-card"
+import { Avatar } from "./imagery"
+import { Input } from "@workspace/ui/components/input"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { Menu, ChevronRight } from "lucide-react"
+import {
+  Menu,
+  ChevronRight,
+  CalendarDays,
+  Users,
+  Files,
+  ClipboardList,
+  Search,
+  HeartPulse,
+  House,
+  ChartNoAxesCombined,
+} from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import {
   Sheet,
@@ -91,83 +107,158 @@ const sections: Record<string, Record<string, string>> = {
 export function Navigation() {
   const path = usePathname()
   const [open, setOpen] = useState(false)
-  const { reset } = useClinic()
+  const { data, reset } = useClinic()
   const patient = path.startsWith("/patient/")
+  const [query, setQuery] = useState("")
   const main = patient
-    ? {
-        Today: "patient/today",
-        Plan: "patient/plan",
-        Progress: "patient/progress",
-        Care: "patient/care",
-      }
-    : {
-        Clinic: "clinic",
-        Patients: "patients",
-        Reports: "reports",
-        Plans: "treatment",
-      }
+    ? [
+        { label: "Today", to: "patient/today", icon: House },
+        { label: "Plan", to: "patient/plan", icon: ClipboardList },
+        {
+          label: "Progress",
+          to: "patient/progress",
+          icon: ChartNoAxesCombined,
+        },
+        { label: "Care", to: "patient/care", icon: HeartPulse },
+      ]
+    : [
+        { label: "Clinic", to: "clinic", icon: CalendarDays },
+        { label: "Patients", to: "patients", icon: Users },
+        { label: "Reports", to: "reports", icon: Files },
+        { label: "Plans", to: "treatment", icon: ClipboardList },
+      ]
+  const matches = Object.entries(sections)
+    .map(([section, links]) => ({
+      section,
+      links: Object.entries(links).filter(([, label]) =>
+        (section + " " + label)
+          .toLowerCase()
+          .includes(query.trim().toLowerCase())
+      ),
+    }))
+    .filter((group) => group.links.length)
+  const profile = patient
+    ? "Rohan K."
+    : String(data.clinician || "Dr Priya Shah")
   return (
-    <header className="bg-background">
-      <div className="frame flex h-16 items-center justify-between gap-2">
+    <header className="app-header">
+      <div className="frame flex h-[74px] items-center justify-between gap-3 md:h-[92px]">
         <Link
           href={patient ? "/patient/today" : "/clinic"}
-          className="flex items-center gap-2 text-[15px] font-semibold tracking-[.11em]"
+          aria-label="Predict home"
+          className="flex items-center gap-2"
         >
-          <Image
-            src="/predict-mark.svg"
-            width={21}
-            height={24}
-            alt=""
-            unoptimized
-          />
-          PREDICT
+          <PredictLogo className="w-[108px] text-brand sm:w-[138px]" />
+          <span className="rounded-full bg-lavender/80 px-2 py-1 text-[10px] font-semibold tracking-wider text-brand uppercase max-[359px]:hidden md:max-lg:hidden">
+            Demo
+          </span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm">
-          {Object.entries(main).map(([label, to], i) => (
+        <nav className="primary-nav" aria-label="Main">
+          <GlassCard
+            blur={14}
+            tint={0.68}
+            className="nav-glass flex items-center gap-1 rounded-full p-1.5"
+          >
+            {main.map(({ label, to, icon: Symbol }) => {
+              const active =
+                path === "/" + to ||
+                path.startsWith("/" + to + "/") ||
+                (to === "clinic" &&
+                  ["/bookings", "/settings", "/requests", "/updates"].includes(
+                    path
+                  ))
+              return (
+                <Link
+                  key={to}
+                  href={"/" + to}
+                  aria-current={active ? "page" : undefined}
+                  className="nav-item"
+                >
+                  <Symbol size={17} />
+                  {label}
+                </Link>
+              )
+            })}
+          </GlassCard>
+        </nav>
+        <div className="flex items-center gap-2">
+          {!patient && (
             <Link
-              key={to}
-              href={"/" + to}
-              className={`rounded-full px-2 py-2 hover:bg-tint md:px-5 ${i >= 2 ? "hidden sm:block" : ""} ${path === "/" + to || path.startsWith("/" + to + "/") ? "bg-lavender font-medium text-brand" : ""}`}
+              href="/patients?step=find-a-patient"
+              aria-label="Find a patient"
+              className="nav-icon"
             >
-              {label}
+              <Search size={19} />
             </Link>
-          ))}
-          <Sheet open={open} onOpenChange={setOpen}>
+          )}
+          <Link
+            href={patient ? "/patient/account" : "/profile"}
+            aria-label="My profile"
+          >
+            <Avatar
+              name={profile}
+              mark={patient ? "RK" : "PS"}
+              className="profile-image"
+            />
+          </Link>
+          <Sheet
+            open={open}
+            onOpenChange={(value) => {
+              setOpen(value)
+              if (!value) setQuery("")
+            }}
+          >
             <SheetTrigger
               render={
                 <Button
                   aria-label="Open navigation"
                   size="icon"
                   variant="ghost"
+                  className="nav-icon"
                 />
               }
             >
               <Menu className="size-5" />
             </SheetTrigger>
-            <SheetContent className="w-[92%] gap-3 overflow-y-auto p-6">
-              <SheetTitle>Predict</SheetTitle>
+            <SheetContent className="workspace-sheet w-[92%] gap-3 rounded-l-[32px] border-white/80 bg-white/90 p-6 backdrop-blur-2xl">
+              <SheetTitle className="text-2xl tracking-tight">
+                Workspace
+              </SheetTitle>
               <SheetDescription>
                 Demo workspace · Use fictional data only.
               </SheetDescription>
-              {Object.entries(sections).map(([section, links]) => (
-                <section key={section}>
-                  <h2 className="my-2 text-sm font-semibold text-brand">
-                    {section}
-                  </h2>
-                  {Object.entries(links).map(([to, label]) => (
-                    <Link
-                      prefetch={false}
-                      onClick={() => setOpen(false)}
-                      key={to}
-                      href={"/" + to}
-                      className="flex min-h-11 items-center justify-between border-b border-foreground/10 text-sm hover:text-brand"
-                    >
-                      {label}
-                      <ChevronRight size={16} />
-                    </Link>
-                  ))}
-                </section>
-              ))}
+              <Input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search workspace"
+                placeholder="Search workspace"
+              />
+              <Paged label="workspace pages" key={query}>
+                {!matches.length && <p>No matching pages</p>}
+                {matches.map(({ section, links }) => (
+                  <Fragment key={section}>
+                    <h2 className="my-2 text-sm font-semibold text-brand">
+                      {section}
+                    </h2>
+                    {links.map(([to, label]) => (
+                      <Link
+                        prefetch={false}
+                        onClick={() => {
+                          setOpen(false)
+                          setQuery("")
+                        }}
+                        key={to}
+                        href={"/" + to}
+                        className="flex min-h-11 items-center justify-between border-b border-foreground/10 text-sm hover:text-brand"
+                      >
+                        {label}
+                        <ChevronRight size={16} />
+                      </Link>
+                    ))}
+                  </Fragment>
+                ))}
+              </Paged>
               <Button
                 variant="secondary"
                 onClick={() => {
@@ -179,7 +270,7 @@ export function Navigation() {
               </Button>
             </SheetContent>
           </Sheet>
-        </nav>
+        </div>
       </div>
     </header>
   )

@@ -1,3 +1,4 @@
+import { GlassStyles } from "@workspace/ui/components/liquid-glass/glass-layer"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { ClinicSession } from "@/src/components/session"
@@ -18,6 +19,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={inter.variable}>
       <body className="font-sans antialiased">
+        <GlassStyles />
         <ClinicSession>
           <Navigation />
           {children}
