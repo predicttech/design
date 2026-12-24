@@ -22,7 +22,7 @@ const SOLUTIONS = [
       { label: "Battery Life", value: "8 Days" },
       { label: "Placement", value: "Joint" },
     ],
-    image: "/device/outcome-joint.jpg",
+    image: "/device/knee.png",
     tags: [
       "Non-invasive sENMG",
       "Motion Units",
@@ -45,7 +45,7 @@ const SOLUTIONS = [
       { label: "Build Rating", value: "IP68" },
       { label: "R&D Roots", value: "2015" },
     ],
-    image: "/device/outcome-recovery.jpg",
+    image: "/device/gymm.png",
     tags: [
       "FES Recovery",
       "Haptic Feedback",
@@ -68,7 +68,7 @@ const SOLUTIONS = [
       { label: "OS Support", value: "iOS/And 6+" },
       { label: "Batch Limit", value: "100" },
     ],
-    image: "/device/outcome-glucose.jpg",
+    image: "/device/runn.png",
     tags: [
       "Glucose Stabilization",
       "Inbuilt AI",
@@ -91,7 +91,7 @@ const SOLUTIONS = [
       { label: "Regions", value: "US/UAE/IN" },
       { label: "Shipping", value: "Q3 2027" },
     ],
-    image: "/device/outcome-ergonomics.jpg",
+    image: "/device/mno.png",
     tags: [
       "Sits on Joint",
       "All-day Comfort",
@@ -156,9 +156,8 @@ export function OutcomeSection() {
             {active.metrics.map((metric, i) => (
               <div
                 key={metric.label}
-                className={`flex h-[82px] flex-col justify-center border-t border-border px-3 ${
-                  i >= active.metrics.length - 2 ? "border-b" : ""
-                }`}
+                className={`flex h-[82px] flex-col justify-center border-t border-border px-3 ${i >= active.metrics.length - 2 ? "border-b" : ""
+                  }`}
               >
                 <dt className="text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
                   {metric.label}

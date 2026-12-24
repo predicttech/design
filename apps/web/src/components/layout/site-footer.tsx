@@ -116,13 +116,13 @@ export function SiteFooter() {
             © 2026 Predict. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6 text-[12px] text-[var(--pn-text-muted)]">
-            <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
+            <Link href="/privacy" className="hover:text-[var(--pn-text-strong)]">
               Privacy
             </Link>
-            <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
+            <Link href="/terms" className="hover:text-[var(--pn-text-strong)]">
               Terms
             </Link>
-            <Link href="/about" className="hover:text-[var(--pn-text-strong)]">
+            <Link href="/privacy#cookies" className="hover:text-[var(--pn-text-strong)]">
               Cookies
             </Link>
             <GlassTabs<"light" | "dark">
